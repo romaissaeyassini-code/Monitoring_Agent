@@ -1,16 +1,18 @@
+
 import sqlalchemy as sql
-import sqlalchemy.ext.declarative as declarative
-from sqlalchemy.orm import declarative_base , sessionmaker
+from sqlalchemy.orm import sessionmaker, declarative_base
 
+from config import DATABASE_URL
 
-DATABASE_URL= "postgresql+psycopg://roro:0000@192.168.40.129:5432/fastapi_database"
+if not DATABASE_URL:
+    raise ValueError("DATABASE_URL is missing from .env")
 
 engine = sql.create_engine(DATABASE_URL)
 
+sessionlocal = sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=engine
+)
 
-sessionlocal= sessionmaker(
-    autocommit= False,
-    autoflush= False , 
-    bind=engine)
-
-base=declarative_base()
+base = declarative_base()
