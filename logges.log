@@ -116,3 +116,60 @@
 2026-10-03 15:15:10,120 - WARNING - TCP connection failed: massarservic.men.gov.ma:80. Check the host name or port.
 2026-10-03 15:15:30,173 - WARNING - TCP connection failed: massarservic.men.gov.ma:80. Check the host name or port.
 2026-10-03 15:16:08,899 - INFO - Port is connected: massarservice.men.gov.ma:443
+2026-11-13 16:29:22,721 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 17:02:13,701 - WARNING - TCP connection failed: 8.8.8.8:80. Check the host name or port.
+2026-11-13 17:02:24,594 - INFO - Port is connected: 8.8.8.8:443
+2026-11-13 17:02:47,608 - WARNING - TCP connection failed: 4 8.8.8.8:443. Check the host name or port.
+2026-11-13 17:03:05,376 - WARNING - TCP connection failed: 192.168.40.129:443. Check the host name or port.
+2026-11-13 17:03:06,345 - WARNING - TCP connection failed: 192.168.40.129:443. Check the host name or port.
+2026-11-13 17:03:20,071 - WARNING - TCP connection failed: 192.168.40.129:80. Check the host name or port.
+2026-11-13 17:31:35,286 - INFO - Host is reachable: 8.8.8.8
+2026-11-13 17:34:20,182 - WARNING - Ping failed: 4.4.4.4
+2026-11-13 17:37:11,764 - WARNING - Ping failed: 4.4.4.4
+2026-11-13 17:37:38,292 - INFO - Host is reachable: 8.8.8.8
+2026-11-13 17:50:07,116 - WARNING - DNS resolution failed: google
+2026-11-13 17:50:18,035 - INFO - DNS resolution successful: google.com -> 192.178.25.110
+2026-11-13 17:50:49,229 - WARNING - DNS resolution failed: Debian01
+2026-11-13 17:51:45,130 - INFO - DNS resolution successful: lecoindunet.com -> 188.114.96.5
+2026-11-13 18:06:41,962 - WARNING - RAM usage is high: 2.31 GB
+2026-11-13 18:09:37,223 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 18:26:23,263 - WARNING - TCP connection failed: 192.168.2.1:443. Check the host name or port.
+2026-11-13 18:26:52,916 - WARNING - Ping failed: 4.4.4.4
+2026-11-13 18:55:18,938 - WARNING - RAM usage is high: 2.28 GB
+2026-11-13 18:55:18,945 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:07:41,886 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:07:41,887 - WARNING - RAM usage is high: 2.36 GB
+2026-11-13 19:07:44,004 - WARNING - RAM usage is high: 2.36 GB
+2026-11-13 19:07:44,011 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:08:43,358 - WARNING - RAM usage is high: 2.35 GB
+2026-11-13 19:09:00,209 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:09:00,210 - WARNING - RAM usage is high: 2.35 GB
+2026-11-13 19:09:01,401 - WARNING - RAM usage is high: 2.35 GB
+2026-11-13 19:09:01,403 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:09:04,915 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:09:04,916 - WARNING - RAM usage is high: 2.35 GB
+2026-11-13 19:09:24,960 - WARNING - RAM usage is high: 2.36 GB
+2026-11-13 19:09:24,964 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:19:24,964 - WARNING - RAM usage is high: 2.35 GB
+2026-11-13 19:19:28,593 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:19:28,597 - WARNING - RAM usage is high: 2.35 GB
+2026-11-13 19:22:31,883 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:22:31,884 - WARNING - RAM usage is high: 2.54 GB
+2026-11-13 19:22:33,326 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:22:33,327 - WARNING - RAM usage is high: 2.54 GB
+2026-11-13 19:23:03,200 - WARNING - RAM usage is high: 2.33 GB
+2026-11-13 19:23:03,206 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:27:39,633 - WARNING - RAM usage is high: 2.44 GB
+2026-11-13 19:27:39,641 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:31:20,205 - WARNING - RAM usage is high: 2.31 GB
+2026-11-13 19:31:20,206 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:31:26,037 - WARNING - RAM usage is high: 2.31 GB
+2026-11-13 19:31:26,039 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:32:15,179 - WARNING - RAM usage is high: 2.32 GB
+2026-11-13 19:32:15,182 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:32:17,176 - WARNING - RAM usage is high: 2.32 GB
+2026-11-13 19:32:17,183 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:32:23,601 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-13 19:32:23,604 - WARNING - RAM usage is high: 2.33 GB
+2026-11-13 19:32:52,961 - WARNING - RAM usage is high: 2.32 GB
+2026-11-13 19:32:52,964 - WARNING - the disk is nearly full : 6.95 GB

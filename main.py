@@ -11,18 +11,43 @@ from service import create_tables
 import socket
 from config_logges import logg 
 from config import AGENT_ID
+from fastapi.middleware.cors import CORSMiddleware
 
+import platform
+from fastapi import HTTPException
 
-# Crée les tables PostgreSQL
-create_tables()
+import subprocess
+import re
 
+import threading
+from central_client import heartbeat_loop
 
 app = FastAPI()
+
+# Allow your frontend to communicate with FastAPI
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Create the PostgreSQL tables
+
+create_tables()
+
+@app.on_event("startup")
+def start_heartbeat():
+    threading.Thread(target=heartbeat_loop, daemon=True).start()
 
 @app.get("/Home")
 def Welcom():
     return {"Welcome to Process Monitor! "
             "Monitor your system processes in real time, check CPU and RAM usage, and easily identify which processes are consuming the most resources."}
+
+
+
 
 @app.get("/Ram_Monitoring")
 def ram():
@@ -141,10 +166,66 @@ def disk():
         session.close()
 
     
-
 @app.get("/PING/{host}")
 def PING(host: str):
-    return ping(host)
+
+    session = db.sessionlocal()
+
+    try:
+        agent_id = AGENT_ID
+        connected = False
+        latency = None
+
+        try:
+            result = subprocess.run(
+                ["ping", "-c", "1", "-W", "3", host],
+                capture_output=True,
+                text=True,
+                timeout=5
+            )
+
+            if result.returncode == 0:
+                connected = True
+
+                match = re.search(r"time[=<]([\d.]+)\s*ms", result.stdout)
+
+                if match:
+                    latency = float(match.group(1))
+
+                logg.info(f"Host is reachable: {host}")
+
+            else:
+                logg.warning(f"Ping failed: {host}")
+
+        except subprocess.TimeoutExpired:
+            logg.warning(f"Ping timeout: {host}")
+
+        # Save the result
+        ping = models.Ping(
+            agent_id=agent_id,
+            host=host,
+            connected=connected,
+            latency=latency
+        )
+
+        session.add(ping)
+        session.commit()
+
+        return {
+            "The ID": ping.id,
+            "The Agent ID": ping.agent_id,
+            "The Host": host,
+            "The connection": connected,
+            "The Latency": latency,
+            "The Date": ping.date
+        }
+
+    except Exception:
+        session.rollback()
+        raise
+
+    finally:
+        session.close()
     
 
 
@@ -197,6 +278,53 @@ def TCP_PING(host:str , port:int):
     finally:
         session.close()
 
+
+
+@app.get("/DNS/{hostname}")
+def DNS(hostname: str):
+
+    session = db.sessionlocal()
+
+    try:
+        agent_id = AGENT_ID
+        resolved = False
+        ip_address = None
+
+        try:
+            ip_address = socket.gethostbyname(hostname)
+            resolved = True
+
+            logg.info(f"DNS resolution successful: {hostname} -> {ip_address}")
+
+        except socket.gaierror:
+            logg.warning(f"DNS resolution failed: {hostname}")
+
+        # Save the result
+        dns = models.DNS(
+            agent_id=agent_id,
+            hostname=hostname,
+            ip_address=ip_address,
+            resolved=resolved
+        )
+
+        session.add(dns)
+        session.commit()
+
+        return {
+            "The ID": dns.id,
+            "The Agent ID": dns.agent_id,
+            "The Hostname": hostname,
+            "The IP Address": ip_address,
+            "The Resolved": resolved,
+            "The Date": dns.date
+        }
+
+    except Exception:
+        session.rollback()
+        raise
+
+    finally:
+        session.close()
 
 
 

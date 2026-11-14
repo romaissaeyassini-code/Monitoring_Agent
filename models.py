@@ -4,6 +4,30 @@ import sqlalchemy as sql
 import sqlalchemy.orm as orm
 
 
+
+
+class Agent(base):
+    __tablename__ = "agents"
+
+    id = sql.Column(sql.Integer, primary_key=True, index=True)
+    agent_id = sql.Column(sql.String, unique=True, nullable=False, index=True)
+    hostname = sql.Column(sql.String, nullable=False)
+    ip_address = sql.Column(sql.String, nullable=True)
+    operating_system = sql.Column(sql.String, nullable=True)
+
+    registered_at = sql.Column(
+        sql.DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+    last_seen = sql.Column(
+        sql.DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+
+
+
 class RAM(base):
     __tablename__ = "ram"
     id=sql.Column(sql.Integer,primary_key=True,index=True)
@@ -72,3 +96,31 @@ class TcpPing(base):
                        )
 
      
+class Ping(base):
+    __tablename__ = "ping"
+
+    id = sql.Column(sql.Integer, primary_key=True, autoincrement=True, index=True)
+    agent_id = sql.Column(sql.String, index=True)
+    host = sql.Column(sql.String, nullable=False, index=True)
+    connected = sql.Column(sql.Boolean, nullable=False, index=True)
+    latency = sql.Column(sql.Float, nullable=True)
+
+    date = sql.Column(
+        sql.DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+
+class DNS(base):
+    __tablename__ = "dns"
+
+    id = sql.Column(sql.Integer, primary_key=True, autoincrement=True, index=True)
+    agent_id = sql.Column(sql.String, index=True)
+    hostname = sql.Column(sql.String, nullable=False, index=True)
+    ip_address = sql.Column(sql.String, nullable=True)
+    resolved = sql.Column(sql.Boolean, nullable=False, index=True)
+
+    date = sql.Column(
+        sql.DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )

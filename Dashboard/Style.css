@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap');
+
+/* =========================
+   COLORS - change these to re-theme
+========================= */
+
+:root {
+    --bg-top: #ffeef7;
+    --bg-bottom: #eadcff;
+    --card: #ffffff;
+    --border: #ffcfe6;
+    --border-hover: #c9a0ff;
+    --text: #4b2c66;
+    --muted: #a487bd;
+    --pink: #ff7eb6;
+    --pink-deep: #e0479a;
+    --purple: #a66cff;
+    --purple-deep: #7c3aed;
+}
+
+
+/* =========================
+   PAGE (works without any wrapper)
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background:
+        radial-gradient(circle at 1px 1px, rgba(255, 126, 182, 0.25) 2px, transparent 2.5px) 0 0 / 34px 34px,
+        linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    background-attachment: fixed;
+}
+
+body {
+    font-family: 'Quicksand', Arial, sans-serif;
+    color: var(--text);
+
+    /* the cards sit directly in <body>, so body becomes the grid */
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+/* title added by CSS, so no HTML changes needed */
+body::before {
+    content: "Monitoring Dashboard ♡";
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 20px 0 10px;
+
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(38px, 7vw, 60px);
+    font-weight: 700;
+
+    background: linear-gradient(90deg, var(--pink-deep), var(--purple-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--pink-deep);
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.resource-card {
+    position: relative;
+    display: block;
+    padding: 28px 24px 24px;
+    overflow: hidden;
+
+    background: var(--card);
+    border: 3px solid var(--border);
+    border-radius: 32px;
+    box-shadow: 0 8px 0 #ffd9ec, 0 14px 26px rgba(166, 108, 255, 0.16);
+
+    text-decoration: none;
+    color: var(--text);
+
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* candy-stripe ribbon on top */
+.resource-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 10px;
+    background: repeating-linear-gradient(-45deg, #ffb3d6 0 10px, #d8bcff 10px 20px);
+}
+
+.resource-card:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    border-color: var(--border-hover);
+    box-shadow: 0 10px 0 #ecd6ff, 0 20px 34px rgba(224, 71, 154, 0.22);
+}
+
+.resource-card:nth-of-type(even):hover {
+    transform: translateY(-6px) rotate(1deg);
+}
+
+.resource-card:focus-visible {
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   CARD HEADER + ICON BADGES
+========================= */
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.resource-icon {
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.cpu-icon     { background: #ffe0f0; color: #c2257f; }
+.ram-icon     { background: #ece0ff; color: #6d28d9; }
+.disk-icon    { background: #ffd9ea; color: #a3175f; }
+.network-icon { background: #e4d4ff; color: #5b21b6; }
+
+/* little emoji added from CSS */
+.cpu-icon::before     { content: "🌸 "; }
+.ram-icon::before     { content: "🎀 "; }
+.disk-icon::before    { content: "💜 "; }
+.network-icon::before { content: "✨ "; }
+
+.card-arrow {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff0f8;
+    color: var(--pink-deep);
+    font-size: 18px;
+    transition: transform 0.25s ease, background 0.2s ease;
+}
+
+.resource-card:hover .card-arrow {
+    transform: scale(1.15) rotate(10deg);
+    background: #ffd9ec;
+}
+
+
+/* =========================
+   VALUES
+========================= */
+
+.resource-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--purple-deep);
+}
+
+.resource-value {
+    font-size: 44px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--pink-deep);
+}
+
+.resource-description {
+    display: inline-block;
+    background: #faf3ff;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+
+/* =========================
+   NETWORK CARD
+========================= */
+
+.network-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.network-stats > div {
+    background: #fff4fa;
+    border: 2px dotted var(--border);
+    border-radius: 18px;
+    padding: 12px 14px;
+}
+
+.network-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.network-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--pink-deep);
+}
+
+.network-value small {
+    font-size: 12px;
+    color: var(--purple);
+}
+
+
+/* =========================
+   PHONES
+========================= */
+
+@media (max-width: 700px) {
+
+    body {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .resource-value {
+        font-size: 38px;
+    }
+
+}
+
+
+/* =========================
+   LESS MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .resource-card,
+    .card-arrow {
+        transition: none;
+    }
+
+    .resource-card:hover,
+    .resource-card:nth-of-type(even):hover,
+    .resource-card:hover .card-arrow {
+        transform: none;
+    }
+
+}
