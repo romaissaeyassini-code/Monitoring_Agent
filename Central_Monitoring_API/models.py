@@ -21,3 +21,48 @@ class Agent(Base):
         sql.DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc)
     )
+    
+    
+class RAM(Base):
+    __tablename__ = "ram"
+
+    id = sql.Column(sql.Integer, primary_key=True, index=True)
+    agent_id = sql.Column(sql.String, index=True)
+    ram_used = sql.Column(sql.Float)
+    ram_total = sql.Column(sql.Float)
+    date = sql.Column(sql.DateTime(timezone=True))
+
+
+class CPU(Base):
+    __tablename__ = "cpu"
+
+    id = sql.Column(sql.Integer, primary_key=True, index=True)
+    agent_id = sql.Column(sql.String, index=True)
+    percent = sql.Column(sql.Float)
+    coures_logical = sql.Column(sql.Integer)
+    coures_pysical = sql.Column(sql.Integer)
+    date = sql.Column(sql.DateTime(timezone=True))
+
+
+class Disk(Base):
+    __tablename__ = "disk"
+
+    id = sql.Column(sql.Integer, primary_key=True, index=True)
+    agent_id = sql.Column(sql.String, index=True)
+    disk_total = sql.Column(sql.Float)
+    disk_used = sql.Column(sql.Float)
+    disk_free = sql.Column(sql.Float)
+    date = sql.Column(sql.DateTime(timezone=True))
+
+
+class Processes(Base):
+    __tablename__ = "processes"
+
+    id = sql.Column(sql.Integer, primary_key=True, index=True)
+    agent_id = sql.Column(sql.String, index=True)
+    pid = sql.Column(sql.Integer, index=True)
+    name = sql.Column(sql.String, index=True)
+    cpu_percent = sql.Column(sql.Float, index=True)
+    ram_percent = sql.Column(sql.Float, index=True)
+    status = sql.Column(sql.String)
+    date = sql.Column(sql.DateTime(timezone=True))

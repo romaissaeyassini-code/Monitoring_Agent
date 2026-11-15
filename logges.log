@@ -175,3 +175,69 @@
 2026-11-13 19:32:52,964 - WARNING - the disk is nearly full : 6.95 GB
 2026-11-15 18:45:12,608 - ERROR - Monitoring push failed: All connection attempts failed
 2026-11-15 18:45:23,803 - ERROR - Monitoring push failed: All connection attempts failed
+2026-11-15 15:06:41,987 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:06:42,238 - ERROR - Monitoring push failed: All connection attempts failed
+2026-11-15 15:06:53,244 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:06:53,391 - ERROR - Monitoring push failed: All connection attempts failed
+2026-11-15 15:07:04,394 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:07:04,529 - ERROR - Monitoring push failed: All connection attempts failed
+2026-11-15 15:10:51,539 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:10:51,894 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:11:02,898 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:11:03,123 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:11:14,129 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:11:14,306 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:11:25,311 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:11:25,441 - ERROR - Monitoring push failed: All connection attempts failed
+2026-11-15 15:17:02,436 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:17:02,777 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:17:13,782 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:17:13,973 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:17:24,979 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:17:25,155 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:17:36,162 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:17:36,333 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:17:47,339 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:17:47,536 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:17:58,543 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:17:58,729 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:18:09,735 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:18:09,915 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:18:20,921 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:18:21,087 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:18:32,093 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:18:32,264 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:18:43,271 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:18:43,482 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:18:54,486 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:18:54,666 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:19:05,672 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:19:05,867 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:19:16,873 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:19:17,079 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:19:28,084 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:19:28,258 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:19:39,263 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:19:39,443 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:19:50,449 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:19:50,629 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:20:01,634 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:20:01,801 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:20:12,808 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:20:12,993 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:20:24,001 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:20:24,182 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:20:35,187 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:20:35,384 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:20:46,389 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:20:46,571 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:20:57,577 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:20:57,794 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:21:08,799 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:21:08,998 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:21:20,005 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:21:20,167 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:21:31,172 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:21:31,386 - INFO - Metrics successfully pushed to Central Server
+2026-11-15 15:21:42,393 - WARNING - the disk is nearly full : 7.58 GB
+2026-11-15 15:21:42,583 - INFO - Metrics successfully pushed to Central Server

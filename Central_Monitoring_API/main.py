@@ -1,5 +1,5 @@
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from datetime import datetime, timezone
 
 import database as db
@@ -93,6 +93,180 @@ def get_agents():
             }
             for agent in agents
         ]
+
+    finally:
+        session.close()
+
+
+
+
+# ==========================================
+#       METRIC RECEIVING ENDPOINTS
+# ==========================================
+
+def check_agent(session, agent_id):
+
+    agent = session.query(models.Agent).filter(
+        models.Agent.agent_id == agent_id
+    ).first()
+
+    if not agent:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Agent {agent_id} is not registered"
+        )
+
+    agent.last_seen = datetime.now(timezone.utc)
+
+
+# ------------------------------------------
+# RAM
+# ------------------------------------------
+
+@app.post("/metrics/ram")
+def receive_ram(data: schemas.RAMMetric):
+
+    session = db.sessionlocal()
+
+    try:
+        check_agent(session, data.agent_id)
+
+        metric = models.RAM(
+            agent_id=data.agent_id,
+            ram_used=data.ram_used,
+            ram_total=data.ram_total,
+            date=data.date
+        )
+
+        session.add(metric)
+        session.commit()
+
+        return {
+            "status": "success",
+            "message": "RAM metric saved",
+            "agent_id": data.agent_id
+        }
+
+    except Exception:
+        session.rollback()
+        raise
+
+    finally:
+        session.close()
+
+
+# ------------------------------------------
+# CPU
+# ------------------------------------------
+
+@app.post("/metrics/cpu")
+def receive_cpu(data: schemas.CPUMetric):
+
+    session = db.sessionlocal()
+
+    try:
+        check_agent(session, data.agent_id)
+
+        metric = models.CPU(
+            agent_id=data.agent_id,
+            percent=data.percent,
+            coures_logical=data.coures_logical,
+            coures_pysical=data.coures_pysical,
+            date=data.date
+        )
+
+        session.add(metric)
+        session.commit()
+
+        return {
+            "status": "success",
+            "message": "CPU metric saved",
+            "agent_id": data.agent_id
+        }
+
+    except Exception:
+        session.rollback()
+        raise
+
+    finally:
+        session.close()
+
+
+# ------------------------------------------
+# DISK
+# ------------------------------------------
+
+@app.post("/metrics/disk")
+def receive_disk(data: schemas.DiskMetric):
+
+    session = db.sessionlocal()
+
+    try:
+        check_agent(session, data.agent_id)
+
+        metric = models.Disk(
+            agent_id=data.agent_id,
+            disk_total=data.disk_total,
+            disk_used=data.disk_used,
+            disk_free=data.disk_free,
+            date=data.date
+        )
+
+        session.add(metric)
+        session.commit()
+
+        return {
+            "status": "success",
+            "message": "Disk metric saved",
+            "agent_id": data.agent_id
+        }
+
+    except Exception:
+        session.rollback()
+        raise
+
+    finally:
+        session.close()
+
+
+# ------------------------------------------
+# PROCESSES
+# ------------------------------------------
+
+@app.post("/metrics/processes")
+def receive_processes(data: schemas.ProcessesMetric):
+
+    session = db.sessionlocal()
+
+    try:
+        check_agent(session, data.agent_id)
+
+        metrics = [
+            models.Processes(
+                agent_id=data.agent_id,
+                pid=process.pid,
+                name=process.name,
+                cpu_percent=process.cpu_percent,
+                ram_percent=process.ram_percent,
+                status=process.status,
+                date=data.date
+            )
+            for process in data.processes
+        ]
+
+        session.add_all(metrics)
+        session.commit()
+
+        return {
+            "status": "success",
+            "message": "Process metrics saved",
+            "agent_id": data.agent_id,
+            "process_count": len(metrics)
+        }
+
+    except Exception:
+        session.rollback()
+        raise
 
     finally:
         session.close()

@@ -3,6 +3,8 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 
 from config import DATABASE_URL
 
+Base = declarative_base()
+
 engine = sql.create_engine(DATABASE_URL)
 
 sessionlocal = sessionmaker(
@@ -10,5 +12,3 @@ sessionlocal = sessionmaker(
     autoflush=False,
     bind=engine
 )
-
-Base = declarative_base()
