@@ -10,44 +10,233 @@ import models
 from service import create_tables
 import socket
 from config_logges import logg 
-from config import AGENT_ID
-from fastapi.middleware.cors import CORSMiddleware
-
+import asyncio
 import platform
-from fastapi import HTTPException
+import httpx
 
-import subprocess
-import re
+from datetime import datetime, timezone
+from config import AGENT_ID, CENTRAL_API_URL
 
-import threading
-from central_client import heartbeat_loop
+# Crée les tables PostgreSQL
+create_tables()
+
 
 app = FastAPI()
 
-# Allow your frontend to communicate with FastAPI
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
-# Create the PostgreSQL tables
 
-create_tables()
+# Register Agent on Central Server
+async def register_with_central(client):
+    agent_info = {
+        "agent_id": AGENT_ID,
+        "hostname": socket.gethostname(),
+        "ip_address": socket.gethostbyname(socket.gethostname()),
+        "operating_system": platform.system()
+    }
 
+    response = await client.post(
+        f"{CENTRAL_API_URL}/agents/register",
+        json=agent_info
+    )
+
+    response.raise_for_status()
+
+
+# Collect metrics, save locally, and push to Central
+async def collect_and_push():
+
+    session = db.sessionlocal()
+
+    try:
+        timestamp = datetime.now(timezone.utc)
+
+        # -------------------------
+        # 1. Collect RAM
+        # -------------------------
+        ram_used = get_ram_used()
+        ram_total = get_ram_total()
+
+        ram_data = models.RAM(
+            agent_id=AGENT_ID,
+            ram_used=ram_used,
+            ram_total=ram_total,
+            date=timestamp
+        )
+
+        session.add(ram_data)
+
+        # -------------------------
+        # 2. Collect CPU
+        # -------------------------
+        cpu_percent = get_cpu_percent()
+
+        cpu_logical = get_cpu_count(logical=True)
+        cpu_physical = get_cpu_count(logical=False)
+
+        cpu_data = models.CPU(
+            agent_id=AGENT_ID,
+            percent=cpu_percent,
+            coures_logical=cpu_logical,
+            coures_pysical=cpu_physical,
+            date=timestamp
+        )
+
+        session.add(cpu_data)
+
+        # -------------------------
+        # 3. Collect Disk
+        # -------------------------
+        disk_total = get_disk_total()
+        disk_used = get_disk_usage()
+        disk_free = get_disk_free()
+
+        disk_data = models.Disk(
+            agent_id=AGENT_ID,
+            disk_total=disk_total,
+            disk_used=disk_used,
+            disk_free=disk_free,
+            date=timestamp
+        )
+
+        session.add(disk_data)
+
+        # -------------------------
+        # 4. Collect Processes
+        # -------------------------
+        process_list = []
+
+        for process in psutil.process_iter(
+            ["pid", "name", "cpu_percent", "memory_percent", "status"]
+        ):
+            try:
+                info = process.info
+
+                process_list.append({
+                    "pid": info["pid"],
+                    "name": info["name"],
+                    "cpu_percent": info["cpu_percent"] or 0.0,
+                    "ram_percent": info["memory_percent"] or 0.0,
+                    "status": info["status"]
+                })
+
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                continue
+
+        process_list.sort(
+            key=lambda p: p["cpu_percent"] + p["ram_percent"],
+            reverse=True
+        )
+
+        process_list = process_list[:100]
+
+        # Delete previous process snapshots for this Agent
+        session.query(models.Processes).filter(
+            models.Processes.agent_id == AGENT_ID
+        ).delete(synchronize_session=False)
+
+        for process in process_list:
+            session.add(
+                models.Processes(
+                    agent_id=AGENT_ID,
+                    pid=process["pid"],
+                    name=process["name"],
+                    cpu_percent=process["cpu_percent"],
+                    ram_percent=process["ram_percent"],
+                    status=process["status"],
+                    date=timestamp
+                )
+            )
+
+        # Save all collected metrics locally
+        session.commit()
+
+        # -------------------------
+        # 5. Push to Central API
+        # -------------------------
+        async with httpx.AsyncClient(timeout=5.0) as client:
+
+            # Register before sending metrics
+            await register_with_central(client)
+
+            await client.post(
+                f"{CENTRAL_API_URL}/metrics/ram",
+                json={
+                    "agent_id": AGENT_ID,
+                    "ram_used": ram_used,
+                    "ram_total": ram_total,
+                    "date": timestamp.isoformat()
+                }
+            )
+
+            await client.post(
+                f"{CENTRAL_API_URL}/metrics/cpu",
+                json={
+                    "agent_id": AGENT_ID,
+                    "percent": cpu_percent,
+                    "coures_logical": cpu_logical,
+                    "coures_pysical": cpu_physical,
+                    "date": timestamp.isoformat()
+                }
+            )
+
+            await client.post(
+                f"{CENTRAL_API_URL}/metrics/disk",
+                json={
+                    "agent_id": AGENT_ID,
+                    "disk_total": disk_total,
+                    "disk_used": disk_used,
+                    "disk_free": disk_free,
+                    "date": timestamp.isoformat()
+                }
+            )
+
+            await client.post(
+                f"{CENTRAL_API_URL}/metrics/processes",
+                json={
+                    "agent_id": AGENT_ID,
+                    "processes": process_list,
+                    "date": timestamp.isoformat()
+                }
+            )
+
+        logg.info("Metrics successfully pushed to Central Server")
+
+    except Exception as error:
+        session.rollback()
+        logg.error(f"Monitoring push failed: {error}")
+
+    finally:
+        session.close()
+
+
+# Background task: repeat every 10 seconds
+async def monitoring_loop():
+
+    while True:
+        await collect_and_push()
+        await asyncio.sleep(10)
+
+
+# Start and stop background task
 @app.on_event("startup")
-def start_heartbeat():
-    threading.Thread(target=heartbeat_loop, daemon=True).start()
+async def start_monitoring():
+    app.state.monitoring_task = asyncio.create_task(monitoring_loop())
+
+
+@app.on_event("shutdown")
+async def stop_monitoring():
+    app.state.monitoring_task.cancel()
+
+    try:
+        await app.state.monitoring_task
+    except asyncio.CancelledError:
+        pass
+
 
 @app.get("/Home")
 def Welcom():
     return {"Welcome to Process Monitor! "
             "Monitor your system processes in real time, check CPU and RAM usage, and easily identify which processes are consuming the most resources."}
-
-
-
 
 @app.get("/Ram_Monitoring")
 def ram():
@@ -166,66 +355,10 @@ def disk():
         session.close()
 
     
+
 @app.get("/PING/{host}")
 def PING(host: str):
-
-    session = db.sessionlocal()
-
-    try:
-        agent_id = AGENT_ID
-        connected = False
-        latency = None
-
-        try:
-            result = subprocess.run(
-                ["ping", "-c", "1", "-W", "3", host],
-                capture_output=True,
-                text=True,
-                timeout=5
-            )
-
-            if result.returncode == 0:
-                connected = True
-
-                match = re.search(r"time[=<]([\d.]+)\s*ms", result.stdout)
-
-                if match:
-                    latency = float(match.group(1))
-
-                logg.info(f"Host is reachable: {host}")
-
-            else:
-                logg.warning(f"Ping failed: {host}")
-
-        except subprocess.TimeoutExpired:
-            logg.warning(f"Ping timeout: {host}")
-
-        # Save the result
-        ping = models.Ping(
-            agent_id=agent_id,
-            host=host,
-            connected=connected,
-            latency=latency
-        )
-
-        session.add(ping)
-        session.commit()
-
-        return {
-            "The ID": ping.id,
-            "The Agent ID": ping.agent_id,
-            "The Host": host,
-            "The connection": connected,
-            "The Latency": latency,
-            "The Date": ping.date
-        }
-
-    except Exception:
-        session.rollback()
-        raise
-
-    finally:
-        session.close()
+    return ping(host)
     
 
 
@@ -278,53 +411,6 @@ def TCP_PING(host:str , port:int):
     finally:
         session.close()
 
-
-
-@app.get("/DNS/{hostname}")
-def DNS(hostname: str):
-
-    session = db.sessionlocal()
-
-    try:
-        agent_id = AGENT_ID
-        resolved = False
-        ip_address = None
-
-        try:
-            ip_address = socket.gethostbyname(hostname)
-            resolved = True
-
-            logg.info(f"DNS resolution successful: {hostname} -> {ip_address}")
-
-        except socket.gaierror:
-            logg.warning(f"DNS resolution failed: {hostname}")
-
-        # Save the result
-        dns = models.DNS(
-            agent_id=agent_id,
-            hostname=hostname,
-            ip_address=ip_address,
-            resolved=resolved
-        )
-
-        session.add(dns)
-        session.commit()
-
-        return {
-            "The ID": dns.id,
-            "The Agent ID": dns.agent_id,
-            "The Hostname": hostname,
-            "The IP Address": ip_address,
-            "The Resolved": resolved,
-            "The Date": dns.date
-        }
-
-    except Exception:
-        session.rollback()
-        raise
-
-    finally:
-        session.close()
 
 
 
