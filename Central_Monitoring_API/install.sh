@@ -1,165 +1,303 @@
 
 #!/bin/bash
 
-set -e
+set -Eeuo pipefail
 
-echo "=================================="
-echo "  MONITORING AGENT INSTALLER"
-echo "=================================="
+# ==========================================
+#       MONITORING AGENT INSTALLER
+# ==========================================
 
-# ==============================
-# CONFIGURATION
-# ==============================
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DB_NAME="monitoring_agent"
+ENV_FILE="$PROJECT_DIR/.env"
 
-AGENT_ID="Debian01"
+# ------------------------------------------
+# COLORS
+# ------------------------------------------
 
-DB_USER="roro"
-DB_NAME="fastapi_database"
-DB_HOST="127.0.0.1"
-DB_PORT="5432"
+GREEN='\033[0;32m'
+RED='\033[0;31m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
 
-CENTRAL_API_URL="http://192.168.40.131:8000"
+success() { echo -e "${GREEN}[OK] $1${NC}"; }
+error()   { echo -e "${RED}[ERROR] $1${NC}"; }
+info()    { echo -e "${BLUE}[INFO] $1${NC}"; }
 
-read -rsp "Enter PostgreSQL password for ${DB_USER}: " DB_PASSWORD
-echo
+# ------------------------------------------
+# CHECK ROOT
+# ------------------------------------------
 
-if [ -z "$DB_PASSWORD" ]; then
-    echo "Error: PostgreSQL password is required."
+if [[ $EUID -ne 0 ]]; then
+    error "Please run this installer with sudo."
+    echo "Example: sudo bash install.sh"
     exit 1
 fi
 
-# ==============================
-# CHECK PROJECT FILES
-# ==============================
+# ------------------------------------------
+# INSTALL SYSTEM PACKAGES
+# ------------------------------------------
 
-if [ ! -f requirements.txt ] || [ ! -f main.py ]; then
-    echo "Error: Run this script inside the project directory."
-    exit 1
-fi
+info "Updating system packages..."
 
-# ==============================
-# 1. INSTALL SYSTEM PACKAGES
-# ==============================
+apt-get update
 
-echo "[1/7] Installing system packages..."
-
-sudo apt update
-
-sudo apt install -y \
+apt-get install -y \
     python3 \
-    python3-venv \
     python3-pip \
+    python3-venv \
     postgresql \
-    postgresql-contrib
+    postgresql-client
 
-# ==============================
-# 2. START POSTGRESQL
-# ==============================
+success "System packages installed."
 
-echo "[2/7] Starting PostgreSQL..."
+# ------------------------------------------
+# GET USER CONFIGURATION
+# ------------------------------------------
 
-sudo systemctl enable postgresql
-sudo systemctl start postgresql
+echo
+echo "=========================================="
+echo "       MONITORING AGENT CONFIGURATION"
+echo "=========================================="
 
-# ==============================
-# 3. CONFIGURE DATABASE
-# ==============================
+# AGENT ID
 
-echo "[3/7] Configuring PostgreSQL..."
+while true; do
+    read -rp "Agent ID: " AGENT_ID
 
-if sudo -u postgres psql -tAc \
-"SELECT 1 FROM pg_roles WHERE rolname='${DB_USER}'" | grep -q 1; then
+    if [[ "$AGENT_ID" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+        break
+    fi
 
-    sudo -u postgres psql -v ON_ERROR_STOP=1 \
-        -c "ALTER ROLE \"${DB_USER}\" WITH LOGIN;"
+    error "Invalid Agent ID. Use letters, numbers, - or _."
+done
 
-else
+# CENTRAL API URL
 
-    sudo -u postgres psql -v ON_ERROR_STOP=1 \
-        -c "CREATE ROLE \"${DB_USER}\" WITH LOGIN;"
+while true; do
+    read -rp "Central API URL (example http://192.168.40.131:8000): " CENTRAL_API_URL
 
-fi
+    if python3 - "$CENTRAL_API_URL" <<'PY'
+import sys
+from urllib.parse import urlparse
 
-# Set PostgreSQL password
+url = urlparse(sys.argv[1])
+valid = (
+    url.scheme in ("http", "https")
+    and bool(url.hostname)
+    and not any(c.isspace() for c in sys.argv[1])
+)
+sys.exit(0 if valid else 1)
+PY
+    then
+        CENTRAL_API_URL="${CENTRAL_API_URL%/}"
+        break
+    fi
 
-sudo -u postgres psql -v ON_ERROR_STOP=1 \
-    -c "\\password ${DB_USER}" <<EOF
-${DB_PASSWORD}
-${DB_PASSWORD}
-EOF
+    error "Invalid URL. Enter a valid HTTP or HTTPS URL."
+done
 
-# Create database if it does not exist
+# DATABASE USER
 
-if ! sudo -u postgres psql -tAc \
-"SELECT 1 FROM pg_database WHERE datname='${DB_NAME}'" | grep -q 1; then
+while true; do
+    read -rp "PostgreSQL DB_USER: " DB_USER
 
-    sudo -u postgres createdb -O "${DB_USER}" "${DB_NAME}"
+    if [[ "$DB_USER" =~ ^[a-zA-Z_][a-zA-Z0-9_]{0,62}$ ]] &&
+       [[ "$DB_USER" != "postgres" ]]; then
+        break
+    fi
 
-fi
+    error "Invalid database username."
+done
 
-sudo -u postgres psql -v ON_ERROR_STOP=1 \
-    -c "ALTER DATABASE \"${DB_NAME}\" OWNER TO \"${DB_USER}\";"
+# DATABASE PASSWORD
 
-# ==============================
-# 4. CREATE VIRTUAL ENVIRONMENT
-# ==============================
+while true; do
+    read -rsp "PostgreSQL DB_PASSWORD: " DB_PASSWORD
+    echo
 
-echo "[4/7] Creating virtual environment..."
+    if [[ -n "$DB_PASSWORD" ]]; then
+        break
+    fi
 
-if [ ! -d venv ]; then
+    error "Password cannot be empty."
+done
+
+echo
+success "Configuration received."
+
+# ------------------------------------------
+# START POSTGRESQL
+# ------------------------------------------
+
+info "Starting PostgreSQL..."
+
+systemctl enable postgresql
+systemctl start postgresql
+
+success "PostgreSQL is running."
+
+# ------------------------------------------
+# CREATE OR UPDATE DATABASE USER
+# ------------------------------------------
+
+info "Configuring PostgreSQL user and database..."
+
+# SQL is generated safely by Python and piped
+# to psql through stdin. Password is not placed
+# in the command-line arguments.
+
+AGENT_DB_USER="$DB_USER" \
+AGENT_DB_PASSWORD="$DB_PASSWORD" \
+AGENT_DB_NAME="$DB_NAME" \
+python3 <<'PY' | runuser -u postgres -- psql -v ON_ERROR_STOP=1
+
+import os
+
+def literal(value):
+    return "'" + value.replace("'", "''") + "'"
+
+def identifier(value):
+    return '"' + value.replace('"', '""') + '"'
+
+user = os.environ["AGENT_DB_USER"]
+password = os.environ["AGENT_DB_PASSWORD"]
+database = os.environ["AGENT_DB_NAME"]
+
+u = literal(user)
+p = literal(password)
+d = literal(database)
+
+ui = identifier(user)
+di = identifier(database)
+
+# Create the role if missing.
+print(
+    "SELECT format('CREATE ROLE %I LOGIN PASSWORD %L', "
+    f"{u}, {p}) "
+    f"WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = {u}) "
+    "\\gexec"
+)
+
+# Ensure the password is updated on reinstall.
+print(f"ALTER ROLE {ui} WITH LOGIN PASSWORD {p};")
+
+# Create database if missing.
+print(
+    "SELECT format('CREATE DATABASE %I OWNER %I', "
+    f"{d}, {u}) "
+    f"WHERE NOT EXISTS "
+    f"(SELECT 1 FROM pg_database WHERE datname = {d}) "
+    "\\gexec"
+)
+
+# Ensure the selected user owns the database.
+print(f"ALTER DATABASE {di} OWNER TO {ui};")
+
+print(f"GRANT ALL PRIVILEGES ON DATABASE {di} TO {ui};")
+
+PY
+
+success "PostgreSQL user and database configured."
+
+# ------------------------------------------
+# GENERATE DATABASE URL
+# ------------------------------------------
+
+info "Generating database connection URL..."
+
+# Password is URL-encoded to support special
+# characters such as @, /, #, and :.
+
+export AGENT_ID
+export CENTRAL_API_URL
+export DB_USER
+export DB_PASSWORD
+export DB_NAME
+
+python3 <<'PY'
+import os
+from urllib.parse import quote_plus
+
+user = quote_plus(os.environ["DB_USER"])
+password = quote_plus(os.environ["DB_PASSWORD"])
+database = quote_plus(os.environ["DB_NAME"])
+
+database_url = (
+    f"postgresql+psycopg2://{user}:{password}"
+    f"@localhost:5432/{database}"
+)
+
+env_file = os.environ["PROJECT_DIR"] + "/.env"
+
+with open(env_file, "w") as f:
+    f.write(f"AGENT_ID={os.environ['AGENT_ID']}\n")
+    f.write(f"CENTRAL_API_URL={os.environ['CENTRAL_API_URL']}\n")
+    f.write(f"DB_USER={os.environ['DB_USER']}\n")
+    f.write(f"DB_PASSWORD={os.environ['DB_PASSWORD']}\n")
+    f.write(f"DB_NAME={os.environ['DB_NAME']}\n")
+    f.write(f"DATABASE_URL={database_url}\n")
+PY
+
+chmod 600 "$ENV_FILE"
+
+success ".env file created securely."
+
+# ------------------------------------------
+# PYTHON VIRTUAL ENVIRONMENT
+# ------------------------------------------
+
+cd "$PROJECT_DIR"
+
+info "Setting up Python virtual environment..."
+
+if [[ ! -d "venv" ]]; then
     python3 -m venv venv
 fi
 
 source venv/bin/activate
 
-# ==============================
-# 5. INSTALL DEPENDENCIES
-# ==============================
-
-echo "[5/7] Installing Python dependencies..."
-
 python -m pip install --upgrade pip
 
-python -m pip install -r requirements.txt
+# ------------------------------------------
+# INSTALL REQUIREMENTS
+# ------------------------------------------
 
-python -m pip install python-dotenv
+if [[ -f "requirements.txt" ]]; then
+    info "Installing Python requirements..."
+    pip install -r requirements.txt
+    success "Python requirements installed."
+else
+    error "requirements.txt not found in $PROJECT_DIR"
+    exit 1
+fi
 
-# ==============================
-# 6. CONFIGURE ENVIRONMENT
-# ==============================
+# ------------------------------------------
+# FINISH
+# ------------------------------------------
 
-echo "[6/7] Configuring environment..."
+echo
+echo "=========================================="
+echo "       INSTALLATION COMPLETED"
+echo "=========================================="
 
-DB_PASSWORD_ENCODED=$(python -c \
-'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' \
-"$DB_PASSWORD")
+success "Agent ID: $AGENT_ID"
+success "Central API: $CENTRAL_API_URL"
+success "Database: $DB_NAME"
+success "Database user: $DB_USER"
 
-cat > .env <<EOF
-AGENT_ID=${AGENT_ID}
-DATABASE_URL=postgresql+psycopg://${DB_USER}:${DB_PASSWORD_ENCODED}@${DB_HOST}:${DB_PORT}/${DB_NAME}
-CENTRAL_API_URL=${CENTRAL_API_URL}
-EOF
+echo
+info "Configuration file: $ENV_FILE"
+info "Virtual environment: $PROJECT_DIR/venv"
 
-chmod 600 .env
+echo
+echo "To activate the environment:"
+echo "source venv/bin/activate"
 
-unset DB_PASSWORD
-unset DB_PASSWORD_ENCODED
+echo
+echo "To start your agent:"
+echo "python agent.py"
 
-echo "Environment configuration created."
-
-# ==============================
-# 7. START AGENT
-# ==============================
-
-echo "[7/7] Starting Monitoring Agent..."
-
-echo "=================================="
-echo "Installation completed!"
-echo "Agent ID: ${AGENT_ID}"
-echo "Database: ${DB_NAME}"
-echo "Central API: ${CENTRAL_API_URL}"
-echo "=================================="
-
-exec ./venv/bin/python -m uvicorn main:app \
-    --host 0.0.0.0 \
-    --port 8000
+echo
+success "Monitoring Agent is ready!"
