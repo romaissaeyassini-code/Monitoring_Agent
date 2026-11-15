@@ -1,7 +1,8 @@
 fastapi
 uvicorn[standard]
+httpx
+requests
 psutil
 sqlalchemy
+python-dotenv
 psycopg2-binary
-psycopg[binary]
-requests

@@ -173,3 +173,5 @@
 2026-11-13 19:32:23,604 - WARNING - RAM usage is high: 2.33 GB
 2026-11-13 19:32:52,961 - WARNING - RAM usage is high: 2.32 GB
 2026-11-13 19:32:52,964 - WARNING - the disk is nearly full : 6.95 GB
+2026-11-15 18:45:12,608 - ERROR - Monitoring push failed: All connection attempts failed
+2026-11-15 18:45:23,803 - ERROR - Monitoring push failed: All connection attempts failed
