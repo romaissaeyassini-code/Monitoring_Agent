@@ -270,3 +270,262 @@ def receive_processes(data: schemas.ProcessesMetric):
 
     finally:
         session.close()
+
+
+
+# ==========================================
+#       METRIC READING ENDPOINTS
+# ==========================================
+
+# ------------------------------------------
+# CPU - Get latest metric
+# ------------------------------------------
+
+@app.get("/metrics/cpu/latest")
+def get_latest_cpu(agent_id: str):
+
+    session = db.sessionlocal()
+
+    try:
+        metric = session.query(models.CPU).filter(
+            models.CPU.agent_id == agent_id
+        ).order_by(
+            models.CPU.date.desc(),
+            models.CPU.id.desc()
+        ).first()
+
+        if not metric:
+            raise HTTPException(
+                status_code=404,
+                detail=f"No CPU metrics found for Agent {agent_id}"
+            )
+
+        return {
+            "agent_id": metric.agent_id,
+            "cpu_percent": metric.percent,
+            "logical_cores": metric.coures_logical,
+            "physical_cores": metric.coures_pysical,
+            "date": metric.date
+        }
+
+    finally:
+        session.close()
+          
+        
+        
+        
+
+# ------------------------------------------
+# RAM - Get latest metric
+# ------------------------------------------
+
+@app.get("/metrics/ram/latest")
+def get_latest_ram(agent_id: str):
+
+    session = db.sessionlocal()
+
+    try:
+        metric = session.query(models.RAM).filter(
+            models.RAM.agent_id == agent_id
+        ).order_by(
+            models.RAM.date.desc(),
+            models.RAM.id.desc()
+        ).first()
+
+        if not metric:
+            raise HTTPException(
+                status_code=404,
+                detail=f"No RAM metrics found for Agent {agent_id}"
+            )
+
+        return {
+            "agent_id": metric.agent_id,
+            "ram_used": metric.ram_used,
+            "ram_total": metric.ram_total,
+            "date": metric.date
+        }
+
+    finally:
+        session.close()
+        
+        
+        
+# ------------------------------------------
+# DISK - Get latest metric
+# ------------------------------------------
+
+@app.get("/metrics/disk/latest")
+def get_latest_disk(agent_id: str):
+
+    session = db.sessionlocal()
+
+    try:
+        metric = session.query(models.Disk).filter(
+            models.Disk.agent_id == agent_id
+        ).order_by(
+            models.Disk.date.desc(),
+            models.Disk.id.desc()
+        ).first()
+
+        if not metric:
+            raise HTTPException(
+                status_code=404,
+                detail=f"No Disk metrics found for Agent {agent_id}"
+            )
+
+        return {
+            "agent_id": metric.agent_id,
+            "disk_total": metric.disk_total,
+            "disk_used": metric.disk_used,
+            "disk_free": metric.disk_free,
+            "date": metric.date
+        }
+
+    finally:
+        session.close()
+        
+
+# ==========================================
+#       NETWORK & PROCESS READING ENDPOINTS
+# ==========================================
+
+
+# ------------------------------------------
+# PROCESSES - Get latest metrics
+# ------------------------------------------
+
+@app.get("/metrics/processes/latest")
+def get_latest_processes(agent_id: str):
+
+    session = db.sessionlocal()
+
+    try:
+        metrics = session.query(models.Processes).filter(
+            models.Processes.agent_id == agent_id
+        ).order_by(
+            models.Processes.date.desc(),
+            models.Processes.id.desc()
+        ).limit(100).all()
+
+        return [
+            {
+                "agent_id": m.agent_id,
+                "pid": m.pid,
+                "name": m.name,
+                "cpu_percent": m.cpu_percent,
+                "ram_percent": m.ram_percent,
+                "status": m.status,
+                "date": m.date
+            }
+            for m in metrics
+        ]
+
+    finally:
+        session.close()
+
+
+# ------------------------------------------
+# PING - Get latest result per host
+# ------------------------------------------
+
+@app.get("/metrics/ping/latest")
+def get_latest_ping(agent_id: str):
+
+    session = db.sessionlocal()
+
+    try:
+        metrics = session.query(models.Ping).filter(
+            models.Ping.agent_id == agent_id
+        ).order_by(
+            models.Ping.date.desc(),
+            models.Ping.id.desc()
+        ).all()
+
+        latest = {}
+
+        for m in metrics:
+            if m.host not in latest:
+                latest[m.host] = {
+                    "agent_id": m.agent_id,
+                    "host": m.host,
+                    "connected": m.connected,
+                    "latency": m.latency,
+                    "date": m.date
+                }
+
+        return list(latest.values())
+
+    finally:
+        session.close()
+
+
+# ------------------------------------------
+# TCP PING - Get latest result per host/port
+# ------------------------------------------
+
+@app.get("/metrics/tcp_ping/latest")
+def get_latest_tcp_ping(agent_id: str):
+
+    session = db.sessionlocal()
+
+    try:
+        metrics = session.query(models.TcpPing).filter(
+            models.TcpPing.agent_id == agent_id
+        ).order_by(
+            models.TcpPing.date.desc(),
+            models.TcpPing.id.desc()
+        ).all()
+
+        latest = {}
+
+        for m in metrics:
+            key = (m.host, m.port)
+
+            if key not in latest:
+                latest[key] = {
+                    "agent_id": m.agent_id,
+                    "host": m.host,
+                    "port": m.port,
+                    "connected": m.connected,
+                    "date": m.date
+                }
+
+        return list(latest.values())
+
+    finally:
+        session.close()
+
+
+# ------------------------------------------
+# DNS - Get latest result per hostname
+# ------------------------------------------
+
+@app.get("/metrics/dns/latest")
+def get_latest_dns(agent_id: str):
+
+    session = db.sessionlocal()
+
+    try:
+        metrics = session.query(models.DNS).filter(
+            models.DNS.agent_id == agent_id
+        ).order_by(
+            models.DNS.date.desc(),
+            models.DNS.id.desc()
+        ).all()
+
+        latest = {}
+
+        for m in metrics:
+            if m.hostname not in latest:
+                latest[m.hostname] = {
+                    "agent_id": m.agent_id,
+                    "hostname": m.hostname,
+                    "ip_address": m.ip_address,
+                    "resolved": m.resolved,
+                    "date": m.date
+                }
+
+        return list(latest.values())
+
+    finally:
+        session.close()

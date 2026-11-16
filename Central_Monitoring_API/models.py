@@ -66,3 +66,45 @@ class Processes(Base):
     ram_percent = sql.Column(sql.Float, index=True)
     status = sql.Column(sql.String)
     date = sql.Column(sql.DateTime(timezone=True))
+    
+    
+class TcpPing(Base):
+    __tablename__ = "tcp_ping"
+
+    id = sql.Column(sql.Integer, primary_key=True, index=True)
+    agent_id = sql.Column(sql.String, index=True)
+    host = sql.Column(sql.String, nullable=False, index=True)
+    port = sql.Column(sql.Integer, nullable=False, index=True)
+    connected = sql.Column(sql.Boolean, nullable=False, index=True)
+    date = sql.Column(
+        sql.DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+
+class Ping(Base):
+    __tablename__ = "ping"
+
+    id = sql.Column(sql.Integer, primary_key=True, index=True)
+    agent_id = sql.Column(sql.String, index=True)
+    host = sql.Column(sql.String, nullable=False, index=True)
+    connected = sql.Column(sql.Boolean, nullable=False, index=True)
+    latency = sql.Column(sql.Float, nullable=True)
+    date = sql.Column(
+        sql.DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+
+class DNS(Base):
+    __tablename__ = "dns"
+
+    id = sql.Column(sql.Integer, primary_key=True, index=True)
+    agent_id = sql.Column(sql.String, index=True)
+    hostname = sql.Column(sql.String, nullable=False, index=True)
+    ip_address = sql.Column(sql.String, nullable=True)
+    resolved = sql.Column(sql.Boolean, nullable=False, index=True)
+    date = sql.Column(
+        sql.DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
