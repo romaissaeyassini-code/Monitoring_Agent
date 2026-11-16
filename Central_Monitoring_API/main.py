@@ -1,4 +1,5 @@
 
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException
 from datetime import datetime, timezone
 
@@ -8,6 +9,17 @@ import schemas
 
 app = FastAPI(title="Central Monitoring API")
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://192.168.40.131:5500",
+        "http://localhost:5500",
+        "http://127.0.0.1:5500"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 # Create database tables
 db.Base.metadata.create_all(bind=db.engine)
 
@@ -155,6 +167,39 @@ def receive_ram(data: schemas.RAMMetric):
         session.close()
 
 
+
+# ------------------------------------------
+# RAM - Get historical metrics
+# ------------------------------------------
+
+@app.get("/metrics/ram/history")
+def get_ram_history(agent_id: str, limit: int = 60):
+
+    session = db.sessionlocal()
+
+    try:
+        metrics = session.query(models.RAM).filter(
+            models.RAM.agent_id == agent_id
+        ).order_by(
+            models.RAM.date.desc(),
+            models.RAM.id.desc()
+        ).limit(limit).all()
+
+        return [
+            {
+                "agent_id": metric.agent_id,
+                "ram_used": metric.ram_used,
+                "ram_total": metric.ram_total,
+                "date": metric.date
+            }
+            for metric in reversed(metrics)
+        ]
+
+    finally:
+        session.close()
+
+
+
 # ------------------------------------------
 # CPU
 # ------------------------------------------
@@ -192,6 +237,7 @@ def receive_cpu(data: schemas.CPUMetric):
         session.close()
 
 
+
 # ------------------------------------------
 # DISK
 # ------------------------------------------
@@ -227,6 +273,41 @@ def receive_disk(data: schemas.DiskMetric):
 
     finally:
         session.close()
+
+
+
+
+# ------------------------------------------
+# DISK - Get historical metrics
+# ------------------------------------------
+
+@app.get("/metrics/disk/history")
+def get_disk_history(agent_id: str, limit: int = 60):
+
+    session = db.sessionlocal()
+
+    try:
+        metrics = session.query(models.Disk).filter(
+            models.Disk.agent_id == agent_id
+        ).order_by(
+            models.Disk.date.desc(),
+            models.Disk.id.desc()
+        ).limit(limit).all()
+
+        return [
+            {
+                "agent_id": metric.agent_id,
+                "disk_total": metric.disk_total,
+                "disk_used": metric.disk_used,
+                "disk_free": metric.disk_free,
+                "date": metric.date
+            }
+            for metric in reversed(metrics)
+        ]
+
+    finally:
+        session.close()
+
 
 
 # ------------------------------------------
@@ -276,6 +357,41 @@ def receive_processes(data: schemas.ProcessesMetric):
 # ==========================================
 #       METRIC READING ENDPOINTS
 # ==========================================
+
+
+
+# ------------------------------------------
+# CPU - Get historical metrics
+# ------------------------------------------
+
+@app.get("/metrics/cpu/history")
+def get_cpu_history(agent_id: str, limit: int = 60):
+
+    session = db.sessionlocal()
+
+    try:
+        metrics = session.query(models.CPU).filter(
+            models.CPU.agent_id == agent_id
+        ).order_by(
+            models.CPU.date.desc(),
+            models.CPU.id.desc()
+        ).limit(limit).all()
+
+        return [
+            {
+                "agent_id": metric.agent_id,
+                "cpu_percent": metric.percent,
+                "logical_cores": metric.coures_logical,
+                "physical_cores": metric.coures_pysical,
+                "date": metric.date
+            }
+            for metric in reversed(metrics)
+        ]
+
+    finally:
+        session.close()
+
+
 
 # ------------------------------------------
 # CPU - Get latest metric

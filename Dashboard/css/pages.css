@@ -1,0 +1,40 @@
+
+/* =========================
+   PAGE SECTIONS
+========================= */
+
+#overview,
+#network {
+    padding: 25px;
+    background-color: rgba(30, 41, 59, 0.25);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+/* Section headings */
+
+#overview h2,
+#network h2 {
+    color: var(--text-primary);
+    font-size: 20px;
+    margin-bottom: 22px;
+}
+
+/* Smooth navigation */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Small screens */
+
+@media (max-width: 600px) {
+    #overview,
+    #network {
+        padding: 15px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+}

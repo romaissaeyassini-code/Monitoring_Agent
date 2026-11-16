@@ -1,0 +1,83 @@
+
+/* =========================
+   METRICS GRID
+========================= */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* =========================
+   METRIC CARDS
+========================= */
+
+.metric-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+.metric-card h3 {
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.metric-card p {
+    color: var(--text-primary);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Responsive cards */
+
+@media (max-width: 1000px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Agent Selector */
+.agent-selector {
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.agent-selector label {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.agent-selector select {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    min-width: 220px;
+    outline: none;
+    cursor: pointer;
+}
+
+.agent-selector select:focus {
+    border-color: var(--accent);
+}

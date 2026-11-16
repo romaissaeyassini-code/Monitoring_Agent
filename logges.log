@@ -241,3 +241,45 @@
 2026-11-15 15:21:31,386 - INFO - Metrics successfully pushed to Central Server
 2026-11-15 15:21:42,393 - WARNING - the disk is nearly full : 7.58 GB
 2026-11-15 15:21:42,583 - INFO - Metrics successfully pushed to Central Server
+2026-11-16 14:32:46,266 - WARNING - the disk is nearly full : 7.48 GB
+2026-11-16 14:32:46,695 - ERROR - Monitoring push failed: All connection attempts failed
+2026-11-16 14:33:41,468 - WARNING - the disk is nearly full : 7.48 GB
+2026-11-16 14:33:41,701 - ERROR - Monitoring push failed: All connection attempts failed
+2026-11-16 14:33:52,705 - WARNING - the disk is nearly full : 7.48 GB
+2026-11-16 14:33:52,870 - ERROR - Monitoring push failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/agents/register'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-16 15:15:22,183 - WARNING - RAM usage is high: 2.41 GB
+2026-11-16 15:15:23,198 - WARNING - the disk is nearly full : 7.48 GB
+2026-11-16 15:15:23,541 - ERROR - Monitoring push failed: All connection attempts failed
+2026-11-16 15:15:33,543 - WARNING - RAM usage is high: 2.42 GB
+2026-11-16 15:15:34,546 - WARNING - the disk is nearly full : 7.48 GB
+2026-11-16 15:15:34,706 - ERROR - Monitoring push failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/agents/register'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-16 15:15:44,707 - WARNING - RAM usage is high: 2.42 GB
+2026-11-16 15:15:45,712 - WARNING - the disk is nearly full : 7.48 GB
+2026-11-16 15:15:45,857 - ERROR - Monitoring push failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/agents/register'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-16 15:15:55,859 - WARNING - RAM usage is high: 2.42 GB
+2026-11-16 15:15:56,862 - WARNING - the disk is nearly full : 7.48 GB
+2026-11-16 15:15:57,014 - ERROR - Monitoring push failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/agents/register'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-16 15:16:07,017 - WARNING - RAM usage is high: 2.42 GB
+2026-11-16 15:16:08,021 - WARNING - the disk is nearly full : 7.48 GB
+2026-11-16 15:16:08,159 - ERROR - Monitoring push failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/agents/register'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-16 15:16:18,161 - WARNING - RAM usage is high: 2.42 GB
+2026-11-16 15:16:19,165 - WARNING - the disk is nearly full : 7.48 GB
+2026-11-16 15:16:19,322 - ERROR - Monitoring push failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/agents/register'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-16 15:16:29,324 - WARNING - RAM usage is high: 2.43 GB
+2026-11-16 15:16:30,328 - WARNING - the disk is nearly full : 7.48 GB
+2026-11-16 15:16:30,488 - ERROR - Monitoring push failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/agents/register'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-16 15:16:40,490 - WARNING - RAM usage is high: 2.43 GB
+2026-11-16 15:16:41,493 - WARNING - the disk is nearly full : 7.48 GB
+2026-11-16 15:16:41,633 - ERROR - Monitoring push failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/agents/register'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-16 15:16:51,635 - WARNING - RAM usage is high: 2.43 GB
+2026-11-16 15:16:52,639 - WARNING - the disk is nearly full : 7.48 GB
+2026-11-16 15:16:52,770 - ERROR - Monitoring push failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/agents/register'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404

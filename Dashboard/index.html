@@ -1,82 +1,161 @@
 
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Monitoring Dashboard</title>
 
-    <title>Monitoring Dashboard</title>
-
-    <link rel="stylesheet" href="Style.css">
-
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
 </head>
 
 <body>
-<!-- CPU Card -->
-<a href="/servers/1/cpu" class="resource-card">
-    <div class="card-top">
-        <span class="resource-icon cpu-icon">CPU</span>
-        <span class="card-arrow">↗</span>
-    </div>
 
-    <h3>CPU Usage</h3>
-    <p class="resource-value" id="cpu-usage">--</p>
-    <p class="resource-description" id="cpu-cores">
-        Processor utilization
-    </p>
-</a>
+    <div class="dashboard">
 
-<!-- RAM Card -->
-<a href="/servers/1/ram" class="resource-card">
-    <div class="card-top">
-        <span class="resource-icon ram-icon">RAM</span>
-        <span class="card-arrow">↗</span>
-    </div>
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>Monitor<span>Pro</span></h2>
 
-    <h3>Memory Usage</h3>
-    <p class="resource-value" id="ram-usage">--</p>
-    <p class="resource-description" id="ram-details">
-        -- GB used / -- GB total
-    </p>
-</a>
+            <nav>
+                <a href="#overview">Overview</a>
+                <a href="#system">System Monitoring</a>
+                <a href="#network">Network Monitoring</a>
+                <a href="#settings">Settings</a>
+            </nav>
+        </aside>
 
-<!-- Disk Card -->
-<a href="/servers/1/disk" class="resource-card">
-    <div class="card-top">
-        <span class="resource-icon disk-icon">DISK</span>
-        <span class="card-arrow">↗</span>
-    </div>
+        <!-- Main Content -->
+        <main class="main-content">
 
-    <h3>Disk Usage</h3>
-    <p class="resource-value" id="disk-usage">--</p>
-    <p class="resource-description" id="disk-details">
-        -- GB used / -- GB total
-    </p>
-</a>
+            <header class="topbar">
+                <h1>Monitoring Dashboard</h1>
+                <p>Server monitoring and management</p>
+            </header>
 
-<!-- Network Card -->
-<a href="/servers/1/network" class="resource-card">
-    <div class="card-top">
-        <span class="resource-icon network-icon">NET</span>
-        <span class="card-arrow">↗</span>
-    </div>
 
-    <h3>Network Traffic</h3>
+<!-- Agent Selection -->
+<div class="agent-selector">
+    <label for="agent-select">Monitoring Agent</label>
 
-    <div class="network-stats">
-        <div>
-            <span class="network-label">Download</span>
-            <p class="network-value">-- <small>KB/s</small></p>
+    <select id="agent-select">
+        <option value="">Loading Agents...</option>
+    </select>
+</div>
+
+      
+            <!-- Overview -->
+            <section id="overview">
+                <h2>System Overview</h2>
+
+                <div class="metrics-grid">
+
+                    <div class="metric-card">
+                        <h3>CPU Usage</h3>
+                        <p id="cpu-value">-- %</p>
+                    </div>
+
+                    <div class="metric-card">
+                        <h3>RAM Usage</h3>
+                        <p id="ram-value">-- %</p>
+                    </div>
+
+                    <div class="metric-card">
+                        <h3>Disk Usage</h3>
+                        <p id="disk-value">-- %</p>
+                    </div>
+
+                </div>
+            </section>
+
+
+
+<!-- Historical Monitoring -->
+<section id="system">
+    <h2>Historical Monitoring</h2>
+
+    <div class="metrics-grid">
+
+        <div class="metric-card">
+            <h3>CPU History</h3>
+            <div style="height: 260px;">
+                <canvas id="cpu-history-chart"></canvas>
+            </div>
         </div>
 
-        <div>
-            <span class="network-label">Upload</span>
-            <p class="network-value">-- <small>KB/s</small></p>
+        <div class="metric-card">
+            <h3>RAM History</h3>
+            <div style="height: 260px;">
+                <canvas id="ram-history-chart"></canvas>
+            </div>
         </div>
+
+        <div class="metric-card">
+            <h3>Disk History</h3>
+            <div style="height: 260px;">
+                <canvas id="disk-history-chart"></canvas>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- Settings -->
+<section id="settings">
+    <h2>Central Server Settings</h2>
+
+    <div class="metric-card">
+        <h3>Central API URL</h3>
+
+        <input
+            type="url"
+            id="central-api-url"
+            placeholder="http://192.168.40.131:8000"
+        >
+
+        <button id="save-api-url">
+            Save Connection
+        </button>
+
+        <p id="connection-status">Not configured</p>
+    </div>
+</section>
+
+            <!-- Network Monitoring -->
+            <section id="network">
+                <h2>Network Monitoring</h2>
+
+                <div class="metrics-grid">
+
+                    <div class="metric-card">
+                        <h3>Ping</h3>
+                        <p id="ping-value">Waiting...</p>
+                    </div>
+
+                    <div class="metric-card">
+                        <h3>DNS</h3>
+                        <p id="dns-value">Waiting...</p>
+                    </div>
+
+                    <div class="metric-card">
+                        <h3>TCP Ping</h3>
+                        <p id="tcp-ping-value">Waiting...</p>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
     </div>
 
-    <p class="resource-description">Network activity</p>
-</a>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="js/app.js"></script>
 
-    <script src="Scripts.js"> </script>
-  </body>
+</body>
 </html>
