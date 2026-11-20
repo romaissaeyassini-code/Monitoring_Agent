@@ -44,3 +44,39 @@ class ProcessesMetric(BaseModel):
     agent_id: str
     processes: list[ProcessItem]
     date: datetime
+
+
+class PingMetric(BaseModel):
+    agent_id: str
+    host: str
+    connected: bool
+    latency: float | None = None
+    date: datetime
+
+
+class DNSMetric(BaseModel):
+    agent_id: str
+    hostname: str
+    ip_address: str | None = None
+    resolved: bool
+    date: datetime
+
+
+class TcpPingMetric(BaseModel):
+    agent_id: str
+    host: str
+    port: int
+    connected: bool
+    date: datetime
+
+
+class NetworkConfigCreate(BaseModel):
+    agent_id: str
+
+    ping_host: str | None = None
+    dns_hostname: str | None = None
+
+    tcp_host: str | None = None
+    tcp_port: int | None = None
+
+    enabled: bool = True

@@ -283,3 +283,12 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 2026-11-16 15:16:52,639 - WARNING - the disk is nearly full : 7.48 GB
 2026-11-16 15:16:52,770 - ERROR - Monitoring push failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/agents/register'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-20 13:48:49,152 - INFO - Ping result: {'host': '8.8.8.8', 'connected': False, 'latency': None}
+2026-11-20 13:48:49,162 - WARNING - DNS resolution failed for google.com: [Errno -3] Temporary failure in name resolution
+2026-11-20 13:48:49,163 - WARNING - TCP Ping failed for google.com:443: [Errno -3] Temporary failure in name resolution
+2026-11-20 14:34:37,921 - INFO - Ping result: {'host': '8.8.8.8', 'connected': False, 'latency': None}
+2026-11-20 14:34:37,925 - WARNING - DNS resolution failed for google.com: [Errno -3] Temporary failure in name resolution
+2026-11-20 14:34:37,926 - WARNING - TCP Ping failed for google.com:443: [Errno -3] Temporary failure in name resolution
+2026-11-20 14:40:12,169 - INFO - Ping result: {'host': '192.168.40.131', 'connected': True, 'latency': 6.89}
+2026-11-20 14:40:12,173 - INFO - DNS result: {'hostname': 'localhost', 'ip_address': '127.0.0.1', 'resolved': True}
+2026-11-20 14:40:12,175 - INFO - TCP Ping result: {'host': '192.168.40.131', 'port': 8000, 'connected': True, 'latency': 1.26}

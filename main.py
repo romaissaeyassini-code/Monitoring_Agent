@@ -3,7 +3,7 @@ import psutil
 from ram import get_ram_total , get_ram_used
 from cpu import get_cpu_percent , get_cpu_count
 from disk import get_disk_total , get_disk_usage , get_disk_free
-from network import ping , tcp_ping
+from network import ping, dns_lookup, tcp_ping
 from processes import  head , get_process 
 import database as db
 import models 

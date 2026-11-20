@@ -353,10 +353,122 @@ def receive_processes(data: schemas.ProcessesMetric):
         session.close()
 
 
-
 # ==========================================
 #       METRIC READING ENDPOINTS
 # ==========================================
+
+
+
+# ------------------------------------------
+# PING
+# ------------------------------------------
+
+@app.post("/metrics/ping")
+def receive_ping(data: schemas.PingMetric):
+
+    session = db.sessionlocal()
+
+    try:
+        check_agent(session, data.agent_id)
+
+        metric = models.Ping(
+            agent_id=data.agent_id,
+            host=data.host,
+            connected=data.connected,
+            latency=data.latency,
+            date=data.date
+        )
+
+        session.add(metric)
+        session.commit()
+
+        return {
+            "status": "success",
+            "message": "Ping metric saved",
+            "agent_id": data.agent_id
+        }
+
+    except Exception:
+        session.rollback()
+        raise
+
+    finally:
+        session.close()
+
+
+# ------------------------------------------
+# DNS
+# ------------------------------------------
+
+@app.post("/metrics/dns")
+def receive_dns(data: schemas.DNSMetric):
+
+    session = db.sessionlocal()
+
+    try:
+        check_agent(session, data.agent_id)
+
+        metric = models.DNS(
+            agent_id=data.agent_id,
+            hostname=data.hostname,
+            ip_address=data.ip_address,
+            resolved=data.resolved,
+            date=data.date
+        )
+
+        session.add(metric)
+        session.commit()
+
+        return {
+            "status": "success",
+            "message": "DNS metric saved",
+            "agent_id": data.agent_id
+        }
+
+    except Exception:
+        session.rollback()
+        raise
+
+    finally:
+        session.close()
+
+
+# ------------------------------------------
+# TCP PING
+# ------------------------------------------
+
+@app.post("/metrics/tcp_ping")
+def receive_tcp_ping(data: schemas.TcpPingMetric):
+
+    session = db.sessionlocal()
+
+    try:
+        check_agent(session, data.agent_id)
+
+        metric = models.TcpPing(
+            agent_id=data.agent_id,
+            host=data.host,
+            port=data.port,
+            connected=data.connected,
+            date=data.date
+        )
+
+        session.add(metric)
+        session.commit()
+
+        return {
+            "status": "success",
+            "message": "TCP Ping metric saved",
+            "agent_id": data.agent_id
+        }
+
+    except Exception:
+        session.rollback()
+        raise
+
+    finally:
+        session.close()
+
 
 
 
@@ -645,3 +757,108 @@ def get_latest_dns(agent_id: str):
 
     finally:
         session.close()
+
+
+
+
+# ------------------------------------------
+# NETWORK CONFIGURATION
+# ------------------------------------------
+
+@app.post("/network/config")
+def save_network_config(data: schemas.NetworkConfigCreate):
+
+    session = db.sessionlocal()
+
+    try:
+        # Check if Agent exists
+        agent = session.query(models.Agent).filter(
+            models.Agent.agent_id == data.agent_id
+        ).first()
+
+        if not agent:
+            raise HTTPException(
+                status_code=404,
+                detail="Agent not found"
+            )
+
+        # Find existing configuration
+        config = session.query(models.NetworkConfig).filter(
+            models.NetworkConfig.agent_id == data.agent_id
+        ).first()
+
+        if config:
+            # Update existing configuration
+            config.ping_host = data.ping_host
+            config.dns_hostname = data.dns_hostname
+            config.tcp_host = data.tcp_host
+            config.tcp_port = data.tcp_port
+            config.enabled = data.enabled
+
+            message = "Network configuration updated"
+
+        else:
+            # Create new configuration
+            config = models.NetworkConfig(
+                agent_id=data.agent_id,
+                ping_host=data.ping_host,
+                dns_hostname=data.dns_hostname,
+                tcp_host=data.tcp_host,
+                tcp_port=data.tcp_port,
+                enabled=data.enabled
+            )
+
+            session.add(config)
+            message = "Network configuration created"
+
+        session.commit()
+        session.refresh(config)
+
+        return {
+            "status": "success",
+            "message": message,
+            "agent_id": config.agent_id,
+            "ping_host": config.ping_host,
+            "dns_hostname": config.dns_hostname,
+            "tcp_host": config.tcp_host,
+            "tcp_port": config.tcp_port,
+            "enabled": config.enabled
+        }
+
+    except Exception:
+        session.rollback()
+        raise
+
+    finally:
+        session.close()
+
+
+@app.get("/network/config/{agent_id}")
+def get_network_config(agent_id: str):
+
+    session = db.sessionlocal()
+
+    try:
+        config = session.query(models.NetworkConfig).filter(
+            models.NetworkConfig.agent_id == agent_id
+        ).first()
+
+        if not config:
+            raise HTTPException(
+                status_code=404,
+                detail="Network configuration not found"
+            )
+
+        return {
+            "agent_id": config.agent_id,
+            "ping_host": config.ping_host,
+            "dns_hostname": config.dns_hostname,
+            "tcp_host": config.tcp_host,
+            "tcp_port": config.tcp_port,
+            "enabled": config.enabled,
+            "created_at": config.created_at
+        }
+
+    finally:
+        session.close()
+

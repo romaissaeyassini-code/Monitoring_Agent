@@ -108,3 +108,27 @@ class DNS(Base):
         sql.DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc)
     )
+
+class NetworkConfig(Base):
+    __tablename__ = "network_configs"
+
+    id = sql.Column(sql.Integer, primary_key=True, index=True)
+
+    agent_id = sql.Column(sql.String, nullable=False, index=True)
+
+    ping_host = sql.Column(sql.String, nullable=True)
+    dns_hostname = sql.Column(sql.String, nullable=True)
+
+    tcp_host = sql.Column(sql.String, nullable=True)
+    tcp_port = sql.Column(sql.Integer, nullable=True)
+
+    enabled = sql.Column(
+        sql.Boolean,
+        default=True,
+        nullable=False
+    )
+
+    created_at = sql.Column(
+        sql.DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
