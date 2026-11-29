@@ -1,0 +1,220 @@
+
+/* ===== ELEGANT FUTURISTIC DASHBOARD ===== */
+
+body {
+    background:
+        radial-gradient(ellipse at 15% 15%, #351342 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 20%, #241044 0%, transparent 40%),
+        #0b0712 !important;
+    color: #f8eafa;
+}
+
+/* Remove the grey panels */
+#overview,
+#network,
+section {
+    background: rgba(20, 12, 30, 0.75) !important;
+    border: 1px solid rgba(205, 105, 255, 0.16);
+    box-shadow: none;
+}
+
+/* Give the cards one clean surface */
+.metric-card {
+    position: relative;
+    overflow: hidden;
+    transform: perspective(900px) rotateX(2deg);
+    background: linear-gradient(135deg, #321344, #54216e 55%, #29123e) !important;
+    border: 1px solid rgba(230, 140, 255, 0.35);
+    border-radius: 22px;
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.35),
+        0 0 18px rgba(190, 70, 255, 0.12);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Remove the extra inner frame and glow */
+.metric-card::before,
+.metric-card::after {
+    display: none !important;
+}
+
+/* Elegant 3D hover */
+.metric-card:hover {
+    transform:
+        perspective(900px)
+        rotateX(5deg)
+        rotateY(-4deg)
+        translateY(-9px);
+    box-shadow:
+        0 20px 35px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(210, 80, 255, 0.25);
+    border-color: #d77aff;
+}
+
+.metric-card h3 {
+    color: #e6c5f5 !important;
+    transform: translateZ(15px);
+}
+
+.metric-card p {
+    background: linear-gradient(90deg, #ff70c8, #c58aff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 34px;
+    transform: translateZ(25px);
+}
+
+
+
+
+/* FUTURISTIC HOLOGRAPHIC CARD ANIMATION */
+
+.metric-card {
+    overflow: hidden;
+    isolation: isolate;
+    animation: cardFloat 5s ease-in-out infinite;
+}
+
+/* Neon animated border */
+.metric-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: linear-gradient(
+        120deg,
+        #ff3fa4,
+        #9b5cff,
+        #e879f9,
+        #ff3fa4
+    );
+    background-size: 300% 300%;
+    animation: neonBorder 5s linear infinite;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Floating movement */
+@keyframes cardFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -5px;
+    }
+}
+
+/* Moving neon colors */
+@keyframes neonBorder {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 300% 50%;
+    }
+}
+
+/* Keep the 3D hover effect */
+.metric-card:hover {
+    animation-play-state: paused;
+    transform:
+        perspective(900px)
+        rotateX(7deg)
+        rotateY(-5deg)
+        translateY(-10px)
+        scale(1.02);
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, .45),
+        0 0 25px rgba(255, 63, 164, .25),
+        0 0 45px rgba(155, 92, 255, .18);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .metric-card,
+    .metric-card::before {
+        animation: none;
+    }
+}
+
+/* Hide network status after receiving a result */
+#ping-status,
+#dns-status,
+#tcp-ping-status {
+    display: none;
+}
+
+
+
+/* Simple network tool results */
+
+.network-card input {
+    width: 100%;
+    margin: 8px 0 16px;
+}
+
+.network-card label {
+    display: block;
+    margin-top: 12px;
+}
+
+.network-result {
+    margin-top: 18px;
+    padding: 14px;
+    min-height: 48px;
+    border-radius: 10px;
+    background: #170d20;
+    border: 1px solid #a855f7;
+    color: #f5d0fe;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.network-card button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.network-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.network-card {
+    min-width: 0;
+}
+
+.network-result {
+    margin-top: 18px;
+    padding: 14px;
+    min-height: 48px;
+    border-radius: 10px;
+    background: #170d20;
+    border: 1px solid #a855f7;
+    color: #f5d0fe;
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .network-tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .network-tools-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -862,3 +862,170 @@ def get_network_config(agent_id: str):
     finally:
         session.close()
 
+
+
+# ------------------------------------------
+# IMMEDIATE NETWORK CHECKS
+# ------------------------------------------
+
+@app.post("/network/checks")
+def create_network_check(data: schemas.NetworkCheckCreate):
+
+    session = db.sessionlocal()
+
+    try:
+        agent = session.query(models.Agent).filter(
+            models.Agent.agent_id == data.agent_id
+        ).first()
+
+        if not agent:
+            raise HTTPException(status_code=404, detail="Agent not found")
+
+        if data.check_type not in ["ping", "dns", "tcp_ping"]:
+            raise HTTPException(status_code=400, detail="Invalid check type")
+
+        if not data.target.strip():
+            raise HTTPException(status_code=400, detail="Target is required")
+
+        if data.check_type == "tcp_ping":
+            if data.port is None or not 1 <= data.port <= 65535:
+                raise HTTPException(status_code=400, detail="Invalid TCP port")
+
+        request = models.NetworkCheckRequest(
+            agent_id=data.agent_id,
+            check_type=data.check_type,
+            target=data.target.strip(),
+            port=data.port,
+            status="pending"
+        )
+
+        session.add(request)
+        session.commit()
+        session.refresh(request)
+
+        return {
+            "id": request.id,
+            "status": request.status,
+            "message": "Network check requested"
+        }
+
+    except Exception:
+        session.rollback()
+        raise
+
+    finally:
+        session.close()
+
+
+@app.get("/network/checks/pending/{agent_id}")
+def get_pending_network_checks(agent_id: str):
+
+    session = db.sessionlocal()
+
+    try:
+        requests = session.query(
+            models.NetworkCheckRequest
+        ).filter(
+            models.NetworkCheckRequest.agent_id == agent_id,
+            models.NetworkCheckRequest.status == "pending"
+        ).order_by(
+            models.NetworkCheckRequest.created_at
+        ).limit(10).with_for_update(skip_locked=True).all()
+
+        results = []
+
+        for request in requests:
+            request.status = "running"
+
+            results.append({
+                "id": request.id,
+                "check_type": request.check_type,
+                "target": request.target,
+                "port": request.port
+            })
+
+        session.commit()
+        return results
+
+    except Exception:
+        session.rollback()
+        raise
+
+    finally:
+        session.close()
+
+
+@app.post("/network/checks/{request_id}/result")
+def receive_network_check_result(
+    request_id: int,
+    data: schemas.NetworkCheckResult
+):
+
+    session = db.sessionlocal()
+
+    try:
+        request = session.query(
+            models.NetworkCheckRequest
+        ).filter(
+            models.NetworkCheckRequest.id == request_id
+        ).first()
+
+        if not request:
+            raise HTTPException(status_code=404, detail="Request not found")
+
+        if request.status != "running":
+            raise HTTPException(status_code=409, detail="Request is not running")
+
+        if data.status not in ["completed", "failed"]:
+            raise HTTPException(status_code=400, detail="Invalid status")
+
+        request.status = data.status
+        request.result = data.result
+        request.completed_at = datetime.now(timezone.utc)
+
+        session.commit()
+
+        return {
+            "id": request.id,
+            "status": request.status,
+            "message": "Result received"
+        }
+
+    except Exception:
+        session.rollback()
+        raise
+
+    finally:
+        session.close()
+
+
+@app.get("/network/checks/{request_id}")
+def get_network_check_result(request_id: int):
+
+    session = db.sessionlocal()
+
+    try:
+        request = session.query(
+            models.NetworkCheckRequest
+        ).filter(
+            models.NetworkCheckRequest.id == request_id
+        ).first()
+
+        if not request:
+            raise HTTPException(status_code=404, detail="Request not found")
+
+        return {
+            "id": request.id,
+            "agent_id": request.agent_id,
+            "check_type": request.check_type,
+            "target": request.target,
+            "port": request.port,
+            "status": request.status,
+            "result": request.result,
+            "created_at": request.created_at,
+            "completed_at": request.completed_at
+        }
+
+    finally:
+        session.close()
+

@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/feminine-ai.css">
 </head>
 
 <body>
@@ -126,36 +127,82 @@
     </div>
 </section>
 
-            <!-- Network Monitoring -->
-            <section id="network">
-                <h2>Network Monitoring</h2>
+        
 
-                <div class="metrics-grid">
 
-                    <div class="metric-card">
-                        <h3>Ping</h3>
-                        <p id="ping-value">Waiting...</p>
-                    </div>
+<!-- Network Monitoring -->
+<section id="network" class="page-section">
+    <div class="page-header">
+        <h1>Network Monitoring</h1>
+        <p>Run network checks manually.</p>
+    </div>
 
-                    <div class="metric-card">
-                        <h3>DNS</h3>
-                        <p id="dns-value">Waiting...</p>
-                    </div>
+    <div class="network-tools-grid">
 
-                    <div class="metric-card">
-                        <h3>TCP Ping</h3>
-                        <p id="tcp-ping-value">Waiting...</p>
-                    </div>
+        <!-- PING -->
+        <div class="card network-card">
+            <h2>Ping</h2>
+            <p>Check whether a host is reachable.</p>
 
-                </div>
-            </section>
+            <label for="ping-host">Host / IP Address</label>
+            <input id="ping-host" type="text"
+                   placeholder="192.168.40.131">
+
+            <button id="run-ping">Run Ping</button>
+            <div id="ping-status" hidden></div>
+            <div id="ping-value" class="network-result">
+                No result yet
+            </div>
+        </div>
+
+        <!-- TCP -->
+        <div class="card network-card">
+            <h2>TCP Port Check</h2>
+            <p>Check whether a TCP port is open.</p>
+
+            <label for="tcp-host">Host / IP Address</label>
+            <input id="tcp-host" type="text"
+                   placeholder="192.168.40.131">
+
+            <label for="tcp-port">Port</label>
+            <input id="tcp-port" type="number"
+                   placeholder="8000">
+
+            <button id="run-tcp-ping">Check Port</button>
+            <div id="tcp-ping-status" hidden></div>
+            <div id="tcp-ping-value" class="network-result">
+                No result yet
+            </div>
+        </div>
+
+        <!-- DNS -->
+        <div class="card network-card">
+            <h2>DNS Lookup</h2>
+            <p>Resolve a hostname into an IP address.</p>
+
+            <label for="dns-hostname">Hostname</label>
+            <input id="dns-hostname" type="text"
+                   placeholder="google.com">
+
+            <button id="run-dns">Resolve Host</button>
+            <div id="dns-status" hidden></div>
+            <div id="dns-value" class="network-result">
+                No result yet
+            </div>
+        </div>
+
+    </div>
+</section>
+
+       
+
 
         </main>
 
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script type="module" src="js/app.js"></script>
+    <script type="module" src="js/app.js"></script>
 
 </body>
 </html>

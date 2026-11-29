@@ -292,3 +292,50 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 2026-11-20 14:40:12,169 - INFO - Ping result: {'host': '192.168.40.131', 'connected': True, 'latency': 6.89}
 2026-11-20 14:40:12,173 - INFO - DNS result: {'hostname': 'localhost', 'ip_address': '127.0.0.1', 'resolved': True}
 2026-11-20 14:40:12,175 - INFO - TCP Ping result: {'host': '192.168.40.131', 'port': 8000, 'connected': True, 'latency': 1.26}
+2026-11-29 10:10:54,685 - WARNING - RAM usage is high: 2.33 GB
+2026-11-29 10:10:55,700 - WARNING - the disk is nearly full : 8.51 GB
+2026-11-29 10:10:56,382 - INFO - No network configuration found
+2026-11-29 10:10:56,383 - ERROR - Manual network check listener failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/network/checks/pending/debian00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:10:56,404 - ERROR - Monitoring push failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/agents/register'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:10:58,388 - ERROR - Manual network check listener failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/network/checks/pending/debian00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:11:00,393 - ERROR - Manual network check listener failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/network/checks/pending/debian00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:11:02,400 - ERROR - Manual network check listener failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/network/checks/pending/debian00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:11:04,407 - ERROR - Manual network check listener failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/network/checks/pending/debian00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:11:06,407 - WARNING - RAM usage is high: 2.34 GB
+2026-11-29 10:11:07,411 - WARNING - the disk is nearly full : 8.51 GB
+2026-11-29 10:11:07,589 - ERROR - Manual network check listener failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/network/checks/pending/debian00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:11:07,593 - ERROR - Monitoring push failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/agents/register'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:11:09,597 - ERROR - Manual network check listener failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/network/checks/pending/debian00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:11:11,604 - ERROR - Manual network check listener failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/network/checks/pending/debian00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:11:13,609 - ERROR - Manual network check listener failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/network/checks/pending/debian00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:11:15,616 - ERROR - Manual network check listener failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/network/checks/pending/debian00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:14:23,894 - WARNING - RAM usage is high: 2.33 GB
+2026-11-29 10:14:24,906 - WARNING - the disk is nearly full : 8.51 GB
+2026-11-29 10:14:25,219 - INFO - No network configuration found
+2026-11-29 10:14:25,221 - ERROR - Manual network check listener failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/network/checks/pending/debian00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:14:25,242 - ERROR - Monitoring push failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/agents/register'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:14:27,227 - ERROR - Manual network check listener failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/network/checks/pending/debian00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:14:29,234 - ERROR - Manual network check listener failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/network/checks/pending/debian00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:14:31,240 - ERROR - Manual network check listener failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/network/checks/pending/debian00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:14:33,246 - ERROR - Manual network check listener failed: Client error '404 Not Found' for url 'http://192.168.40.131:8000/network/checks/pending/debian00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-11-29 10:14:35,245 - WARNING - RAM usage is high: 2.33 GB
+2026-11-29 10:14:36,249 - WARNING - the disk is nearly full : 8.51 GB
+2026-11-29 10:14:36,390 - ERROR - Manual network check listener failed: Server disconnected without sending a response.

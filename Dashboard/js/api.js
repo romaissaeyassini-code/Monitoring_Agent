@@ -31,16 +31,45 @@ export function saveApiUrl(url) {
     return cleanUrl;
 }
 
+
 // Test connection with Central Server
 export async function testConnection(url) {
-    const response = await fetch(`${url}/`);
 
-    if (!response.ok) {
-        throw new Error("Central Server is not responding correctly");
+    const controller = new AbortController();
+
+    const timeout = setTimeout(() => {
+        controller.abort();
+    }, 8000);
+
+    try {
+        const response = await fetch(`${url}/`, {
+            method: "GET",
+            signal: controller.signal
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                "Central Server returned HTTP " + response.status
+            );
+        }
+
+        return true;
+
+    } catch (error) {
+
+        if (error.name === "AbortError") {
+            throw new Error(
+                "Connection timeout: Central API did not respond within 8 seconds."
+            );
+        }
+
+        throw error;
+
+    } finally {
+        clearTimeout(timeout);
     }
-
-    return true;
 }
+
 
 
 

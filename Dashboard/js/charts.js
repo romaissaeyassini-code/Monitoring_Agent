@@ -21,33 +21,75 @@ function createHistoryChart(canvasId, label, color) {
                 label: label,
                 data: [],
                 borderColor: color,
-                backgroundColor: color + "22",
-                borderWidth: 2,
+                backgroundColor: color + "20",
+                borderWidth: 3,
                 fill: true,
-                tension: 0.35,
-                pointRadius: 2
+                tension: 0.4,
+                pointRadius: 3,
+                pointHoverRadius: 7,
+                pointBackgroundColor: color,
+                pointBorderColor: "#ffffff",
+                pointBorderWidth: 1.5,
+                pointHoverBackgroundColor: "#ffffff",
+                pointHoverBorderColor: color,
+                pointHoverBorderWidth: 3
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
             animation: false,
+            interaction: {
+                intersect: false,
+                mode: "index"
+            },
             plugins: {
                 legend: {
                     labels: {
-                        color: "#cbd5e1"
+                        color: "#f4d9ff",
+                        usePointStyle: true,
+                        pointStyle: "circle",
+                        padding: 20,
+                        font: {
+                            family: "Arial",
+                            size: 12
+                        }
                     }
+                },
+                tooltip: {
+                    backgroundColor: "rgba(15, 7, 27, 0.95)",
+                    titleColor: "#ff72c6",
+                    bodyColor: "#f5eaff",
+                    borderColor: color,
+                    borderWidth: 1,
+                    padding: 12,
+                    displayColors: true
                 }
             },
             scales: {
                 x: {
-                    ticks: { color: "#94a3b8" },
-                    grid: { color: "#263244" }
+                    ticks: {
+                        color: "#bda6d2"
+                    },
+                    grid: {
+                        color: "rgba(180, 90, 255, 0.10)"
+                    },
+                    border: {
+                        color: "rgba(220, 100, 255, 0.3)"
+                    }
                 },
                 y: {
                     beginAtZero: true,
-                    ticks: { color: "#94a3b8" },
-                    grid: { color: "#263244" }
+                    ticks: {
+                        color: "#bda6d2",
+                        callback: value => value + "%"
+                    },
+                    grid: {
+                        color: "rgba(180, 90, 255, 0.13)"
+                    },
+                    border: {
+                        color: "rgba(220, 100, 255, 0.3)"
+                    }
                 }
             }
         }
@@ -55,9 +97,9 @@ function createHistoryChart(canvasId, label, color) {
 }
 
 export function initializeHistoryCharts() {
-    createHistoryChart("cpu-history-chart", "CPU Usage (%)", "#38bdf8");
-    createHistoryChart("ram-history-chart", "RAM Usage (%)", "#a78bfa");
-    createHistoryChart("disk-history-chart", "Disk Usage (%)", "#34d399");
+    createHistoryChart("cpu-history-chart", "CPU Usage (%)", "#ff3fa4");
+    createHistoryChart("ram-history-chart", "RAM Usage (%)", "#b45cff");
+    createHistoryChart("disk-history-chart", "Disk Usage (%)", "#ff79d1");
 }
 
 function updateHistoryChart(canvasId, records, valueCalculator, label) {

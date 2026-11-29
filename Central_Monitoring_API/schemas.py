@@ -80,3 +80,15 @@ class NetworkConfigCreate(BaseModel):
     tcp_port: int | None = None
 
     enabled: bool = True
+
+
+class NetworkCheckCreate(BaseModel):
+    agent_id: str
+    check_type: str
+    target: str
+    port: int | None = None
+
+
+class NetworkCheckResult(BaseModel):
+    status: str
+    result: dict

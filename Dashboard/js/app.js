@@ -15,6 +15,8 @@ import {
     updateDiskHistory
 } from "./charts.js";
 
+import "./network-config.js";
+
 // =====================================
 // HTML ELEMENTS
 // =====================================
@@ -91,6 +93,7 @@ async function loadMetrics() {
     const agentId = agentSelect.value;
 
     if (!agentId) return;
+    // LOAD NETWORK METRICS
 
     try {
         const [cpu, ram, disk] = await Promise.all([

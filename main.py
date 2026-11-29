@@ -13,6 +13,7 @@ from config_logges import logg
 import asyncio
 import platform
 import httpx
+import requests
 
 from datetime import datetime, timezone
 from config import AGENT_ID, CENTRAL_API_URL
@@ -199,6 +200,9 @@ async def collect_and_push():
                 }
             )
 
+
+
+
         logg.info("Metrics successfully pushed to Central Server")
 
     except Exception as error:
@@ -209,6 +213,219 @@ async def collect_and_push():
         session.close()
 
 
+
+# ------------------------------------------
+# NETWORK MONITORING - SEPARATE COLLECTION
+# ------------------------------------------
+
+async def collect_network_metrics():
+
+    session = db.sessionlocal()
+    timestamp = datetime.now(timezone.utc)
+
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+
+            # Get network configuration from Central API
+            response = await client.get(
+                f"{CENTRAL_API_URL}/network/config/{AGENT_ID}"
+            )
+
+            if response.status_code == 404:
+                logg.info("No network configuration found")
+                return
+
+            response.raise_for_status()
+            config = response.json()
+
+            if not config.get("enabled", False):
+                logg.info("Network monitoring is disabled")
+                return
+
+            results = []
+
+            # PING
+            ping_host = config.get("ping_host")
+
+            if ping_host:
+                result = await asyncio.to_thread(ping, ping_host)
+
+                session.add(models.Ping(
+                    agent_id=AGENT_ID,
+                    host=result["host"],
+                    connected=result["connected"],
+                    latency=result["latency"],
+                    date=timestamp
+                ))
+
+                results.append((
+                    "/metrics/ping",
+                    {
+                        "agent_id": AGENT_ID,
+                        **result,
+                        "date": timestamp.isoformat()
+                    }
+                ))
+
+            # DNS - executed every 5 minutes
+            # The scheduler controls this separately below.
+
+            # TCP PING
+            tcp_host = config.get("tcp_host")
+            tcp_port = config.get("tcp_port")
+
+            if tcp_host and tcp_port:
+                result = await asyncio.to_thread(
+                    tcp_ping, tcp_host, int(tcp_port)
+                )
+
+                session.add(models.TcpPing(
+                    agent_id=AGENT_ID,
+                    host=result["host"],
+                    port=result["port"],
+                    connected=result["connected"],
+                    date=timestamp
+                ))
+
+                results.append((
+                    "/metrics/tcp_ping",
+                    {
+                        "agent_id": AGENT_ID,
+                        "host": result["host"],
+                        "port": result["port"],
+                        "connected": result["connected"],
+                        "date": timestamp.isoformat()
+                    }
+                ))
+
+            # Save locally first
+            session.commit()
+
+            # Push results to Central API
+            for endpoint, data in results:
+                push_response = await client.post(
+                    f"{CENTRAL_API_URL}{endpoint}",
+                    json=data
+                )
+                push_response.raise_for_status()
+
+            logg.info("Ping and TCP monitoring completed")
+
+    except Exception as error:
+        session.rollback()
+        logg.error(f"Network monitoring failed: {error}")
+
+    finally:
+        session.close()
+
+
+
+
+
+
+# ------------------------------------------
+# MANUAL NETWORK CHECK REQUESTS
+# ------------------------------------------
+
+async def process_pending_network_checks():
+
+    async with httpx.AsyncClient(timeout=15.0) as client:
+
+        while True:
+
+            try:
+                # Ask Central API for pending requests
+                response = await client.get(
+                    f"{CENTRAL_API_URL}/network/checks/pending/{AGENT_ID}"
+                )
+
+                response.raise_for_status()
+
+                requests_list = response.json()
+
+
+                logg.info(
+                    f"Received {len(requests_list)} pending network checks"
+                )
+
+                for request in requests_list:
+
+                    request_id = request["id"]
+                    check_type = request["check_type"]
+                    target = request["target"]
+
+                    try:
+                        # Execute PING
+                        if check_type == "ping":
+                            result = await asyncio.to_thread(
+                                ping, target
+                            )
+
+                        # Execute DNS
+                        elif check_type == "dns":
+                            result = await asyncio.to_thread(
+                                dns_lookup, target
+                            )
+
+                        # Execute TCP PING
+                        elif check_type == "tcp_ping":
+                            port = int(request["port"])
+
+                            result = await asyncio.to_thread(
+                                tcp_ping, target, port
+                            )
+
+                        else:
+                            raise ValueError(
+                                f"Unknown check type: {check_type}"
+                            )
+
+                        result_status = "completed"
+
+                    except Exception as check_error:
+
+                        result = {
+                            "error": str(check_error)
+                        }
+
+                        result_status = "failed"
+
+                    # Send result back to Central API
+                    result_response = await client.post(
+                        f"{CENTRAL_API_URL}/network/checks/{request_id}/result",
+                        json={
+                            "status": result_status,
+                            "result": result
+                        }
+                    )
+
+                    result_response.raise_for_status()
+
+                    logg.info(
+                        f"Manual {check_type} check #{request_id}: "
+                        f"{result_status}"
+                    )
+
+            except asyncio.CancelledError:
+                raise
+
+            except Exception as error:
+                logg.error(
+                    f"Manual network check listener failed: {error}"
+                )
+
+            await asyncio.sleep(2)
+
+
+
+
+
+# ------------------------------------------
+# NETWORK BACKGROUND LOOP
+# ------------------------------------------
+
+
+
 # Background task: repeat every 10 seconds
 async def monitoring_loop():
 
@@ -217,20 +434,39 @@ async def monitoring_loop():
         await asyncio.sleep(10)
 
 
+
+    
 # Start and stop background task
+
 @app.on_event("startup")
 async def start_monitoring():
-    app.state.monitoring_task = asyncio.create_task(monitoring_loop())
+
+    app.state.monitoring_task = asyncio.create_task(
+        monitoring_loop()
+    )
+
+    app.state.manual_network_task = asyncio.create_task(
+        process_pending_network_checks()
+    )
+        logg.info("Manual network check worker started")
 
 
 @app.on_event("shutdown")
 async def stop_monitoring():
-    app.state.monitoring_task.cancel()
 
-    try:
-        await app.state.monitoring_task
-    except asyncio.CancelledError:
-        pass
+    tasks = [
+        app.state.monitoring_task,
+        app.state.manual_network_task
+    ]
+
+    for task in tasks:
+        task.cancel()
+
+    for task in tasks:
+        try:
+            await task
+        except asyncio.CancelledError:
+            pass
 
 
 @app.get("/Home")
@@ -356,9 +592,61 @@ def disk():
 
     
 
+
 @app.get("/PING/{host}")
 def PING(host: str):
-    return ping(host)
+
+    session = db.sessionlocal()
+
+    try:
+        agent_id = AGENT_ID
+
+        # Execute the ping test
+        result = ping(host)
+
+        # Save the result in PostgreSQL
+        data = models.Ping(
+            agent_id=agent_id,
+            host=result["host"],
+            connected=result["connected"],
+            latency=result["latency"]
+        )
+
+        session.add(data)
+        session.commit()
+        session.refresh(data)
+
+                # Send Ping result to Central API
+        response = requests.post(
+            f"{CENTRAL_API_URL}/metrics/ping",
+            json={
+                "agent_id": AGENT_ID,
+                "host": data.host,
+                "connected": data.connected,
+                "latency": data.latency,
+                "date": data.date.isoformat()
+            },
+            timeout=5
+        )
+
+        response.raise_for_status()
+
+        return {
+            "The ID": data.id,
+            "The Agent ID": data.agent_id,
+            "The Host": data.host,
+            "The Connected": data.connected,
+            "The Latency": data.latency,
+            "The Date": data.date
+        }
+
+    except Exception:
+        session.rollback()
+        raise
+
+    finally:
+        session.close()
+
     
 
 
@@ -393,6 +681,21 @@ def TCP_PING(host:str , port:int):
 
         session.add(ping)
         session.commit()
+
+                # Send TCP Ping result to Central API
+        response = requests.post(
+            f"{CENTRAL_API_URL}/metrics/tcp_ping",
+            json={
+                "agent_id": AGENT_ID,
+                "host": ping.host,
+                "port": ping.port,
+                "connected": ping.connected,
+                "date": ping.date.isoformat()
+            },
+            timeout=5
+        )
+
+        response.raise_for_status()
         
     #for fastapi 
         return {
@@ -412,6 +715,65 @@ def TCP_PING(host:str , port:int):
         session.close()
 
 
+
+
+@app.get("/DNS/{hostname}")
+def DNS(hostname: str):
+
+    session = db.sessionlocal()
+
+    try:
+        agent_id = AGENT_ID
+
+        # Execute DNS lookup
+        result = dns_lookup(hostname)
+
+        # Save the result in PostgreSQL
+        data = models.DNS(
+            agent_id=agent_id,
+            hostname=result["hostname"],
+            ip_address=result["ip_address"],
+            resolved=result["resolved"]
+        )
+
+        session.add(data)
+        session.commit()
+        session.refresh(data)
+
+
+                # Send DNS result to Central API
+        import requests
+
+        response = requests.post(
+            f"{CENTRAL_API_URL}/metrics/dns",
+            json={
+                "agent_id": AGENT_ID,
+                "hostname": data.hostname,
+                "ip_address": data.ip_address,
+                "resolved": data.resolved,
+                "date": data.date.isoformat()
+            },
+            timeout=5
+        )
+
+        response.raise_for_status()
+
+
+        return {
+            "The ID": data.id,
+            "The Agent ID": data.agent_id,
+            "The Hostname": data.hostname,
+            "The IP Address": data.ip_address,
+            "The Resolved": data.resolved,
+            "The Date": data.date
+        }
+
+    except Exception:
+        session.rollback()
+        raise
+
+    finally:
+        session.close()
 
 
 @app.get("/process")

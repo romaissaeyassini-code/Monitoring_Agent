@@ -1,22 +1,27 @@
 
 /* =========================
-   GLOBAL SETTINGS
+   MONITORPRO - PINK AI THEME
 ========================= */
 
 :root {
-    --bg-primary: #0f172a;
-    --bg-secondary: #1e293b;
-    --bg-card: #1e293b;
+    --bg-primary: #fff7fc;
+    --bg-secondary: #f9edff;
+    --bg-card: #ffffff;
 
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
+    --text-primary: #392747;
+    --text-secondary: #927d9e;
 
-    --accent: #3b82f6;
-    --border: #334155;
+    --accent: #c084fc;
+    --accent-pink: #f09acb;
+    --accent-purple: #a78bfa;
 
-    --success: #22c55e;
-    --warning: #f59e0b;
-    --danger: #ef4444;
+    --border: #f0dff5;
+
+    --success: #55c99a;
+    --warning: #f5b95c;
+    --danger: #f0789b;
+
+    --shadow: 0 8px 25px rgba(177, 125, 190, 0.10);
 }
 
 /* Reset */
@@ -28,8 +33,8 @@
 
 /* Page */
 body {
-    font-family: Arial, sans-serif;
-    background-color: var(--bg-primary);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #fff7fc, #f8f0ff);
     color: var(--text-primary);
     min-height: 100vh;
 }
@@ -49,4 +54,5 @@ section h2 {
     margin-bottom: 20px;
     font-size: 20px;
     font-weight: 600;
+    color: #8052a5;
 }

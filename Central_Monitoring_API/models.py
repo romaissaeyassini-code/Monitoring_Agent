@@ -132,3 +132,32 @@ class NetworkConfig(Base):
         sql.DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc)
     )
+
+class NetworkCheckRequest(Base):
+    __tablename__ = "network_check_requests"
+
+    id = sql.Column(sql.Integer, primary_key=True, index=True)
+    agent_id = sql.Column(sql.String, nullable=False, index=True)
+
+    check_type = sql.Column(sql.String, nullable=False)
+    target = sql.Column(sql.String, nullable=False)
+    port = sql.Column(sql.Integer, nullable=True)
+
+    status = sql.Column(
+        sql.String,
+        nullable=False,
+        default="pending",
+        index=True
+    )
+
+    result = sql.Column(sql.JSON, nullable=True)
+
+    created_at = sql.Column(
+        sql.DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+    completed_at = sql.Column(
+        sql.DateTime(timezone=True),
+        nullable=True
+    )
