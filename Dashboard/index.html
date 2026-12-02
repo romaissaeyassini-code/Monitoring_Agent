@@ -14,195 +14,188 @@
 </head>
 
 <body>
+<div class="dashboard">
 
-    <div class="dashboard">
+    <aside class="sidebar">
+        <h2>Monitor<span>Pro</span></h2>
+        <nav>
+            <a href="#overview">Overview</a>
+            <a href="#system">System Monitoring</a>
+            <a href="#network">Network Monitoring</a>
+            <a href="#settings">Settings</a>
+        </nav>
+    </aside>
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <h2>Monitor<span>Pro</span></h2>
+    <main class="main-content">
 
-            <nav>
-                <a href="#overview">Overview</a>
-                <a href="#system">System Monitoring</a>
-                <a href="#network">Network Monitoring</a>
-                <a href="#settings">Settings</a>
-            </nav>
-        </aside>
+        <header class="topbar">
+            <h1>Monitoring Dashboard</h1>
+            <p>Server monitoring and management</p>
+        </header>
 
-        <!-- Main Content -->
-        <main class="main-content">
+        <!-- Agent Selection -->
+        <div class="agent-selector">
+            <label for="agent-select">Monitoring Agent</label>
+            <select id="agent-select">
+                <option value="">Loading Agents...</option>
+            </select>
+        </div>
 
-            <header class="topbar">
-                <h1>Monitoring Dashboard</h1>
-                <p>Server monitoring and management</p>
-            </header>
+        <!-- System Overview -->
+        <section id="overview">
+            <h2>System Overview</h2>
 
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>CPU Usage</h3>
+                    <p id="cpu-value">-- %</p>
+                </div>
 
-<!-- Agent Selection -->
-<div class="agent-selector">
-    <label for="agent-select">Monitoring Agent</label>
+                <div class="metric-card">
+                    <h3>RAM Usage</h3>
+                    <p id="ram-value">-- %</p>
+                </div>
 
-    <select id="agent-select">
-        <option value="">Loading Agents...</option>
-    </select>
+                <div class="metric-card">
+                    <h3>Disk Usage</h3>
+                    <p id="disk-value">-- %</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Historical Monitoring -->
+        <section id="system">
+            <h2>Historical Monitoring</h2>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>CPU History</h3>
+                    <div style="height:260px;">
+                        <canvas id="cpu-history-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h3>RAM History</h3>
+                    <div style="height:260px;">
+                        <canvas id="ram-history-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Disk History</h3>
+                    <div style="height:260px;">
+                        <canvas id="disk-history-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Network Monitoring: one section only -->
+        <section id="network" class="page-section">
+            <div class="page-header">
+                <h1>Network Monitoring</h1>
+                <p>Manual network diagnostics and connectivity tests.</p>
+            </div>
+
+            <div class="network-tools-grid">
+
+                <!-- PING -->
+                <div class="card network-card">
+                    <div class="network-card-heading">
+                        <span class="network-icon">◉</span>
+                        <h2>Ping Test</h2>
+                    </div>
+
+                    <p>Check whether a host is reachable.</p>
+
+                    <label for="ping-host">Host / IP Address</label>
+                    <input id="ping-host" type="text"
+                           placeholder="192.168.40.131">
+
+                    <button id="run-ping">Run Ping</button>
+
+                    <div id="ping-status" hidden></div>
+                    <div id="ping-value" class="network-result">
+                        <span class="result-placeholder">No result yet</span>
+                    </div>
+                </div>
+
+                <!-- TCP -->
+                <div class="card network-card">
+                    <div class="network-card-heading">
+                        <span class="network-icon">⌁</span>
+                        <h2>TCP Port Check</h2>
+                    </div>
+
+                    <p>Check whether a TCP port is accepting connections.</p>
+
+                    <label for="tcp-host">Host / IP Address</label>
+                    <input id="tcp-host" type="text"
+                           placeholder="192.168.40.131">
+
+                    <label for="tcp-port">Port</label>
+                    <input id="tcp-port" type="number"
+                           placeholder="8000">
+
+                    <button id="run-tcp-ping">Check Port</button>
+
+                    <div id="tcp-ping-status" hidden></div>
+                    <div id="tcp-ping-value" class="network-result">
+                        <span class="result-placeholder">No result yet</span>
+                    </div>
+                </div>
+
+                <!-- DNS -->
+                <div class="card network-card">
+                    <div class="network-card-heading">
+                        <span class="network-icon">◎</span>
+                        <h2>DNS Lookup</h2>
+                    </div>
+
+                    <p>Resolve a hostname into its IP address.</p>
+
+                    <label for="dns-hostname">Hostname</label>
+                    <input id="dns-hostname" type="text"
+                           placeholder="google.com">
+
+                    <button id="run-dns">Resolve Host</button>
+
+                    <div id="dns-status" hidden></div>
+                    <div id="dns-value" class="network-result">
+                        <span class="result-placeholder">No result yet</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Settings -->
+        <section id="settings">
+            <h2>Central Server Settings</h2>
+
+            <div class="metric-card">
+                <h3>Central API URL</h3>
+
+                <input
+                    type="url"
+                    id="central-api-url"
+                    placeholder="http://192.168.40.131:8000"
+                >
+
+                <button id="save-api-url">
+                    Save Connection
+                </button>
+
+                <p id="connection-status">Not configured</p>
+            </div>
+        </section>
+
+    </main>
 </div>
 
-      
-            <!-- Overview -->
-            <section id="overview">
-                <h2>System Overview</h2>
-
-                <div class="metrics-grid">
-
-                    <div class="metric-card">
-                        <h3>CPU Usage</h3>
-                        <p id="cpu-value">-- %</p>
-                    </div>
-
-                    <div class="metric-card">
-                        <h3>RAM Usage</h3>
-                        <p id="ram-value">-- %</p>
-                    </div>
-
-                    <div class="metric-card">
-                        <h3>Disk Usage</h3>
-                        <p id="disk-value">-- %</p>
-                    </div>
-
-                </div>
-            </section>
-
-
-
-<!-- Historical Monitoring -->
-<section id="system">
-    <h2>Historical Monitoring</h2>
-
-    <div class="metrics-grid">
-
-        <div class="metric-card">
-            <h3>CPU History</h3>
-            <div style="height: 260px;">
-                <canvas id="cpu-history-chart"></canvas>
-            </div>
-        </div>
-
-        <div class="metric-card">
-            <h3>RAM History</h3>
-            <div style="height: 260px;">
-                <canvas id="ram-history-chart"></canvas>
-            </div>
-        </div>
-
-        <div class="metric-card">
-            <h3>Disk History</h3>
-            <div style="height: 260px;">
-                <canvas id="disk-history-chart"></canvas>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-
-
-<!-- Settings -->
-<section id="settings">
-    <h2>Central Server Settings</h2>
-
-    <div class="metric-card">
-        <h3>Central API URL</h3>
-
-        <input
-            type="url"
-            id="central-api-url"
-            placeholder="http://192.168.40.131:8000"
-        >
-
-        <button id="save-api-url">
-            Save Connection
-        </button>
-
-        <p id="connection-status">Not configured</p>
-    </div>
-</section>
-
-        
-
-
-<!-- Network Monitoring -->
-<section id="network" class="page-section">
-    <div class="page-header">
-        <h1>Network Monitoring</h1>
-        <p>Run network checks manually.</p>
-    </div>
-
-    <div class="network-tools-grid">
-
-        <!-- PING -->
-        <div class="card network-card">
-            <h2>Ping</h2>
-            <p>Check whether a host is reachable.</p>
-
-            <label for="ping-host">Host / IP Address</label>
-            <input id="ping-host" type="text"
-                   placeholder="192.168.40.131">
-
-            <button id="run-ping">Run Ping</button>
-            <div id="ping-status" hidden></div>
-            <div id="ping-value" class="network-result">
-                No result yet
-            </div>
-        </div>
-
-        <!-- TCP -->
-        <div class="card network-card">
-            <h2>TCP Port Check</h2>
-            <p>Check whether a TCP port is open.</p>
-
-            <label for="tcp-host">Host / IP Address</label>
-            <input id="tcp-host" type="text"
-                   placeholder="192.168.40.131">
-
-            <label for="tcp-port">Port</label>
-            <input id="tcp-port" type="number"
-                   placeholder="8000">
-
-            <button id="run-tcp-ping">Check Port</button>
-            <div id="tcp-ping-status" hidden></div>
-            <div id="tcp-ping-value" class="network-result">
-                No result yet
-            </div>
-        </div>
-
-        <!-- DNS -->
-        <div class="card network-card">
-            <h2>DNS Lookup</h2>
-            <p>Resolve a hostname into an IP address.</p>
-
-            <label for="dns-hostname">Hostname</label>
-            <input id="dns-hostname" type="text"
-                   placeholder="google.com">
-
-            <button id="run-dns">Resolve Host</button>
-            <div id="dns-status" hidden></div>
-            <div id="dns-value" class="network-result">
-                No result yet
-            </div>
-        </div>
-
-    </div>
-</section>
-
-       
-
-
-        </main>
-
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script type="module" src="js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="js/app.js"></script>
 
 </body>
 </html>

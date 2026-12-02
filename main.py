@@ -448,7 +448,7 @@ async def start_monitoring():
     app.state.manual_network_task = asyncio.create_task(
         process_pending_network_checks()
     )
-        logg.info("Manual network check worker started")
+    logg.info("Manual network check worker started")
 
 
 @app.on_event("shutdown")

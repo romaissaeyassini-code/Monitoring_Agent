@@ -36,6 +36,9 @@ apiInput.value = getApiUrl();
 // LOAD AGENTS
 // =====================================
 
+
+
+
 async function loadAgents() {
 
     if (!getApiUrl()) {
@@ -74,6 +77,16 @@ async function loadAgents() {
             agentSelect.appendChild(option);
         });
 
+        // Restore the previously selected Agent
+        const savedAgent = localStorage.getItem("selected_agent_id");
+
+        if (
+            savedAgent &&
+            agents.some(agent => agent.agent_id === savedAgent)
+        ) {
+            agentSelect.value = savedAgent;
+        }
+
         await loadMetrics();
 
     } catch (error) {
@@ -83,6 +96,13 @@ async function loadAgents() {
         console.error("Agent loading error:", error);
     }
 }
+
+// Save the selected Agent whenever it changes
+agentSelect.addEventListener("change", () => {
+    localStorage.setItem("selected_agent_id", agentSelect.value);
+});
+
+
 
 // =====================================
 // LOAD LATEST METRICS
