@@ -15359,3 +15359,207 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 2026-12-05 16:15:56,721 - INFO - Received 0 pending network checks
 2026-12-05 16:15:56,811 - INFO - Metrics successfully pushed to Central Server
 2026-12-05 16:15:58,735 - INFO - Received 0 pending network checks
+2026-12-05 16:16:00,747 - INFO - Received 0 pending network checks
+2026-12-05 16:16:02,762 - INFO - Received 0 pending network checks
+2026-12-05 16:16:04,776 - INFO - Received 0 pending network checks
+2026-12-05 16:16:06,786 - INFO - Received 0 pending network checks
+2026-12-05 16:16:06,813 - WARNING - RAM usage is high: 2.53 GB
+2026-12-05 16:16:07,815 - WARNING - the disk is nearly full : 10.44 GB
+2026-12-05 16:16:08,013 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:16:08,795 - INFO - Received 0 pending network checks
+2026-12-05 16:16:10,804 - INFO - Received 0 pending network checks
+2026-12-05 16:16:12,818 - INFO - Received 0 pending network checks
+2026-12-05 16:16:14,827 - INFO - Received 0 pending network checks
+2026-12-05 16:16:16,839 - INFO - Received 0 pending network checks
+2026-12-05 16:16:18,018 - WARNING - RAM usage is high: 2.53 GB
+2026-12-05 16:16:19,022 - WARNING - the disk is nearly full : 10.44 GB
+2026-12-05 16:16:19,188 - INFO - Received 0 pending network checks
+2026-12-05 16:16:19,249 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:16:21,198 - INFO - Received 0 pending network checks
+2026-12-05 16:16:23,218 - INFO - Received 0 pending network checks
+2026-12-05 16:16:25,231 - INFO - Received 0 pending network checks
+2026-12-05 16:16:27,244 - INFO - Received 0 pending network checks
+2026-12-05 16:16:29,251 - WARNING - RAM usage is high: 2.53 GB
+2026-12-05 16:16:30,254 - WARNING - the disk is nearly full : 10.44 GB
+2026-12-05 16:16:30,387 - INFO - Received 0 pending network checks
+2026-12-05 16:16:30,461 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:16:32,401 - INFO - Received 0 pending network checks
+2026-12-05 16:16:34,413 - INFO - Received 0 pending network checks
+2026-12-05 16:16:36,425 - INFO - Received 0 pending network checks
+2026-12-05 16:16:38,435 - INFO - Received 0 pending network checks
+2026-12-05 16:16:40,446 - INFO - Received 0 pending network checks
+2026-12-05 16:16:40,464 - WARNING - RAM usage is high: 2.54 GB
+2026-12-05 16:16:41,467 - WARNING - the disk is nearly full : 10.44 GB
+2026-12-05 16:16:41,673 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:16:42,459 - INFO - Received 0 pending network checks
+2026-12-05 16:16:44,469 - INFO - Received 0 pending network checks
+2026-12-05 16:16:46,478 - INFO - Received 0 pending network checks
+2026-12-05 16:16:48,494 - INFO - Received 0 pending network checks
+2026-12-05 16:16:50,506 - INFO - Received 0 pending network checks
+2026-12-05 16:16:51,676 - WARNING - RAM usage is high: 2.54 GB
+2026-12-05 16:16:52,680 - WARNING - the disk is nearly full : 10.44 GB
+2026-12-05 16:16:52,810 - INFO - Received 0 pending network checks
+2026-12-05 16:16:52,865 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:16:54,823 - INFO - Received 0 pending network checks
+2026-12-05 16:16:56,841 - INFO - Received 0 pending network checks
+2026-12-05 16:16:58,852 - INFO - Received 0 pending network checks
+2026-12-05 16:17:00,862 - INFO - Received 0 pending network checks
+2026-12-05 16:17:02,866 - WARNING - RAM usage is high: 2.54 GB
+2026-12-05 16:17:03,870 - WARNING - the disk is nearly full : 10.44 GB
+2026-12-05 16:17:04,010 - INFO - Received 0 pending network checks
+2026-12-05 16:17:04,086 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:17:06,024 - INFO - Received 0 pending network checks
+2026-12-05 16:17:08,037 - INFO - Received 0 pending network checks
+2026-12-05 16:17:10,048 - INFO - Received 0 pending network checks
+2026-12-05 16:17:12,061 - INFO - Received 0 pending network checks
+2026-12-05 16:17:14,072 - INFO - Received 0 pending network checks
+2026-12-05 16:17:14,088 - WARNING - RAM usage is high: 2.53 GB
+2026-12-05 16:17:15,091 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:17:15,301 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:17:16,082 - INFO - Received 0 pending network checks
+2026-12-05 16:17:18,094 - INFO - Received 0 pending network checks
+2026-12-05 16:17:20,106 - INFO - Received 0 pending network checks
+2026-12-05 16:17:22,118 - INFO - Received 0 pending network checks
+2026-12-05 16:17:24,131 - INFO - Received 0 pending network checks
+2026-12-05 16:17:25,302 - WARNING - RAM usage is high: 2.54 GB
+2026-12-05 16:17:26,305 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:17:26,459 - INFO - Received 0 pending network checks
+2026-12-05 16:17:26,529 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:17:28,472 - INFO - Received 0 pending network checks
+2026-12-05 16:17:30,485 - INFO - Received 0 pending network checks
+2026-12-05 16:17:32,496 - INFO - Received 0 pending network checks
+2026-12-05 16:17:34,506 - INFO - Received 0 pending network checks
+2026-12-05 16:17:36,518 - INFO - Received 0 pending network checks
+2026-12-05 16:17:36,530 - WARNING - RAM usage is high: 2.54 GB
+2026-12-05 16:17:37,534 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:17:37,735 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:17:38,530 - INFO - Received 0 pending network checks
+2026-12-05 16:17:40,541 - INFO - Received 0 pending network checks
+2026-12-05 16:17:42,554 - INFO - Received 0 pending network checks
+2026-12-05 16:17:44,569 - INFO - Received 0 pending network checks
+2026-12-05 16:17:46,581 - INFO - Received 0 pending network checks
+2026-12-05 16:17:47,738 - WARNING - RAM usage is high: 2.54 GB
+2026-12-05 16:17:48,742 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:17:48,908 - INFO - Received 0 pending network checks
+2026-12-05 16:17:48,970 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:17:50,918 - INFO - Received 0 pending network checks
+2026-12-05 16:17:52,928 - INFO - Received 0 pending network checks
+2026-12-05 16:17:54,940 - INFO - Received 0 pending network checks
+2026-12-05 16:17:56,954 - INFO - Received 0 pending network checks
+2026-12-05 16:17:58,966 - INFO - Received 0 pending network checks
+2026-12-05 16:17:58,972 - WARNING - RAM usage is high: 2.55 GB
+2026-12-05 16:17:59,976 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:18:00,200 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:18:00,979 - INFO - Received 0 pending network checks
+2026-12-05 16:18:02,991 - INFO - Received 0 pending network checks
+2026-12-05 16:18:05,003 - INFO - Received 0 pending network checks
+2026-12-05 16:18:07,014 - INFO - Received 0 pending network checks
+2026-12-05 16:18:09,026 - INFO - Received 0 pending network checks
+2026-12-05 16:18:10,203 - WARNING - RAM usage is high: 2.55 GB
+2026-12-05 16:18:11,205 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:18:11,367 - INFO - Received 0 pending network checks
+2026-12-05 16:18:11,434 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:18:13,379 - INFO - Received 0 pending network checks
+2026-12-05 16:18:15,390 - INFO - Received 0 pending network checks
+2026-12-05 16:18:17,403 - INFO - Received 0 pending network checks
+2026-12-05 16:18:19,416 - INFO - Received 0 pending network checks
+2026-12-05 16:18:21,426 - INFO - Received 0 pending network checks
+2026-12-05 16:18:21,436 - WARNING - RAM usage is high: 2.54 GB
+2026-12-05 16:18:22,441 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:18:22,658 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:18:23,440 - INFO - Received 0 pending network checks
+2026-12-05 16:18:25,451 - INFO - Received 0 pending network checks
+2026-12-05 16:18:27,464 - INFO - Received 0 pending network checks
+2026-12-05 16:18:29,475 - INFO - Received 0 pending network checks
+2026-12-05 16:18:31,498 - INFO - Received 0 pending network checks
+2026-12-05 16:18:32,660 - WARNING - RAM usage is high: 2.54 GB
+2026-12-05 16:18:33,663 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:18:33,877 - INFO - Received 0 pending network checks
+2026-12-05 16:18:33,937 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:18:35,894 - INFO - Received 0 pending network checks
+2026-12-05 16:18:37,911 - INFO - Received 0 pending network checks
+2026-12-05 16:18:39,934 - INFO - Received 0 pending network checks
+2026-12-05 16:18:41,944 - INFO - Received 0 pending network checks
+2026-12-05 16:18:43,940 - WARNING - RAM usage is high: 2.54 GB
+2026-12-05 16:18:44,944 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:18:45,123 - INFO - Received 0 pending network checks
+2026-12-05 16:18:45,189 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:18:47,136 - INFO - Received 0 pending network checks
+2026-12-05 16:18:49,155 - INFO - Received 0 pending network checks
+2026-12-05 16:18:51,165 - INFO - Received 0 pending network checks
+2026-12-05 16:18:53,177 - INFO - Received 0 pending network checks
+2026-12-05 16:18:55,185 - INFO - Received 0 pending network checks
+2026-12-05 16:18:55,191 - WARNING - RAM usage is high: 2.54 GB
+2026-12-05 16:18:56,195 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:18:56,437 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:18:57,197 - INFO - Received 0 pending network checks
+2026-12-05 16:18:59,208 - INFO - Received 0 pending network checks
+2026-12-05 16:19:01,221 - INFO - Received 0 pending network checks
+2026-12-05 16:19:03,229 - INFO - Received 0 pending network checks
+2026-12-05 16:19:05,243 - INFO - Received 0 pending network checks
+2026-12-05 16:19:06,440 - WARNING - RAM usage is high: 2.54 GB
+2026-12-05 16:19:07,445 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:19:07,578 - INFO - Received 0 pending network checks
+2026-12-05 16:19:07,642 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:19:09,590 - INFO - Received 0 pending network checks
+2026-12-05 16:19:11,605 - INFO - Received 0 pending network checks
+2026-12-05 16:19:13,618 - INFO - Received 0 pending network checks
+2026-12-05 16:19:15,629 - INFO - Received 0 pending network checks
+2026-12-05 16:19:17,644 - INFO - Received 0 pending network checks
+2026-12-05 16:19:17,645 - WARNING - RAM usage is high: 2.54 GB
+2026-12-05 16:19:18,648 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:19:18,867 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:19:19,661 - INFO - Received 0 pending network checks
+2026-12-05 16:19:21,673 - INFO - Received 0 pending network checks
+2026-12-05 16:19:23,686 - INFO - Received 0 pending network checks
+2026-12-05 16:19:25,696 - INFO - Received 0 pending network checks
+2026-12-05 16:19:27,707 - INFO - Received 0 pending network checks
+2026-12-05 16:19:28,868 - WARNING - RAM usage is high: 2.55 GB
+2026-12-05 16:19:29,871 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:19:30,040 - INFO - Received 0 pending network checks
+2026-12-05 16:19:30,093 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:19:32,050 - INFO - Received 0 pending network checks
+2026-12-05 16:19:34,061 - INFO - Received 0 pending network checks
+2026-12-05 16:19:36,072 - INFO - Received 0 pending network checks
+2026-12-05 16:19:38,081 - INFO - Received 0 pending network checks
+2026-12-05 16:19:40,093 - INFO - Received 0 pending network checks
+2026-12-05 16:19:40,094 - WARNING - RAM usage is high: 2.55 GB
+2026-12-05 16:19:41,098 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:19:41,323 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:19:42,102 - INFO - Received 0 pending network checks
+2026-12-05 16:19:44,119 - INFO - Received 0 pending network checks
+2026-12-05 16:19:46,130 - INFO - Received 0 pending network checks
+2026-12-05 16:19:48,141 - INFO - Received 0 pending network checks
+2026-12-05 16:19:50,155 - INFO - Received 0 pending network checks
+2026-12-05 16:19:51,325 - WARNING - RAM usage is high: 2.55 GB
+2026-12-05 16:19:52,327 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:19:52,484 - INFO - Received 0 pending network checks
+2026-12-05 16:19:52,543 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:19:54,497 - INFO - Received 0 pending network checks
+2026-12-05 16:19:56,507 - INFO - Received 0 pending network checks
+2026-12-05 16:19:58,519 - INFO - Received 0 pending network checks
+2026-12-05 16:20:00,528 - INFO - Received 0 pending network checks
+2026-12-05 16:20:02,542 - INFO - Received 0 pending network checks
+2026-12-05 16:20:02,545 - WARNING - RAM usage is high: 2.55 GB
+2026-12-05 16:20:03,549 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:20:03,774 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:20:04,553 - INFO - Received 0 pending network checks
+2026-12-05 16:20:06,566 - INFO - Received 0 pending network checks
+2026-12-05 16:20:08,578 - INFO - Received 0 pending network checks
+2026-12-05 16:20:10,590 - INFO - Received 0 pending network checks
+2026-12-05 16:20:12,603 - INFO - Received 0 pending network checks
+2026-12-05 16:20:13,777 - WARNING - RAM usage is high: 2.55 GB
+2026-12-05 16:20:14,781 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:20:14,935 - INFO - Received 0 pending network checks
+2026-12-05 16:20:15,000 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:20:16,949 - INFO - Received 0 pending network checks
+2026-12-05 16:20:18,962 - INFO - Received 0 pending network checks
+2026-12-05 16:20:20,975 - INFO - Received 0 pending network checks
+2026-12-05 16:20:22,989 - INFO - Received 0 pending network checks
+2026-12-05 16:20:25,002 - INFO - Received 0 pending network checks
+2026-12-05 16:20:25,003 - WARNING - RAM usage is high: 2.55 GB
+2026-12-05 16:20:26,006 - WARNING - the disk is nearly full : 10.45 GB
+2026-12-05 16:20:26,255 - INFO - Metrics successfully pushed to Central Server
+2026-12-05 16:20:27,015 - INFO - Received 0 pending network checks
+2026-12-05 16:20:29,027 - INFO - Received 0 pending network checks
+2026-12-05 16:20:31,038 - INFO - Received 0 pending network checks
