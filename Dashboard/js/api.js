@@ -1,19 +1,28 @@
-
 // CENTRAL API CONFIGURATION
 
 const API_URL_KEY = "central_api_url";
 
-// Get saved Central API URL
-export function getApiUrl() {
-    return localStorage.getItem(API_URL_KEY) || "";
+// Address detected automatically: the server that served this page
+// (dashboard opened at http://<central-ip>:8000/dashboard/)
+function getDefaultApiUrl() {
+    return window.location.origin;
 }
 
-// Save Central API URL
-export function saveApiUrl(url) {
-    const cleanUrl = url.trim().replace(/\/+$/, "");
+// Get the Central API URL: manual override if saved, otherwise detected
+export function getApiUrl() {
+    const saved = localStorage.getItem(API_URL_KEY);
+    return (saved || getDefaultApiUrl()).replace(/\/+$/, "");
+}
 
-    if (!cleanUrl) {
-        throw new Error("Please enter the Central API URL");
+// Save a manual Central API URL.
+// An empty value (or the detected address) clears the override
+// and goes back to automatic detection.
+export function saveApiUrl(url) {
+    const cleanUrl = (url || "").trim().replace(/\/+$/, "");
+
+    if (!cleanUrl || cleanUrl === getDefaultApiUrl()) {
+        localStorage.removeItem(API_URL_KEY);
+        return getApiUrl();
     }
 
     try {

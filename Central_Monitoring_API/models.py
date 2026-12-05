@@ -11,6 +11,7 @@ class Agent(Base):
     hostname = sql.Column(sql.String, nullable=False)
     ip_address = sql.Column(sql.String, nullable=True)
     operating_system = sql.Column(sql.String, nullable=True)
+    uptime_seconds = sql.Column(sql.Float, nullable=True)
 
     registered_at = sql.Column(
         sql.DateTime(timezone=True),

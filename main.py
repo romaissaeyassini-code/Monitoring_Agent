@@ -1,3 +1,11 @@
+from urllib.parse import urlsplit
+import time
+
+import os
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+
+
 from fastapi import FastAPI
 import psutil
 from ram import get_ram_total , get_ram_used
@@ -18,6 +26,8 @@ import requests
 from datetime import datetime, timezone
 from config import AGENT_ID, CENTRAL_API_URL
 
+HEARTBEAT_INTERVAL = 10
+
 # Crée les tables PostgreSQL
 create_tables()
 
@@ -26,13 +36,45 @@ app = FastAPI()
 
 
 
+# -------------------------
+# Local IP address
+# -------------------------
+
+def get_agent_ip():
+
+    central = urlsplit(CENTRAL_API_URL)
+
+    if not central.hostname:
+        raise ValueError("Invalid CENTRAL_API_URL")
+
+    port = central.port or (
+        443 if central.scheme == "https" else 80
+    )
+
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+            sock.connect((central.hostname, port))
+            return sock.getsockname()[0]
+
+    except OSError as error:
+        logg.error(f"Could not detect agent network IP: {error}")
+        raise
+
+
+
+
+
 # Register Agent on Central Server
+
+
 async def register_with_central(client):
+
     agent_info = {
         "agent_id": AGENT_ID,
         "hostname": socket.gethostname(),
-        "ip_address": socket.gethostbyname(socket.gethostname()),
-        "operating_system": platform.system()
+        "ip_address": get_agent_ip(),
+        "operating_system": platform.system(),
+        "uptime_seconds": time.time() - psutil.boot_time()
     }
 
     response = await client.post(
@@ -41,6 +83,27 @@ async def register_with_central(client):
     )
 
     response.raise_for_status()
+    print("CENTRAL REGISTRATION:", response.json())
+
+
+# -------------------------
+# HEARTBEAT LOOP
+# -------------------------
+
+async def heartbeat_loop():
+    async with httpx.AsyncClient(timeout=5.0) as client:
+        while True:
+            try:
+                await register_with_central(client)
+
+            except asyncio.CancelledError:
+                raise
+
+            except Exception as error:
+                logg.error(f"Heartbeat failed: {error}")
+
+            await asyncio.sleep(HEARTBEAT_INTERVAL)
+
 
 
 # Collect metrics, save locally, and push to Central
@@ -151,15 +214,13 @@ async def collect_and_push():
         # Save all collected metrics locally
         session.commit()
 
+
         # -------------------------
         # 5. Push to Central API
         # -------------------------
         async with httpx.AsyncClient(timeout=5.0) as client:
 
-            # Register before sending metrics
-            await register_with_central(client)
-
-            await client.post(
+            response = await client.post(
                 f"{CENTRAL_API_URL}/metrics/ram",
                 json={
                     "agent_id": AGENT_ID,
@@ -168,8 +229,9 @@ async def collect_and_push():
                     "date": timestamp.isoformat()
                 }
             )
+            response.raise_for_status()
 
-            await client.post(
+            response = await client.post(
                 f"{CENTRAL_API_URL}/metrics/cpu",
                 json={
                     "agent_id": AGENT_ID,
@@ -179,8 +241,9 @@ async def collect_and_push():
                     "date": timestamp.isoformat()
                 }
             )
+            response.raise_for_status()
 
-            await client.post(
+            response = await client.post(
                 f"{CENTRAL_API_URL}/metrics/disk",
                 json={
                     "agent_id": AGENT_ID,
@@ -190,8 +253,9 @@ async def collect_and_push():
                     "date": timestamp.isoformat()
                 }
             )
+            response.raise_for_status()
 
-            await client.post(
+            response = await client.post(
                 f"{CENTRAL_API_URL}/metrics/processes",
                 json={
                     "agent_id": AGENT_ID,
@@ -199,9 +263,7 @@ async def collect_and_push():
                     "date": timestamp.isoformat()
                 }
             )
-
-
-
+            response.raise_for_status()
 
         logg.info("Metrics successfully pushed to Central Server")
 
@@ -210,8 +272,7 @@ async def collect_and_push():
         logg.error(f"Monitoring push failed: {error}")
 
     finally:
-        session.close()
-
+        session.close()        
 
 
 # ------------------------------------------
@@ -441,23 +502,25 @@ async def monitoring_loop():
 @app.on_event("startup")
 async def start_monitoring():
 
-    app.state.monitoring_task = asyncio.create_task(
-        monitoring_loop()
-    )
+    app.state.monitoring_task = asyncio.create_task(monitoring_loop())
 
     app.state.manual_network_task = asyncio.create_task(
         process_pending_network_checks()
     )
-    logg.info("Manual network check worker started")
+
+    app.state.heartbeat_task = asyncio.create_task(heartbeat_loop())
+
+    logg.info("Monitoring, heartbeat and network workers started")
 
 
 @app.on_event("shutdown")
 async def stop_monitoring():
 
     tasks = [
-        app.state.monitoring_task,
-        app.state.manual_network_task
-    ]
+    app.state.monitoring_task,
+    app.state.manual_network_task,
+    app.state.heartbeat_task,
+]
 
     for task in tasks:
         task.cancel()
@@ -846,7 +909,14 @@ def process():
         session.close()
 
 
+DASHBOARD_DIR = Path(__file__).resolve().parent.parent / "Dashboard"
 
+if DASHBOARD_DIR.exists():
+    app.mount(
+        "/dashboard",
+        StaticFiles(directory=DASHBOARD_DIR, html=True),
+        name="dashboard"
+    )
        
 
 

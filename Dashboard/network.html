@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonitorPro - Network</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/feminine-ai.css">
+</head>
+
+<body>
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>Monitor<span>Pro</span></h2>
+        <nav>
+            <a href="index.html">Overview</a>
+            <a href="network.html" class="active">Network</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>Network Monitoring</h1>
+            <p>Run ping, DNS and TCP checks from a selected agent.</p>
+        </header>
+
+        <div class="agent-selector">
+            <label for="agent-select">Monitoring Agent</label>
+            <select id="agent-select">
+                <option value="">Loading Agents...</option>
+            </select>
+        </div>
+
+        <section id="network">
+            <div class="metrics-grid">
+
+                <div class="metric-card network-card">
+                    <h3>Ping Monitoring</h3>
+                    <p>Check if a host is reachable.</p>
+                    <div class="form-group">
+                        <label for="ping-host">Host / IP Address</label>
+                        <input type="text" id="ping-host" placeholder="Example: 8.8.8.8">
+                    </div>
+                    <button type="button" id="run-ping">Run Ping</button>
+                    <p id="ping-status">Ready to check</p>
+                    <div id="ping-value">No result yet</div>
+                </div>
+
+                <div class="metric-card network-card">
+                    <h3>DNS Monitoring</h3>
+                    <p>Resolve a domain name into an IP address.</p>
+                    <div class="form-group">
+                        <label for="dns-hostname">Domain Name</label>
+                        <input type="text" id="dns-hostname" placeholder="Example: google.com">
+                    </div>
+                    <button type="button" id="run-dns">Run DNS Check</button>
+                    <p id="dns-status">Ready to check</p>
+                    <div id="dns-value">No result yet</div>
+                </div>
+
+                <div class="metric-card network-card">
+                    <h3>TCP Ping Monitoring</h3>
+                    <p>Check connectivity to a specific TCP port.</p>
+                    <div class="form-group">
+                        <label for="tcp-host">Host / IP Address</label>
+                        <input type="text" id="tcp-host" placeholder="Example: google.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="tcp-port">TCP Port</label>
+                        <input type="number" id="tcp-port" placeholder="Example: 443" min="1" max="65535">
+                    </div>
+                    <button type="button" id="run-tcp-ping">Run TCP Ping</button>
+                    <p id="tcp-ping-status">Ready to check</p>
+                    <div id="tcp-ping-value">No result yet</div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script type="module" src="js/network-agents.js"></script>
+<script type="module" src="js/network-config.js"></script>
+</body>
+</html>

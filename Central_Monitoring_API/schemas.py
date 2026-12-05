@@ -7,6 +7,7 @@ class AgentRegistration(BaseModel):
     hostname: str
     ip_address: str
     operating_system: str
+    uptime_seconds: float | None = None
     
     
 class RAMMetric(BaseModel):

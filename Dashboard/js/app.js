@@ -3,19 +3,17 @@ import {
     getApiUrl,
     saveApiUrl,
     testConnection,
-    getAgents,
-    getLatestMetric,
-    getMetricHistory
+    getAgents
 } from "./api.js";
 
-import {
-    initializeHistoryCharts,
-    updateCPUHistory,
-    updateRAMHistory,
-    updateDiskHistory
-} from "./charts.js";
+// =====================================
+// DOM ELEMENTS
+// =====================================
+const ONLINE_THRESHOLD = 60; // seconds
+const totalServers = document.getElementById("total-servers");
+const onlineServers = document.getElementById("online-servers");
+const offlineServers = document.getElementById("offline-servers");
 
-import "./network-config.js";
 
 // =====================================
 // HTML ELEMENTS
@@ -24,175 +22,230 @@ import "./network-config.js";
 const apiInput = document.getElementById("central-api-url");
 const saveButton = document.getElementById("save-api-url");
 const statusMessage = document.getElementById("connection-status");
-const agentSelect = document.getElementById("agent-select");
-
-const cpuValue = document.getElementById("cpu-value");
-const ramValue = document.getElementById("ram-value");
-const diskValue = document.getElementById("disk-value");
+const serversGrid = document.getElementById("servers-grid");
+const serversMessage = document.getElementById("servers-message");
+const serverCount = document.getElementById("server-count");
 
 apiInput.value = getApiUrl();
 
 // =====================================
-// LOAD AGENTS
+// UPDATE SERVER COUNTERS
 // =====================================
 
+function updateServerCounters(agents) {
 
+    const total = agents.length;
 
+    const online = agents.filter(agent =>
+        getServerStatus(agent.last_seen) === "online"
+    ).length;
 
-async function loadAgents() {
+    const offline = total - online;
+
+        totalServers.textContent = String(total).padStart(2, "0");
+        onlineServers.textContent = String(online).padStart(2, "0");
+        offlineServers.textContent = String(offline).padStart(2, "0");
+}
+
+// =====================================
+// LOAD ALL REGISTERED SERVERS
+// =====================================
+
+async function loadServers() {
 
     if (!getApiUrl()) {
-        agentSelect.innerHTML =
-            '<option value="">Configure Central API first</option>';
+        serversGrid.innerHTML = "";
+
+        serversMessage.textContent =
+            "Configure the Central API connection first.";
+
+        updateServerCounters([]);
+
         return;
     }
 
     try {
+
         const agents = await getAgents();
 
-        agentSelect.innerHTML = "";
+        serversGrid.innerHTML = "";
 
-        if (agents.length === 0) {
-            agentSelect.innerHTML =
-                '<option value="">No registered Agents</option>';
+        if (!agents || agents.length === 0) {
 
-            cpuValue.textContent = "-- %";
-            ramValue.textContent = "-- %";
-            diskValue.textContent = "-- %";
+            serversMessage.textContent =
+                "No registered servers found.";
 
-            updateCPUHistory([]);
-            updateRAMHistory([]);
-            updateDiskHistory([]);
+            updateServerCounters([]);
 
             return;
         }
 
+        serversMessage.textContent = "";
+
+        // Update Total / Online / Offline counters
+        updateServerCounters(agents);
+
+        // Create and display server cards
         agents.forEach(agent => {
-            const option = document.createElement("option");
 
-            option.value = agent.agent_id;
-            option.textContent =
-                `${agent.agent_id} — ${agent.hostname}`;
+            const card = createServerCard(agent);
 
-            agentSelect.appendChild(option);
+            serversGrid.appendChild(card);
+
         });
 
-        // Restore the previously selected Agent
-        const savedAgent = localStorage.getItem("selected_agent_id");
-
-        if (
-            savedAgent &&
-            agents.some(agent => agent.agent_id === savedAgent)
-        ) {
-            agentSelect.value = savedAgent;
-        }
-
-        await loadMetrics();
-
     } catch (error) {
-        agentSelect.innerHTML =
-            '<option value="">Failed to load Agents</option>';
 
-        console.error("Agent loading error:", error);
-    }
-}
+        console.error("Server loading error:", error);
 
-// Save the selected Agent whenever it changes
-agentSelect.addEventListener("change", () => {
-    localStorage.setItem("selected_agent_id", agentSelect.value);
-});
+        serversMessage.textContent =
+            "Unable to load servers. Check the Central API connection.";
 
-
-
-// =====================================
-// LOAD LATEST METRICS
-// =====================================
-
-async function loadMetrics() {
-
-    const agentId = agentSelect.value;
-
-    if (!agentId) return;
-    // LOAD NETWORK METRICS
-
-    try {
-        const [cpu, ram, disk] = await Promise.all([
-            getLatestMetric("cpu", agentId),
-            getLatestMetric("ram", agentId),
-            getLatestMetric("disk", agentId)
-        ]);
-
-        // CPU
-        cpuValue.textContent =
-            cpu && typeof cpu.cpu_percent === "number"
-                ? `${cpu.cpu_percent.toFixed(1)} %`
-                : "-- %";
-
-        // RAM
-        if (ram && ram.ram_total > 0) {
-            const ramPercent =
-                (ram.ram_used / ram.ram_total) * 100;
-
-            ramValue.textContent =
-                `${ramPercent.toFixed(1)} %`;
-        } else {
-            ramValue.textContent = "-- %";
-        }
-
-        // DISK
-        if (disk && disk.disk_total > 0) {
-            const diskPercent =
-                (disk.disk_used / disk.disk_total) * 100;
-
-            diskValue.textContent =
-                `${diskPercent.toFixed(1)} %`;
-        } else {
-            diskValue.textContent = "-- %";
-        }
-
-    } catch (error) {
-        console.error("Latest metrics loading error:", error);
-    }
-
-    // =====================================
-    // LOAD HISTORICAL METRICS
-    // =====================================
-
-    try {
-        const results = await Promise.allSettled([
-            getMetricHistory("cpu", agentId, 60),
-            getMetricHistory("ram", agentId, 60),
-            getMetricHistory("disk", agentId, 60)
-        ]);
-
-        if (results[0].status === "fulfilled") {
-            updateCPUHistory(results[0].value);
-        } else {
-            console.error("CPU history error:", results[0].reason);
-        }
-
-        if (results[1].status === "fulfilled") {
-            updateRAMHistory(results[1].value);
-        } else {
-            console.error("RAM history error:", results[1].reason);
-        }
-
-        if (results[2].status === "fulfilled") {
-            updateDiskHistory(results[2].value);
-        } else {
-            console.error("Disk history error:", results[2].reason);
-        }
-
-    } catch (error) {
-        console.error("History loading error:", error);
     }
 }
 
 // =====================================
-// AGENT SELECTION
+// FORMAT FUNCTIONS
 // =====================================
 
-agentSelect.addEventListener("change", loadMetrics);
+function getServerStatus(lastSeen) {
+
+    if (!lastSeen) return "offline";
+
+    const timestamp = new Date(lastSeen).getTime();
+
+    if (Number.isNaN(timestamp)) return "offline";
+
+    const age = (Date.now() - timestamp) / 1000;
+
+    return age <= ONLINE_THRESHOLD ? "online" : "offline";
+}
+
+
+
+function formatLastHeartbeat(value) {
+
+    if (!value) return "Never received";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Unknown";
+    }
+
+    const seconds = Math.max(
+        0,
+        Math.floor((Date.now() - date.getTime()) / 1000)
+    );
+
+    if (seconds < 60) return `${seconds} seconds ago`;
+
+    if (seconds < 3600) {
+        return `${Math.floor(seconds / 60)} minutes ago`;
+    }
+
+    if (seconds < 86400) {
+        return `${Math.floor(seconds / 3600)} hours ago`;
+    }
+
+    return date.toLocaleString();
+}
+
+
+// =====================================
+// CREATE SERVER CARD
+// =====================================
+
+function formatUptime(seconds) {
+    if (seconds === null || seconds === undefined ||
+        !Number.isFinite(Number(seconds)) || Number(seconds) < 0) {
+        return "Not reported";
+    }
+
+    seconds = Math.floor(Number(seconds));
+
+    const days = Math.floor(seconds / 86400);
+    const hours = Math.floor((seconds % 86400) / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+
+    return `${days}d ${hours}h ${minutes}m`;
+}
+
+
+
+function createServerCard(agent) {
+
+    const card = document.createElement("div");
+    card.className = "registered-server-card";
+
+    const statusValue = getServerStatus(agent.last_seen);
+
+    // LEFT SIDE: Uptime and heartbeat
+    const left = document.createElement("div");
+    left.className = "server-card-left";
+
+    function addLeftInfo(label, value) {
+        const item = document.createElement("div");
+        item.className = "server-left-info";
+
+        const name = document.createElement("span");
+        name.textContent = label;
+
+        const data = document.createElement("strong");
+        data.textContent = value;
+
+        item.append(name, data);
+        left.appendChild(item);
+    }
+
+    addLeftInfo("Uptime", formatUptime(agent.uptime_seconds));
+    addLeftInfo("Last heartbeat", formatLastHeartbeat(agent.last_seen));
+
+    // RIGHT SIDE: Server identity
+    const right = document.createElement("div");
+    right.className = "server-card-right";
+
+    const header = document.createElement("div");
+    header.className = "server-card-identity";
+
+    const identity = document.createElement("div");
+
+    const title = document.createElement("h3");
+    title.textContent = agent.hostname || "Unknown server";
+
+    const id = document.createElement("p");
+    id.textContent = `Agent ID: ${agent.agent_id}`;
+
+    identity.append(title, id);
+
+    const status = document.createElement("span");
+    status.className = `server-status ${statusValue}`;
+    status.textContent =
+        statusValue === "online" ? "Online" : "Offline";
+
+    header.append(identity, status);
+
+    const ip = document.createElement("p");
+    ip.className = "server-card-ip";
+    ip.textContent = `IP address: ${agent.ip_address || "Unknown"}`;
+
+    const details = document.createElement("a");
+    details.className = "server-card-details";
+
+    details.href =
+        `server-details.html?agent_id=${encodeURIComponent(agent.agent_id)}`;
+
+    details.textContent = "View Details →";
+
+    right.append(header, ip, details);
+
+    // Combine both sides
+    card.append(left, right);
+
+    return card;
+}
+
+
 
 // =====================================
 // SAVE CENTRAL API SETTINGS
@@ -201,10 +254,10 @@ agentSelect.addEventListener("change", loadMetrics);
 saveButton.addEventListener("click", async () => {
 
     try {
+
         const url = saveApiUrl(apiInput.value);
 
         statusMessage.textContent = "Testing connection...";
-        statusMessage.style.color = "#f59e0b";
 
         saveButton.disabled = true;
 
@@ -213,61 +266,59 @@ saveButton.addEventListener("click", async () => {
         statusMessage.textContent =
             "Connected to Central Server";
 
-        statusMessage.style.color = "#22c55e";
-
-        await loadAgents();
+        await loadServers();
 
     } catch (error) {
+
         statusMessage.textContent = error.message;
-        statusMessage.style.color = "#ef4444";
+
+        console.error("Connection error:", error);
 
     } finally {
+
         saveButton.disabled = false;
     }
 });
 
 // =====================================
-// INITIALIZE DASHBOARD
+// INITIALIZE OVERVIEW
 // =====================================
 
-async function initializeDashboard() {
-
-    initializeHistoryCharts();
+async function initializeOverview() {
 
     if (!getApiUrl()) {
-        agentSelect.innerHTML =
-            '<option value="">Configure Central API first</option>';
+
+        statusMessage.textContent =
+            "Configure Central API first";
+
+        serversMessage.textContent =
+            "Enter the Central API URL in Settings.";
+
         return;
     }
 
     try {
+
         await testConnection(getApiUrl());
 
         statusMessage.textContent =
             "Connected to Central Server";
 
-        statusMessage.style.color = "#22c55e";
-
-        await loadAgents();
+        await loadServers();
 
     } catch (error) {
+
         statusMessage.textContent =
             "Connection failed: " + error.message;
 
-        statusMessage.style.color = "#ef4444";
+        serversMessage.textContent =
+            "Cannot reach Central API.";
 
         console.error("Initialization error:", error);
     }
 }
 
-// START DASHBOARD
+initializeOverview();
 
-initializeDashboard();
-
-// AUTOMATIC REFRESH EVERY 5 SECONDS
-
-setInterval(() => {
-    if (agentSelect.value) {
-        loadMetrics();
-    }
-}, 5000);
+// Refresh every 5 seconds
+setInterval(loadServers, 5000);

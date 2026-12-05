@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonitorPro - Server Details</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/feminine-ai.css">
+    <link rel="stylesheet" href="css/server-details.css">
+</head>
+
+<body>
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>Monitor<span>Pro</span></h2>
+        <nav>
+            <a href="index.html">Overview</a>
+            <a href="network.html">Network</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <!-- Hero -->
+        <div class="sd-hero">
+            <div>
+                <a class="sd-back" href="index.html">← Back to Overview</a>
+                <h1 id="server-name">Loading server...</h1>
+                <p class="sd-agent-id" id="server-agent-id"></p>
+            </div>
+            <span class="sd-badge" id="server-status">Loading</span>
+        </div>
+
+        <!-- Server information -->
+        <h2 class="sd-title">Server Details</h2>
+        <div class="sd-info-grid">
+            <div class="sd-card">
+                <div class="sd-label">Operating system</div>
+                <div class="sd-value" id="server-os">--</div>
+            </div>
+            <div class="sd-card">
+                <div class="sd-label">IP address</div>
+                <div class="sd-value" id="server-ip">--</div>
+            </div>
+            <div class="sd-card">
+                <div class="sd-label">Uptime</div>
+                <div class="sd-value" id="server-uptime">--</div>
+            </div>
+            <div class="sd-card">
+                <div class="sd-label">Last seen</div>
+                <div class="sd-value" id="server-last-seen">--</div>
+            </div>
+        </div>
+
+        <!-- System overview -->
+        <h2 class="sd-title">System Overview</h2>
+        <div class="sd-gauge-grid">
+            <div class="sd-card sd-gauge">
+                <h3>CPU Usage</h3>
+                <div class="sd-ring" id="cpu-ring"><span class="sd-ring-value" id="cpu-value">--</span></div>
+                <p class="sd-detail" id="cpu-detail"></p>
+            </div>
+            <div class="sd-card sd-gauge">
+                <h3>RAM Usage</h3>
+                <div class="sd-ring" id="ram-ring"><span class="sd-ring-value" id="ram-value">--</span></div>
+                <p class="sd-detail" id="ram-detail"></p>
+            </div>
+            <div class="sd-card sd-gauge">
+                <h3>Disk Usage</h3>
+                <div class="sd-ring" id="disk-ring"><span class="sd-ring-value" id="disk-value">--</span></div>
+                <p class="sd-detail" id="disk-detail"></p>
+            </div>
+        </div>
+
+        <!-- Historical monitoring -->
+        <h2 class="sd-title">Historical Monitoring</h2>
+        <div class="sd-chart-grid">
+            <div class="sd-card sd-chart-card">
+                <h3>CPU History</h3>
+                <div class="sd-chart-box"><canvas id="cpu-history-chart"></canvas></div>
+            </div>
+            <div class="sd-card sd-chart-card">
+                <h3>RAM History</h3>
+                <div class="sd-chart-box"><canvas id="ram-history-chart"></canvas></div>
+            </div>
+            <div class="sd-card sd-chart-card">
+                <h3>Disk History</h3>
+                <div class="sd-chart-box"><canvas id="disk-history-chart"></canvas></div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="js/server-details.js"></script>
+</body>
+</html>

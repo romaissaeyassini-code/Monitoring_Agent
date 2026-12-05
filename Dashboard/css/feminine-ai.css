@@ -548,3 +548,228 @@ section {
         grid-template-columns: 1fr;
     }
 }
+
+
+
+/* =====================================
+   OVERVIEW - SERVER CARDS
+===================================== */
+
+.server-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.server-card:hover {
+    transform: translateY(-6px) scale(1.01);
+}
+
+.server-agent-id,
+.server-last-seen {
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+.server-card-link {
+    margin-top: 18px;
+    color: #d77aff;
+    font-weight: bold;
+}
+
+
+
+
+
+/* =========================================
+   OVERVIEW - HORIZONTAL SERVER LAYOUT
+========================================= */
+
+/* Three counters on the same line */
+.server-summary {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px;
+    width: 100%;
+    margin: 25px 0 40px;
+}
+
+.summary-item {
+    padding: 15px 20px;
+    background: linear-gradient(145deg, #21102f, #321344);
+    border: 1px solid rgba(215, 122, 255, 0.25);
+    border-radius: 14px;
+}
+
+.summary-item h2 {
+    font-size: 2rem;
+    margin: 0 0 8px;
+    color: #d77aff;
+}
+
+.summary-item p {
+    margin: 0;
+    color: #c7a7d8;
+}
+
+/* One server card per row */
+#servers-grid.server-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 18px;
+    width: 100%;
+}
+
+/* Horizontal server card */
+#servers-grid .registered-server-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 30px;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 25px 30px;
+    border-radius: 16px;
+
+    background: linear-gradient(
+        110deg,
+        #17101e,
+        #291337,
+        #1b1025
+    );
+
+    border: 1px solid rgba(215, 122, 255, 0.3);
+    transition: .25s ease;
+}
+
+#servers-grid .registered-server-card:hover {
+    border-color: #d77aff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(180, 70, 255, .12);
+}
+
+/* LEFT SIDE */
+.server-card-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-right: 25px;
+    border-right: 1px solid rgba(215, 122, 255, .2);
+}
+
+.server-left-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.server-left-info span {
+    color: #ad9ab9;
+    font-size: .85rem;
+}
+
+.server-left-info strong {
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+/* RIGHT SIDE */
+.server-card-right {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 0;
+}
+
+.server-card-identity {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.server-card-identity h3 {
+    margin: 0 0 7px;
+    color: #ffffff;
+    font-size: 1.4rem;
+}
+
+.server-card-identity p {
+    margin: 0;
+    color: #c7a7d8;
+    font-size: .85rem;
+}
+
+.server-card-ip {
+    color: #c4b5ce;
+    margin: 0;
+    font-size: .9rem;
+}
+
+.server-card-details {
+    display: inline-block;
+    width: fit-content;
+    color: #d77aff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.server-card-details:hover {
+    color: #f0b5ff;
+}
+
+/* STATUS */
+#servers-grid .server-status {
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: .8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#servers-grid .server-status.online {
+    color: #20d889;
+    background: rgba(32, 216, 137, .12);
+}
+
+#servers-grid .server-status.offline {
+    color: #ff657b;
+    background: rgba(255, 101, 123, .12);
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+
+    .server-summary {
+        gap: 8px;
+    }
+
+    .summary-item {
+        padding: 12px 8px;
+    }
+
+    .summary-item h2 {
+        font-size: 1.5rem;
+    }
+
+    .summary-item p {
+        font-size: .75rem;
+    }
+
+    #servers-grid .registered-server-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .server-card-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(215, 122, 255, .2);
+        padding: 0 0 18px;
+    }
+}

@@ -2,6 +2,7 @@
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException
 from datetime import datetime, timezone
+import time
 
 import database as db
 import models
@@ -47,6 +48,7 @@ def register_agent(agent_info: schemas.AgentRegistration):
             existing.ip_address = agent_info.ip_address
             existing.operating_system = agent_info.operating_system
             existing.last_seen = datetime.now(timezone.utc)
+            existing.uptime_seconds = agent_info.uptime_seconds
 
             session.commit()
 
@@ -62,7 +64,8 @@ def register_agent(agent_info: schemas.AgentRegistration):
             agent_id=agent_info.agent_id,
             hostname=agent_info.hostname,
             ip_address=agent_info.ip_address,
-            operating_system=agent_info.operating_system
+            operating_system=agent_info.operating_system,
+            uptime_seconds=agent_info.uptime_seconds
         )
 
         session.add(agent)
@@ -101,7 +104,8 @@ def get_agents():
                 "ip_address": agent.ip_address,
                 "operating_system": agent.operating_system,
                 "registered_at": agent.registered_at,
-                "last_seen": agent.last_seen
+                "last_seen": agent.last_seen,
+                "uptime_seconds": agent.uptime_seconds,
             }
             for agent in agents
         ]
@@ -486,7 +490,7 @@ def get_cpu_history(agent_id: str, limit: int = 60):
             models.CPU.agent_id == agent_id
         ).order_by(
             models.CPU.date.desc(),
-            models.CPU.id.desc()
+            models.CPU.id.desc(),
         ).limit(limit).all()
 
         return [
@@ -623,7 +627,7 @@ def get_latest_disk(agent_id: str):
 # ------------------------------------------
 
 @app.get("/metrics/processes/latest")
-def get_latest_processes(agent_id: str):
+def get_latest_processes(agent_id: str, limit: int = 50):
 
     session = db.sessionlocal()
 
@@ -633,7 +637,7 @@ def get_latest_processes(agent_id: str):
         ).order_by(
             models.Processes.date.desc(),
             models.Processes.id.desc()
-        ).limit(100).all()
+        ).limit(limit).all()
 
         return [
             {

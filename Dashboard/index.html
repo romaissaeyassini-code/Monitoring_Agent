@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Server Monitoring Dashboard</title>
+    <title>MonitorPro - Overview</title>
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/layout.css">
@@ -19,158 +19,64 @@
     <aside class="sidebar">
         <h2>Monitor<span>Pro</span></h2>
         <nav>
-            <a href="#overview">Overview</a>
-            <a href="#system">System Monitoring</a>
-            <a href="#network">Network Monitoring</a>
+            <a href="index.html" class="active">Overview</a>
             <a href="#settings">Settings</a>
+            <a href="network.html">Network</a>
         </nav>
     </aside>
 
     <main class="main-content">
 
         <header class="topbar">
-            <h1>Monitoring Dashboard</h1>
-            <p>Server monitoring and management</p>
+            <h1>Server Overview</h1>
+            <p>Monitor and manage your registered servers.</p>
         </header>
 
-        <!-- Agent Selection -->
-        <div class="agent-selector">
-            <label for="agent-select">Monitoring Agent</label>
-            <select id="agent-select">
-                <option value="">Loading Agents...</option>
-            </select>
+        <!-- Server summary -->
+
+        <!-- Server Overview -->
+<section id="overview">
+
+    <div class="page-header">
+        <h2>Your infrastructure at a glance.</h2>
+        <p>Monitor your servers, detect problems and understand your infrastructure.</p>
+    </div>
+
+    <!-- Server counters -->
+    <div class="server-summary">
+
+        <div class="summary-item">
+            <h2 id="total-servers">00</h2>
+            <p>Total servers</p>
         </div>
 
-        <!-- System Overview -->
-        <section id="overview">
-            <h2>System Overview</h2>
+        <div class="summary-item">
+            <h2 id="online-servers">00</h2>
+            <p>Online</p>
+        </div>
 
-            <div class="metrics-grid">
-                <div class="metric-card">
-                    <h3>CPU Usage</h3>
-                    <p id="cpu-value">-- %</p>
-                </div>
+        <div class="summary-item">
+            <h2 id="offline-servers">00</h2>
+            <p>Offline</p>
+        </div>
 
-                <div class="metric-card">
-                    <h3>RAM Usage</h3>
-                    <p id="ram-value">-- %</p>
-                </div>
+    </div>
 
-                <div class="metric-card">
-                    <h3>Disk Usage</h3>
-                    <p id="disk-value">-- %</p>
-                </div>
-            </div>
-        </section>
+    <!-- Registered servers -->
+    <div class="page-header">
+        <h2>Your servers</h2>
+    </div>
 
-        <!-- Historical Monitoring -->
-        <section id="system">
-            <h2>Historical Monitoring</h2>
+    <div id="servers-grid" class="server-grid"></div>
 
-            <div class="metrics-grid">
-                <div class="metric-card">
-                    <h3>CPU History</h3>
-                    <div style="height:260px;">
-                        <canvas id="cpu-history-chart"></canvas>
-                    </div>
-                </div>
+    <p id="servers-message">
+        Connecting to Central API...
+    </p>
 
-                <div class="metric-card">
-                    <h3>RAM History</h3>
-                    <div style="height:260px;">
-                        <canvas id="ram-history-chart"></canvas>
-                    </div>
-                </div>
+</section>
 
-                <div class="metric-card">
-                    <h3>Disk History</h3>
-                    <div style="height:260px;">
-                        <canvas id="disk-history-chart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Network Monitoring: one section only -->
-        <section id="network" class="page-section">
-            <div class="page-header">
-                <h1>Network Monitoring</h1>
-                <p>Manual network diagnostics and connectivity tests.</p>
-            </div>
-
-            <div class="network-tools-grid">
-
-                <!-- PING -->
-                <div class="card network-card">
-                    <div class="network-card-heading">
-                        <span class="network-icon">◉</span>
-                        <h2>Ping Test</h2>
-                    </div>
-
-                    <p>Check whether a host is reachable.</p>
-
-                    <label for="ping-host">Host / IP Address</label>
-                    <input id="ping-host" type="text"
-                           placeholder="192.168.40.131">
-
-                    <button id="run-ping">Run Ping</button>
-
-                    <div id="ping-status" hidden></div>
-                    <div id="ping-value" class="network-result">
-                        <span class="result-placeholder">No result yet</span>
-                    </div>
-                </div>
-
-                <!-- TCP -->
-                <div class="card network-card">
-                    <div class="network-card-heading">
-                        <span class="network-icon">⌁</span>
-                        <h2>TCP Port Check</h2>
-                    </div>
-
-                    <p>Check whether a TCP port is accepting connections.</p>
-
-                    <label for="tcp-host">Host / IP Address</label>
-                    <input id="tcp-host" type="text"
-                           placeholder="192.168.40.131">
-
-                    <label for="tcp-port">Port</label>
-                    <input id="tcp-port" type="number"
-                           placeholder="8000">
-
-                    <button id="run-tcp-ping">Check Port</button>
-
-                    <div id="tcp-ping-status" hidden></div>
-                    <div id="tcp-ping-value" class="network-result">
-                        <span class="result-placeholder">No result yet</span>
-                    </div>
-                </div>
-
-                <!-- DNS -->
-                <div class="card network-card">
-                    <div class="network-card-heading">
-                        <span class="network-icon">◎</span>
-                        <h2>DNS Lookup</h2>
-                    </div>
-
-                    <p>Resolve a hostname into its IP address.</p>
-
-                    <label for="dns-hostname">Hostname</label>
-                    <input id="dns-hostname" type="text"
-                           placeholder="google.com">
-
-                    <button id="run-dns">Resolve Host</button>
-
-                    <div id="dns-status" hidden></div>
-                    <div id="dns-value" class="network-result">
-                        <span class="result-placeholder">No result yet</span>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Settings -->
+        <!-- Central API Settings -->
         <section id="settings">
             <h2>Central Server Settings</h2>
 
@@ -180,7 +86,7 @@
                 <input
                     type="url"
                     id="central-api-url"
-                    placeholder="http://192.168.40.131:8000"
+                    placeholder="Detected automatically"
                 >
 
                 <button id="save-api-url">
@@ -194,8 +100,6 @@
     </main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script type="module" src="js/app.js"></script>
-
 </body>
 </html>
