@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonitorPro - Sign in</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/feminine-ai.css">
+    <link rel="stylesheet" href="css/auth-settings.css">
+</head>
+<body class="auth-body">
+
+    <div class="auth-card">
+        <h1>Monitor<span>Pro</span></h1>
+        <p class="auth-sub">Sign in to continue</p>
+
+        <form id="login-form">
+            <label for="username">Username</label>
+            <input class="ui-input" id="username" type="text" autocomplete="username" required autofocus>
+
+            <label for="password">Password</label>
+            <input class="ui-input" id="password" type="password" autocomplete="current-password" required>
+
+            <button class="ui-btn" id="login-btn" type="submit">Sign in</button>
+            <p class="auth-error" id="login-error" role="alert"></p>
+        </form>
+    </div>
+
+    <script type="module" src="js/login.js"></script>
+</body>
+</html>

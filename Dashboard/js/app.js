@@ -1,10 +1,6 @@
 
-import {
-    getApiUrl,
-    saveApiUrl,
-    testConnection,
-    getAgents
-} from "./api.js";
+import "./auth.js";
+import { getApiUrl, testConnection, getAgents } from "./api.js";
 
 // =====================================
 // DOM ELEMENTS
@@ -19,14 +15,9 @@ const offlineServers = document.getElementById("offline-servers");
 // HTML ELEMENTS
 // =====================================
 
-const apiInput = document.getElementById("central-api-url");
-const saveButton = document.getElementById("save-api-url");
-const statusMessage = document.getElementById("connection-status");
 const serversGrid = document.getElementById("servers-grid");
 const serversMessage = document.getElementById("servers-message");
-const serverCount = document.getElementById("server-count");
 
-apiInput.value = getApiUrl();
 
 // =====================================
 // UPDATE SERVER COUNTERS
@@ -246,79 +237,26 @@ function createServerCard(agent) {
 }
 
 
-
-// =====================================
-// SAVE CENTRAL API SETTINGS
-// =====================================
-
-saveButton.addEventListener("click", async () => {
-
-    try {
-
-        const url = saveApiUrl(apiInput.value);
-
-        statusMessage.textContent = "Testing connection...";
-
-        saveButton.disabled = true;
-
-        await testConnection(url);
-
-        statusMessage.textContent =
-            "Connected to Central Server";
-
-        await loadServers();
-
-    } catch (error) {
-
-        statusMessage.textContent = error.message;
-
-        console.error("Connection error:", error);
-
-    } finally {
-
-        saveButton.disabled = false;
-    }
-});
-
+   
 // =====================================
 // INITIALIZE OVERVIEW
 // =====================================
 
 async function initializeOverview() {
-
-    if (!getApiUrl()) {
-
-        statusMessage.textContent =
-            "Configure Central API first";
-
-        serversMessage.textContent =
-            "Enter the Central API URL in Settings.";
-
-        return;
-    }
-
     try {
-
         await testConnection(getApiUrl());
-
-        statusMessage.textContent =
-            "Connected to Central Server";
-
         await loadServers();
-
     } catch (error) {
-
-        statusMessage.textContent =
-            "Connection failed: " + error.message;
-
-        serversMessage.textContent =
-            "Cannot reach Central API.";
-
+        serversMessage.textContent = "Cannot reach Central API. Check Settings.";
         console.error("Initialization error:", error);
     }
 }
+ 
+
+// Refresh every 10 seconds
 
 initializeOverview();
 
-// Refresh every 5 seconds
-setInterval(loadServers, 5000);
+setInterval(() => {
+    loadServers();
+}, 10000);

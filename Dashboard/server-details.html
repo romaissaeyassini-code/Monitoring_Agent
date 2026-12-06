@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="css/pages.css">
     <link rel="stylesheet" href="css/feminine-ai.css">
     <link rel="stylesheet" href="css/server-details.css">
+    <link rel="stylesheet" href="css/processes.css">
 </head>
 
 <body>
@@ -21,6 +22,7 @@
         <nav>
             <a href="index.html">Overview</a>
             <a href="network.html">Network</a>
+            <a href="settings.html">Settings</a>
         </nav>
     </aside>
 
@@ -76,6 +78,45 @@
                 <p class="sd-detail" id="disk-detail"></p>
             </div>
         </div>
+
+
+        <!-- Processes -->
+
+        <h2 class="sd-title">Processes</h2>
+        <div class="sd-card sd-proc-card">
+
+            <div class="sd-proc-toolbar">
+                <input class="ui-input" id="proc-search" type="search"
+                       placeholder="Search by name or PID...">
+
+                <select class="ui-input" id="proc-limit">
+                    <option value="10">Top 10</option>
+                    <option value="25" selected>Top 25</option>
+                    <option value="50">Top 50</option>
+                    <option value="100">All (100)</option>
+                </select>
+
+                <span class="sd-proc-count" id="proc-count"></span>
+            </div>
+
+            <div class="sd-table-wrap">
+                <table class="sd-table">
+                    <thead>
+                        <tr>
+                            <th data-sort="name">Name</th>
+                            <th data-sort="pid">PID</th>
+                            <th data-sort="status">Status</th>
+                            <th data-sort="cpu_percent">CPU</th>
+                            <th data-sort="ram_percent">RAM</th>
+                        </tr>
+                    </thead>
+                    <tbody id="proc-body">
+                        <tr><td colspan="5" class="sd-empty">Loading processes...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
 
         <!-- Historical monitoring -->
         <h2 class="sd-title">Historical Monitoring</h2>

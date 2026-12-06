@@ -1,5 +1,6 @@
 
 import { getApiUrl } from "./api.js";
+import "./auth.js";
 
 const agentSelect = document.getElementById("agent-select");
 

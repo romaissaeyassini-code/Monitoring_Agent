@@ -1,5 +1,5 @@
 import { getApiUrl, getAgents, getMetricHistory } from "./api.js";
-
+import "./auth.js";
 const ONLINE_THRESHOLD = 60; // seconds
 
 const agentId = new URLSearchParams(location.search).get("agent_id");
@@ -155,13 +155,132 @@ async function loadMetrics() {
         diskH.map(r => pct(r.disk_used, r.disk_total)));
 }
 
+
+// ---------- Processes table ----------
+const procState = { rows: [], sortKey: "cpu_percent", sortDir: -1 };
+
+async function loadProcesses() {
+    const response = await fetch(
+        `${getApiUrl()}/metrics/processes/latest?agent_id=${encodeURIComponent(agentId)}&limit=200`
+    );
+    if (!response.ok) return;
+
+    const rows = await response.json();
+
+    // The API also returns older snapshots, so keep only the newest one
+    const newest = Math.max(...rows.map(r => Date.parse(r.date)));
+    procState.rows = rows.filter(r => Date.parse(r.date) === newest);
+
+    renderProcesses();
+}
+
+function barCell(value) {
+    const cell = document.createElement("td");
+    const wrap = document.createElement("div");
+    wrap.className = "sd-bar-cell";
+
+    const bar = document.createElement("div");
+    bar.className = "sd-bar";
+    const fill = document.createElement("span");
+    const v = Math.max(0, Math.min(100, Number(value) || 0));
+    fill.style.width = `${Math.max(v, 2)}%`;
+    fill.className = v >= 80 ? "danger" : v >= 50 ? "warn" : "";
+    bar.appendChild(fill);
+
+    const num = document.createElement("span");
+    num.className = "sd-bar-num";
+    num.textContent = `${v.toFixed(1)}%`;
+
+    wrap.append(bar, num);
+    cell.appendChild(wrap);
+    return cell;
+}
+
+function renderProcesses() {
+    const body = $("proc-body");
+    const search = $("proc-search").value.trim().toLowerCase();
+    const limit = Number($("proc-limit").value);
+    const { sortKey, sortDir } = procState;
+
+    let rows = procState.rows.filter(r =>
+        !search ||
+        String(r.name).toLowerCase().includes(search) ||
+        String(r.pid).includes(search)
+    );
+
+    rows.sort((a, b) => {
+        const x = a[sortKey], y = b[sortKey];
+        const cmp = typeof x === "number" && typeof y === "number"
+            ? x - y
+            : String(x).localeCompare(String(y));
+        // Ties (many processes use 0% CPU) fall back to RAM
+        return (cmp || a.ram_percent - b.ram_percent) * sortDir;
+    });
+
+    $("proc-count").textContent =
+        `Showing ${Math.min(limit, rows.length)} of ${rows.length} processes`;
+
+    rows = rows.slice(0, limit);
+    body.innerHTML = "";
+
+    if (rows.length === 0) {
+        body.innerHTML = '<tr><td colspan="5" class="sd-empty">No processes found</td></tr>';
+        return;
+    }
+
+    rows.forEach(r => {
+        const tr = document.createElement("tr");
+
+        const name = document.createElement("td");
+        name.className = "sd-proc-name";
+        name.textContent = r.name || "unknown";
+
+        const pid = document.createElement("td");
+        pid.className = "sd-pid";
+        pid.textContent = r.pid;
+
+        const statusCell = document.createElement("td");
+        const pill = document.createElement("span");
+        pill.className = `sd-status-pill ${String(r.status).toLowerCase()}`;
+        pill.textContent = r.status;
+        statusCell.appendChild(pill);
+
+        tr.append(name, pid, statusCell, barCell(r.cpu_percent), barCell(r.ram_percent));
+        body.appendChild(tr);
+    });
+
+    // Arrow on the active column header
+    document.querySelectorAll(".sd-table th").forEach(th => {
+        th.classList.remove("asc", "desc");
+        if (th.dataset.sort === sortKey) th.classList.add(sortDir === 1 ? "asc" : "desc");
+    });
+}
+
+document.querySelectorAll(".sd-table th").forEach(th => {
+    th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (procState.sortKey === key) {
+            procState.sortDir *= -1;
+        } else {
+            procState.sortKey = key;
+            procState.sortDir = (key === "name" || key === "status") ? 1 : -1;
+        }
+        renderProcesses();
+    });
+});
+
+$("proc-search").addEventListener("input", renderProcesses);
+$("proc-limit").addEventListener("change", renderProcesses);
+
+
 async function refresh() {
     try {
-        await Promise.all([loadServerInfo(), loadMetrics()]);
+        await Promise.all([loadServerInfo(), loadMetrics(), loadProcesses()]);
     } catch (error) {
         console.error("Server details error:", error);
     }
 }
+
 
 if (!agentId) {
     $("server-name").textContent = "No server selected";

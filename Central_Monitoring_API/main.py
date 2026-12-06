@@ -4,11 +4,21 @@ from fastapi import FastAPI, HTTPException
 from datetime import datetime, timezone
 import time
 
+from fastapi import Request
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel
+import auth
+
 import database as db
 import models
 import schemas
 
 app = FastAPI(title="Central Monitoring API")
+
+
+# =====================================
+# CORS CONFIGURATION
+# =====================================
 
 app.add_middleware(
     CORSMiddleware,
@@ -21,6 +31,111 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# =====================================
+# AUTHENTICATION CONFIGURATION
+# =====================================
+
+PUBLIC_PATHS = {
+    "/",
+    "/auth/login",
+    "/docs",
+    "/openapi.json",
+    "/redoc"
+}
+
+
+def is_agent_route(method, path):
+    if method == "POST" and (
+        path == "/agents/register"
+        or path.startswith("/metrics/")
+    ):
+        return True
+
+    if method == "POST" and (
+        path.startswith("/network/checks/")
+        and path.endswith("/result")
+    ):
+        return True
+
+    if method == "GET" and (
+        path.startswith("/network/checks/pending/")
+        or path.startswith("/network/config/")
+    ):
+        return True
+
+    return False
+
+
+@app.middleware("http")
+async def require_auth(request: Request, call_next):
+    path = request.url.path
+
+    if (
+        request.method == "OPTIONS"
+        or path in PUBLIC_PATHS
+        or path.startswith("/dashboard")
+    ):
+        return await call_next(request)
+
+    header = request.headers.get("authorization", "")
+    token = header[7:] if header.lower().startswith("bearer ") else ""
+
+    if token and auth.verify_token(token):
+        return await call_next(request)
+
+    if is_agent_route(request.method, path) and auth.agent_key_ok(
+        request.headers.get("x-agent-key", "")
+    ):
+        return await call_next(request)
+
+    return JSONResponse(
+        {"detail": "Not authenticated"},
+        status_code=401
+    )
+
+
+# =====================================
+# LOGIN
+# =====================================
+
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+
+@app.post("/auth/login")
+def login(data: LoginRequest, request: Request):
+    if not auth.credentials_configured():
+        raise HTTPException(
+            status_code=503,
+            detail="Set ADMIN_USERNAME and ADMIN_PASSWORD in the Central API .env file"
+        )
+
+    ip = request.client.host if request.client else "unknown"
+
+    if auth.is_locked(ip):
+        raise HTTPException(
+            status_code=429,
+            detail="Too many attempts. Try again in a minute."
+        )
+
+    if not auth.check_credentials(data.username, data.password):
+        auth.register_failure(ip)
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid username or password"
+        )
+
+    auth.clear_failures(ip)
+
+    return {
+        "token": auth.create_token(data.username),
+        "username": data.username,
+        "expires_in": auth.TOKEN_TTL
+    }
+
+
 # Create database tables
 db.Base.metadata.create_all(bind=db.engine)
 
@@ -338,6 +453,12 @@ def receive_processes(data: schemas.ProcessesMetric):
             )
             for process in data.processes
         ]
+
+
+        session.query(models.Processes).filter(
+            models.Processes.agent_id == data.agent_id
+        ).delete(synchronize_session=False)
+
 
         session.add_all(metrics)
         session.commit()

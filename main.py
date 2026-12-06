@@ -24,7 +24,7 @@ import httpx
 import requests
 
 from datetime import datetime, timezone
-from config import AGENT_ID, CENTRAL_API_URL
+from config import AGENT_ID, CENTRAL_API_URL, AGENT_HEADERS
 
 HEARTBEAT_INTERVAL = 10
 
@@ -91,7 +91,7 @@ async def register_with_central(client):
 # -------------------------
 
 async def heartbeat_loop():
-    async with httpx.AsyncClient(timeout=5.0) as client:
+    async with httpx.AsyncClient(timeout=5.0, headers=AGENT_HEADERS) as client:
         while True:
             try:
                 await register_with_central(client)
@@ -218,7 +218,7 @@ async def collect_and_push():
         # -------------------------
         # 5. Push to Central API
         # -------------------------
-        async with httpx.AsyncClient(timeout=5.0) as client:
+        async with httpx.AsyncClient(timeout=5.0, headers=AGENT_HEADERS) as client:
 
             response = await client.post(
                 f"{CENTRAL_API_URL}/metrics/ram",
@@ -285,7 +285,7 @@ async def collect_network_metrics():
     timestamp = datetime.now(timezone.utc)
 
     try:
-        async with httpx.AsyncClient(timeout=10.0) as client:
+        async with httpx.AsyncClient(timeout=10.0, headers=AGENT_HEADERS) as client:
 
             # Get network configuration from Central API
             response = await client.get(
@@ -390,7 +390,7 @@ async def collect_network_metrics():
 
 async def process_pending_network_checks():
 
-    async with httpx.AsyncClient(timeout=15.0) as client:
+    async with httpx.AsyncClient(timeout=15.0, headers=AGENT_HEADERS) as client:
 
         while True:
 
@@ -484,8 +484,6 @@ async def process_pending_network_checks():
 # ------------------------------------------
 # NETWORK BACKGROUND LOOP
 # ------------------------------------------
-
-
 
 # Background task: repeat every 10 seconds
 async def monitoring_loop():

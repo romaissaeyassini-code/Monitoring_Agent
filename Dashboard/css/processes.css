@@ -1,0 +1,116 @@
+/* =========================
+   PROCESSES TABLE
+========================= */
+
+.sd-proc-card { padding: 22px; }
+
+.sd-proc-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.sd-proc-toolbar input,
+.sd-proc-toolbar select {
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(205, 105, 255, .3);
+    background: #170d20;
+    color: #f8eafa;
+    font-size: 14px;
+}
+.sd-proc-toolbar input { flex: 1; min-width: 220px; }
+.sd-proc-toolbar input:focus,
+.sd-proc-toolbar select:focus {
+    outline: none;
+    border-color: #d77aff;
+    box-shadow: 0 0 0 3px rgba(215, 122, 255, .2);
+}
+
+.sd-proc-count { margin-left: auto; font-size: 13px; color: #b996cc; }
+
+.sd-table-wrap {
+    max-height: 520px;
+    overflow: auto;
+    border-radius: 14px;
+    border: 1px solid rgba(205, 105, 255, .18);
+}
+
+.sd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.sd-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 13px 16px;
+    text-align: left;
+    background: #2a1340;
+    color: #e6c5f5;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+.sd-table th:hover { color: #ff9be0; }
+.sd-table th.asc::after  { content: " ▲"; }
+.sd-table th.desc::after { content: " ▼"; }
+
+.sd-table td {
+    padding: 11px 16px;
+    color: #f0dcf8;
+    border-top: 1px solid rgba(205, 105, 255, .12);
+    vertical-align: middle;
+}
+.sd-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, .025); }
+.sd-table tbody tr:hover { background: rgba(215, 122, 255, .1); }
+
+.sd-proc-name { font-weight: 600; color: #fff; word-break: break-all; }
+.sd-pid { color: #b996cc; font-variant-numeric: tabular-nums; }
+.sd-empty { text-align: center; color: #b996cc; padding: 28px; }
+
+/* Status pill */
+.sd-status-pill {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, .08);
+    color: #d9b8ec;
+}
+.sd-status-pill.running  { background: rgba(85, 201, 154, .16); color: #7dffc4; }
+.sd-status-pill.sleeping { background: rgba(167, 139, 250, .16); color: #cbb6ff; }
+.sd-status-pill.zombie,
+.sd-status-pill.stopped  { background: rgba(240, 120, 155, .16); color: #ff9bb8; }
+
+/* CPU / RAM bars */
+.sd-bar-cell { display: flex; align-items: center; gap: 10px; min-width: 150px; }
+.sd-bar {
+    flex: 1;
+    height: 7px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, .09);
+    overflow: hidden;
+}
+.sd-bar > span {
+    display: block;
+    height: 100%;
+    min-width: 2px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #ff70c8, #c58aff);
+}
+.sd-bar > span.warn   { background: linear-gradient(90deg, #f5b95c, #ff9a5c); }
+.sd-bar > span.danger { background: linear-gradient(90deg, #f0789b, #ff4d6d); }
+.sd-bar-num { width: 54px; text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 600px) {
+    .sd-proc-count { margin-left: 0; width: 100%; }
+}

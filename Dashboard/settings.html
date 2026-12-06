@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonitorPro - Settings</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/feminine-ai.css">
+    <link rel="stylesheet" href="css/auth-settings.css">
+</head>
+<body>
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>Monitor<span>Pro</span></h2>
+        <nav>
+            <a href="index.html">Overview</a>
+            <a href="network.html">Network</a>
+            <a href="settings.html" class="active">Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>Settings</h1>
+            <p>Connection and account.</p>
+        </header>
+
+        <h2 class="st-title">Central Server Settings</h2>
+        <div class="st-card">
+            <div class="st-label">Central API URL</div>
+            <div class="st-row">
+                <input class="ui-input" type="url" id="central-api-url" placeholder="Detected automatically">
+                <button class="ui-btn" id="save-api-url">Save Connection</button>
+            </div>
+            <p class="st-status" id="connection-status">Not tested yet</p>
+            <p class="st-hint">Leave empty to use the address this page was loaded from.</p>
+        </div>
+
+        <h2 class="st-title">Account</h2>
+        <div class="st-card">
+            <div class="st-label">Signed in as</div>
+            <div class="st-user" id="current-user">--</div>
+            <button class="ui-btn danger" id="logout-btn">Log out</button>
+            <p class="st-hint">
+                To change the username or password, edit ADMIN_USERNAME and
+                ADMIN_PASSWORD in the Central API .env file and restart it.
+            </p>
+        </div>
+
+    </main>
+</div>
+
+<script type="module" src="js/settings.js"></script>
+</body>
+</html>

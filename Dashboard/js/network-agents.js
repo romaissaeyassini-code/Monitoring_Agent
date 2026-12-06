@@ -1,5 +1,5 @@
 import { getApiUrl, getAgents } from "./api.js";
-
+import "./auth.js";
 const ONLINE_THRESHOLD = 60; // seconds
 const agentSelect = document.getElementById("agent-select");
 
