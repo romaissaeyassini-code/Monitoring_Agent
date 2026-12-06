@@ -23617,3 +23617,1440 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 2026-12-06 11:10:31,781 - ERROR - Manual network check listener failed: All connection attempts failed
 2026-12-06 11:10:33,785 - ERROR - Manual network check listener failed: All connection attempts failed
 2026-12-06 11:10:35,798 - ERROR - Manual network check listener failed: All connection attempts failed
+2026-12-06 14:12:27,823 - INFO - Monitoring, heartbeat and network workers started
+2026-12-06 14:12:28,845 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:12:29,628 - INFO - Received 0 pending network checks
+2026-12-06 14:12:29,764 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:12:31,644 - INFO - Received 0 pending network checks
+2026-12-06 14:12:33,660 - INFO - Received 0 pending network checks
+2026-12-06 14:12:35,675 - INFO - Received 0 pending network checks
+2026-12-06 14:12:37,689 - INFO - Received 0 pending network checks
+2026-12-06 14:12:39,716 - INFO - Received 0 pending network checks
+2026-12-06 14:12:40,771 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:12:41,056 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:12:41,732 - INFO - Received 0 pending network checks
+2026-12-06 14:12:43,744 - INFO - Received 0 pending network checks
+2026-12-06 14:12:45,760 - INFO - Received 0 pending network checks
+2026-12-06 14:12:47,773 - INFO - Received 0 pending network checks
+2026-12-06 14:12:49,784 - INFO - Received 0 pending network checks
+2026-12-06 14:12:52,061 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:12:52,254 - INFO - Received 0 pending network checks
+2026-12-06 14:12:52,321 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:12:54,265 - INFO - Received 0 pending network checks
+2026-12-06 14:12:56,279 - INFO - Received 0 pending network checks
+2026-12-06 14:12:58,290 - INFO - Received 0 pending network checks
+2026-12-06 14:13:00,327 - INFO - Received 0 pending network checks
+2026-12-06 14:13:03,324 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:13:03,552 - INFO - Received 0 pending network checks
+2026-12-06 14:13:03,632 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:13:05,564 - INFO - Received 0 pending network checks
+2026-12-06 14:13:07,575 - INFO - Received 0 pending network checks
+2026-12-06 14:13:09,587 - INFO - Received 0 pending network checks
+2026-12-06 14:13:11,600 - INFO - Received 0 pending network checks
+2026-12-06 14:13:13,613 - INFO - Received 0 pending network checks
+2026-12-06 14:13:14,636 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:13:14,867 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:13:15,626 - INFO - Received 0 pending network checks
+2026-12-06 14:13:17,638 - INFO - Received 0 pending network checks
+2026-12-06 14:13:19,675 - INFO - Received 0 pending network checks
+2026-12-06 14:13:21,689 - INFO - Received 0 pending network checks
+2026-12-06 14:13:23,703 - INFO - Received 0 pending network checks
+2026-12-06 14:13:25,875 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:13:26,067 - INFO - Received 0 pending network checks
+2026-12-06 14:13:26,163 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:13:28,078 - INFO - Received 0 pending network checks
+2026-12-06 14:13:30,088 - INFO - Received 0 pending network checks
+2026-12-06 14:13:32,101 - INFO - Received 0 pending network checks
+2026-12-06 14:13:34,114 - INFO - Received 0 pending network checks
+2026-12-06 14:13:36,127 - INFO - Received 0 pending network checks
+2026-12-06 14:13:37,170 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:13:37,446 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:13:38,139 - INFO - Received 0 pending network checks
+2026-12-06 14:13:40,150 - INFO - Received 0 pending network checks
+2026-12-06 14:13:42,163 - INFO - Received 0 pending network checks
+2026-12-06 14:13:44,178 - INFO - Received 0 pending network checks
+2026-12-06 14:13:46,194 - INFO - Received 0 pending network checks
+2026-12-06 14:13:48,451 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:13:48,610 - INFO - Received 0 pending network checks
+2026-12-06 14:13:48,702 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:13:50,627 - INFO - Received 0 pending network checks
+2026-12-06 14:13:52,640 - INFO - Received 0 pending network checks
+2026-12-06 14:13:54,652 - INFO - Received 0 pending network checks
+2026-12-06 14:13:56,664 - INFO - Received 0 pending network checks
+2026-12-06 14:13:58,678 - INFO - Received 0 pending network checks
+2026-12-06 14:13:59,706 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:13:59,972 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:14:00,692 - INFO - Received 0 pending network checks
+2026-12-06 14:14:02,702 - INFO - Received 0 pending network checks
+2026-12-06 14:14:04,716 - INFO - Received 0 pending network checks
+2026-12-06 14:14:06,729 - INFO - Received 0 pending network checks
+2026-12-06 14:14:08,743 - INFO - Received 0 pending network checks
+2026-12-06 14:14:10,977 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:14:11,144 - INFO - Received 0 pending network checks
+2026-12-06 14:14:11,213 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:14:13,159 - INFO - Received 0 pending network checks
+2026-12-06 14:14:15,172 - INFO - Received 0 pending network checks
+2026-12-06 14:14:17,189 - INFO - Received 0 pending network checks
+2026-12-06 14:14:19,207 - INFO - Received 0 pending network checks
+2026-12-06 14:14:22,218 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:14:22,370 - INFO - Received 0 pending network checks
+2026-12-06 14:14:22,452 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:14:24,381 - INFO - Received 0 pending network checks
+2026-12-06 14:14:26,392 - INFO - Received 0 pending network checks
+2026-12-06 14:14:28,406 - INFO - Received 0 pending network checks
+2026-12-06 14:14:30,417 - INFO - Received 0 pending network checks
+2026-12-06 14:14:32,429 - INFO - Received 0 pending network checks
+2026-12-06 14:14:33,458 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:14:33,686 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:14:34,440 - INFO - Received 0 pending network checks
+2026-12-06 14:14:36,452 - INFO - Received 0 pending network checks
+2026-12-06 14:14:38,465 - INFO - Received 0 pending network checks
+2026-12-06 14:14:40,477 - INFO - Received 0 pending network checks
+2026-12-06 14:14:42,491 - INFO - Received 0 pending network checks
+2026-12-06 14:14:44,691 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:14:44,888 - INFO - Received 0 pending network checks
+2026-12-06 14:14:44,973 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:14:46,898 - INFO - Received 0 pending network checks
+2026-12-06 14:14:48,910 - INFO - Received 0 pending network checks
+2026-12-06 14:14:50,923 - INFO - Received 0 pending network checks
+2026-12-06 14:14:52,935 - INFO - Received 0 pending network checks
+2026-12-06 14:14:54,947 - INFO - Received 0 pending network checks
+2026-12-06 14:14:55,982 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:14:56,229 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:14:56,960 - INFO - Received 0 pending network checks
+2026-12-06 14:14:58,977 - INFO - Received 0 pending network checks
+2026-12-06 14:15:00,995 - INFO - Received 0 pending network checks
+2026-12-06 14:15:03,012 - INFO - Received 0 pending network checks
+2026-12-06 14:15:05,036 - INFO - Received 0 pending network checks
+2026-12-06 14:15:07,233 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:15:07,400 - INFO - Received 0 pending network checks
+2026-12-06 14:15:07,484 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:15:09,412 - INFO - Received 0 pending network checks
+2026-12-06 14:15:11,427 - INFO - Received 0 pending network checks
+2026-12-06 14:15:13,439 - INFO - Received 0 pending network checks
+2026-12-06 14:15:15,452 - INFO - Received 0 pending network checks
+2026-12-06 14:15:17,463 - INFO - Received 0 pending network checks
+2026-12-06 14:15:18,491 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:15:18,695 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:15:19,474 - INFO - Received 0 pending network checks
+2026-12-06 14:15:21,485 - INFO - Received 0 pending network checks
+2026-12-06 14:15:23,495 - INFO - Received 0 pending network checks
+2026-12-06 14:15:25,509 - INFO - Received 0 pending network checks
+2026-12-06 14:15:27,521 - INFO - Received 0 pending network checks
+2026-12-06 14:15:29,699 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:15:29,847 - INFO - Received 0 pending network checks
+2026-12-06 14:15:29,917 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:15:31,860 - INFO - Received 0 pending network checks
+2026-12-06 14:15:33,874 - INFO - Received 0 pending network checks
+2026-12-06 14:15:35,886 - INFO - Received 0 pending network checks
+2026-12-06 14:15:37,900 - INFO - Received 0 pending network checks
+2026-12-06 14:15:39,913 - INFO - Received 0 pending network checks
+2026-12-06 14:15:40,923 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:15:41,200 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:15:41,928 - INFO - Received 0 pending network checks
+2026-12-06 14:15:43,940 - INFO - Received 0 pending network checks
+2026-12-06 14:15:45,954 - INFO - Received 0 pending network checks
+2026-12-06 14:15:47,968 - INFO - Received 0 pending network checks
+2026-12-06 14:15:49,985 - INFO - Received 0 pending network checks
+2026-12-06 14:15:52,212 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:15:52,359 - INFO - Received 0 pending network checks
+2026-12-06 14:15:52,430 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:15:54,371 - INFO - Received 0 pending network checks
+2026-12-06 14:15:56,387 - INFO - Received 0 pending network checks
+2026-12-06 14:15:58,401 - INFO - Received 0 pending network checks
+2026-12-06 14:16:00,414 - INFO - Received 0 pending network checks
+2026-12-06 14:16:02,425 - INFO - Received 0 pending network checks
+2026-12-06 14:16:03,433 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:16:03,631 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:16:04,437 - INFO - Received 0 pending network checks
+2026-12-06 14:16:06,449 - INFO - Received 0 pending network checks
+2026-12-06 14:16:08,460 - INFO - Received 0 pending network checks
+2026-12-06 14:16:10,472 - INFO - Received 0 pending network checks
+2026-12-06 14:16:12,484 - INFO - Received 0 pending network checks
+2026-12-06 14:16:14,636 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:16:14,775 - INFO - Received 0 pending network checks
+2026-12-06 14:16:14,858 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:16:16,788 - INFO - Received 0 pending network checks
+2026-12-06 14:16:18,799 - INFO - Received 0 pending network checks
+2026-12-06 14:16:20,812 - INFO - Received 0 pending network checks
+2026-12-06 14:16:22,822 - INFO - Received 0 pending network checks
+2026-12-06 14:16:24,834 - INFO - Received 0 pending network checks
+2026-12-06 14:16:25,863 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:16:26,052 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:16:26,846 - INFO - Received 0 pending network checks
+2026-12-06 14:16:28,857 - INFO - Received 0 pending network checks
+2026-12-06 14:16:30,870 - INFO - Received 0 pending network checks
+2026-12-06 14:16:32,881 - INFO - Received 0 pending network checks
+2026-12-06 14:16:34,893 - INFO - Received 0 pending network checks
+2026-12-06 14:16:37,058 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:16:37,229 - INFO - Received 0 pending network checks
+2026-12-06 14:16:37,298 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:16:39,242 - INFO - Received 0 pending network checks
+2026-12-06 14:16:41,252 - INFO - Received 0 pending network checks
+2026-12-06 14:16:43,264 - INFO - Received 0 pending network checks
+2026-12-06 14:16:45,278 - INFO - Received 0 pending network checks
+2026-12-06 14:16:47,290 - INFO - Received 0 pending network checks
+2026-12-06 14:16:48,302 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:16:48,544 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:16:49,303 - INFO - Received 0 pending network checks
+2026-12-06 14:16:51,315 - INFO - Received 0 pending network checks
+2026-12-06 14:16:53,328 - INFO - Received 0 pending network checks
+2026-12-06 14:16:55,341 - INFO - Received 0 pending network checks
+2026-12-06 14:16:57,352 - INFO - Received 0 pending network checks
+2026-12-06 14:16:59,548 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:16:59,694 - INFO - Received 0 pending network checks
+2026-12-06 14:16:59,761 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:17:01,707 - INFO - Received 0 pending network checks
+2026-12-06 14:17:03,719 - INFO - Received 0 pending network checks
+2026-12-06 14:17:05,732 - INFO - Received 0 pending network checks
+2026-12-06 14:17:07,743 - INFO - Received 0 pending network checks
+2026-12-06 14:17:10,765 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:17:10,890 - INFO - Received 0 pending network checks
+2026-12-06 14:17:10,958 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:17:12,901 - INFO - Received 0 pending network checks
+2026-12-06 14:17:14,912 - INFO - Received 0 pending network checks
+2026-12-06 14:17:16,924 - INFO - Received 0 pending network checks
+2026-12-06 14:17:18,935 - INFO - Received 0 pending network checks
+2026-12-06 14:17:20,947 - INFO - Received 0 pending network checks
+2026-12-06 14:17:21,963 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:17:22,192 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:17:22,958 - INFO - Received 0 pending network checks
+2026-12-06 14:17:24,972 - INFO - Received 0 pending network checks
+2026-12-06 14:17:26,994 - INFO - Received 0 pending network checks
+2026-12-06 14:17:29,019 - INFO - Received 0 pending network checks
+2026-12-06 14:17:31,032 - INFO - Received 0 pending network checks
+2026-12-06 14:17:33,197 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:17:33,360 - INFO - Received 0 pending network checks
+2026-12-06 14:17:33,422 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:17:35,371 - INFO - Received 0 pending network checks
+2026-12-06 14:17:37,383 - INFO - Received 0 pending network checks
+2026-12-06 14:17:39,396 - INFO - Received 0 pending network checks
+2026-12-06 14:17:41,406 - INFO - Received 0 pending network checks
+2026-12-06 14:17:43,418 - INFO - Received 0 pending network checks
+2026-12-06 14:17:44,427 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:17:44,655 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:17:45,435 - INFO - Received 0 pending network checks
+2026-12-06 14:17:47,447 - INFO - Received 0 pending network checks
+2026-12-06 14:17:49,463 - INFO - Received 0 pending network checks
+2026-12-06 14:17:51,475 - INFO - Received 0 pending network checks
+2026-12-06 14:17:53,489 - INFO - Received 0 pending network checks
+2026-12-06 14:17:55,661 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:17:55,809 - INFO - Received 0 pending network checks
+2026-12-06 14:17:55,881 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:17:57,824 - INFO - Received 0 pending network checks
+2026-12-06 14:17:59,837 - INFO - Received 0 pending network checks
+2026-12-06 14:18:01,855 - INFO - Received 0 pending network checks
+2026-12-06 14:18:03,868 - INFO - Received 0 pending network checks
+2026-12-06 14:18:05,879 - INFO - Received 0 pending network checks
+2026-12-06 14:18:06,885 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:18:07,214 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:18:07,889 - INFO - Received 0 pending network checks
+2026-12-06 14:18:09,910 - INFO - Received 0 pending network checks
+2026-12-06 14:18:11,924 - INFO - Received 0 pending network checks
+2026-12-06 14:18:13,936 - INFO - Received 0 pending network checks
+2026-12-06 14:18:15,948 - INFO - Received 0 pending network checks
+2026-12-06 14:18:18,219 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:18:18,363 - INFO - Received 0 pending network checks
+2026-12-06 14:18:18,448 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:18:20,374 - INFO - Received 0 pending network checks
+2026-12-06 14:18:22,387 - INFO - Received 0 pending network checks
+2026-12-06 14:18:24,400 - INFO - Received 0 pending network checks
+2026-12-06 14:18:26,414 - INFO - Received 0 pending network checks
+2026-12-06 14:18:28,427 - INFO - Received 0 pending network checks
+2026-12-06 14:18:29,454 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:18:29,737 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:18:30,439 - INFO - Received 0 pending network checks
+2026-12-06 14:18:32,454 - INFO - Received 0 pending network checks
+2026-12-06 14:18:34,473 - INFO - Received 0 pending network checks
+2026-12-06 14:18:36,487 - INFO - Received 0 pending network checks
+2026-12-06 14:18:38,499 - INFO - Received 0 pending network checks
+2026-12-06 14:18:40,741 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:18:41,019 - INFO - Received 0 pending network checks
+2026-12-06 14:18:41,081 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:18:43,031 - INFO - Received 0 pending network checks
+2026-12-06 14:18:45,046 - INFO - Received 0 pending network checks
+2026-12-06 14:18:47,057 - INFO - Received 0 pending network checks
+2026-12-06 14:18:49,072 - INFO - Received 0 pending network checks
+2026-12-06 14:18:52,086 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:18:52,229 - INFO - Received 0 pending network checks
+2026-12-06 14:18:52,319 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:18:54,247 - INFO - Received 0 pending network checks
+2026-12-06 14:18:56,272 - INFO - Received 0 pending network checks
+2026-12-06 14:18:58,284 - INFO - Received 0 pending network checks
+2026-12-06 14:19:00,296 - INFO - Received 0 pending network checks
+2026-12-06 14:19:02,307 - INFO - Received 0 pending network checks
+2026-12-06 14:19:03,323 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:19:03,535 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:19:04,319 - INFO - Received 0 pending network checks
+2026-12-06 14:19:06,337 - INFO - Received 0 pending network checks
+2026-12-06 14:19:08,351 - INFO - Received 0 pending network checks
+2026-12-06 14:19:10,364 - INFO - Received 0 pending network checks
+2026-12-06 14:19:12,383 - INFO - Received 0 pending network checks
+2026-12-06 14:19:14,539 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:19:14,700 - INFO - Received 0 pending network checks
+2026-12-06 14:19:14,775 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:19:16,711 - INFO - Received 0 pending network checks
+2026-12-06 14:19:18,731 - INFO - Received 0 pending network checks
+2026-12-06 14:19:20,744 - INFO - Received 0 pending network checks
+2026-12-06 14:19:22,757 - INFO - Received 0 pending network checks
+2026-12-06 14:19:24,772 - INFO - Received 0 pending network checks
+2026-12-06 14:19:25,782 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:19:25,998 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:19:26,787 - INFO - Received 0 pending network checks
+2026-12-06 14:19:28,801 - INFO - Received 0 pending network checks
+2026-12-06 14:19:30,813 - INFO - Received 0 pending network checks
+2026-12-06 14:19:32,827 - INFO - Received 0 pending network checks
+2026-12-06 14:19:34,838 - INFO - Received 0 pending network checks
+2026-12-06 14:19:37,004 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:19:37,147 - INFO - Received 0 pending network checks
+2026-12-06 14:19:37,214 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:19:39,158 - INFO - Received 0 pending network checks
+2026-12-06 14:19:41,178 - INFO - Received 0 pending network checks
+2026-12-06 14:19:43,191 - INFO - Received 0 pending network checks
+2026-12-06 14:19:45,205 - INFO - Received 0 pending network checks
+2026-12-06 14:19:48,219 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:19:48,382 - INFO - Received 0 pending network checks
+2026-12-06 14:19:48,684 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:19:50,394 - INFO - Received 0 pending network checks
+2026-12-06 14:19:52,407 - INFO - Received 0 pending network checks
+2026-12-06 14:19:54,424 - INFO - Received 0 pending network checks
+2026-12-06 14:19:56,457 - INFO - Received 0 pending network checks
+2026-12-06 14:19:58,472 - INFO - Received 0 pending network checks
+2026-12-06 14:19:59,692 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:19:59,958 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:20:00,493 - INFO - Received 0 pending network checks
+2026-12-06 14:20:02,507 - INFO - Received 0 pending network checks
+2026-12-06 14:20:04,528 - INFO - Received 0 pending network checks
+2026-12-06 14:20:06,544 - INFO - Received 0 pending network checks
+2026-12-06 14:20:08,554 - INFO - Received 0 pending network checks
+2026-12-06 14:20:10,962 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:20:11,126 - INFO - Received 0 pending network checks
+2026-12-06 14:20:11,200 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:20:13,139 - INFO - Received 0 pending network checks
+2026-12-06 14:20:15,151 - INFO - Received 0 pending network checks
+2026-12-06 14:20:17,164 - INFO - Received 0 pending network checks
+2026-12-06 14:20:19,175 - INFO - Received 0 pending network checks
+2026-12-06 14:20:21,189 - INFO - Received 0 pending network checks
+2026-12-06 14:20:22,207 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:20:22,440 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:20:23,203 - INFO - Received 0 pending network checks
+2026-12-06 14:20:25,218 - INFO - Received 0 pending network checks
+2026-12-06 14:20:27,232 - INFO - Received 0 pending network checks
+2026-12-06 14:20:29,246 - INFO - Received 0 pending network checks
+2026-12-06 14:20:31,261 - INFO - Received 0 pending network checks
+2026-12-06 14:20:33,446 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:20:33,735 - INFO - Received 0 pending network checks
+2026-12-06 14:20:33,838 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:20:35,749 - INFO - Received 0 pending network checks
+2026-12-06 14:20:37,762 - INFO - Received 0 pending network checks
+2026-12-06 14:20:39,779 - INFO - Received 0 pending network checks
+2026-12-06 14:20:41,792 - INFO - Received 0 pending network checks
+2026-12-06 14:20:43,804 - INFO - Received 0 pending network checks
+2026-12-06 14:20:44,843 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:20:45,087 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:20:45,817 - INFO - Received 0 pending network checks
+2026-12-06 14:20:47,831 - INFO - Received 0 pending network checks
+2026-12-06 14:20:49,845 - INFO - Received 0 pending network checks
+2026-12-06 14:20:51,860 - INFO - Received 0 pending network checks
+2026-12-06 14:20:53,874 - INFO - Received 0 pending network checks
+2026-12-06 14:20:56,093 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:20:56,275 - INFO - Received 0 pending network checks
+2026-12-06 14:20:56,354 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:20:58,290 - INFO - Received 0 pending network checks
+2026-12-06 14:21:00,304 - INFO - Received 0 pending network checks
+2026-12-06 14:21:02,317 - INFO - Received 0 pending network checks
+2026-12-06 14:21:04,328 - INFO - Received 0 pending network checks
+2026-12-06 14:21:06,342 - INFO - Received 0 pending network checks
+2026-12-06 14:21:07,359 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:21:07,629 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:21:08,358 - INFO - Received 0 pending network checks
+2026-12-06 14:21:10,370 - INFO - Received 0 pending network checks
+2026-12-06 14:21:12,384 - INFO - Received 0 pending network checks
+2026-12-06 14:21:14,398 - INFO - Received 0 pending network checks
+2026-12-06 14:21:16,411 - INFO - Received 0 pending network checks
+2026-12-06 14:21:18,635 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:21:18,818 - INFO - Received 0 pending network checks
+2026-12-06 14:21:18,913 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:21:20,831 - INFO - Received 0 pending network checks
+2026-12-06 14:21:22,845 - INFO - Received 0 pending network checks
+2026-12-06 14:21:24,857 - INFO - Received 0 pending network checks
+2026-12-06 14:21:26,872 - INFO - Received 0 pending network checks
+2026-12-06 14:21:28,886 - INFO - Received 0 pending network checks
+2026-12-06 14:21:29,918 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:21:30,164 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:21:30,897 - INFO - Received 0 pending network checks
+2026-12-06 14:21:32,910 - INFO - Received 0 pending network checks
+2026-12-06 14:21:34,927 - INFO - Received 0 pending network checks
+2026-12-06 14:21:36,942 - INFO - Received 0 pending network checks
+2026-12-06 14:21:38,955 - INFO - Received 0 pending network checks
+2026-12-06 14:21:41,168 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:21:41,320 - INFO - Received 0 pending network checks
+2026-12-06 14:21:41,393 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:21:43,335 - INFO - Received 0 pending network checks
+2026-12-06 14:21:45,356 - INFO - Received 0 pending network checks
+2026-12-06 14:21:47,369 - INFO - Received 0 pending network checks
+2026-12-06 14:21:49,383 - INFO - Received 0 pending network checks
+2026-12-06 14:21:52,399 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:21:52,534 - INFO - Received 0 pending network checks
+2026-12-06 14:21:52,620 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:21:54,550 - INFO - Received 0 pending network checks
+2026-12-06 14:21:56,567 - INFO - Received 0 pending network checks
+2026-12-06 14:21:58,580 - INFO - Received 0 pending network checks
+2026-12-06 14:22:00,601 - INFO - Received 0 pending network checks
+2026-12-06 14:22:02,614 - INFO - Received 0 pending network checks
+2026-12-06 14:22:03,624 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:22:03,857 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:22:04,625 - INFO - Received 0 pending network checks
+2026-12-06 14:22:06,639 - INFO - Received 0 pending network checks
+2026-12-06 14:22:08,653 - INFO - Received 0 pending network checks
+2026-12-06 14:22:10,668 - INFO - Received 0 pending network checks
+2026-12-06 14:22:12,681 - INFO - Received 0 pending network checks
+2026-12-06 14:22:14,863 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:22:15,038 - INFO - Received 0 pending network checks
+2026-12-06 14:22:15,117 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:22:17,053 - INFO - Received 0 pending network checks
+2026-12-06 14:22:19,069 - INFO - Received 0 pending network checks
+2026-12-06 14:22:21,087 - INFO - Received 0 pending network checks
+2026-12-06 14:22:23,102 - INFO - Received 0 pending network checks
+2026-12-06 14:22:25,114 - INFO - Received 0 pending network checks
+2026-12-06 14:22:26,123 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:22:26,316 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:22:27,128 - INFO - Received 0 pending network checks
+2026-12-06 14:22:29,141 - INFO - Received 0 pending network checks
+2026-12-06 14:22:31,158 - INFO - Received 0 pending network checks
+2026-12-06 14:22:33,175 - INFO - Received 0 pending network checks
+2026-12-06 14:22:35,187 - INFO - Received 0 pending network checks
+2026-12-06 14:22:37,321 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:22:37,476 - INFO - Received 0 pending network checks
+2026-12-06 14:22:37,559 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:22:39,489 - INFO - Received 0 pending network checks
+2026-12-06 14:22:41,503 - INFO - Received 0 pending network checks
+2026-12-06 14:22:43,520 - INFO - Received 0 pending network checks
+2026-12-06 14:22:45,532 - INFO - Received 0 pending network checks
+2026-12-06 14:22:47,544 - INFO - Received 0 pending network checks
+2026-12-06 14:22:48,563 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:22:48,780 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:22:49,559 - INFO - Received 0 pending network checks
+2026-12-06 14:22:51,571 - INFO - Received 0 pending network checks
+2026-12-06 14:22:53,584 - INFO - Received 0 pending network checks
+2026-12-06 14:22:55,598 - INFO - Received 0 pending network checks
+2026-12-06 14:22:57,614 - INFO - Received 0 pending network checks
+2026-12-06 14:22:59,786 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:22:59,929 - INFO - Received 0 pending network checks
+2026-12-06 14:22:59,994 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:23:01,942 - INFO - Received 0 pending network checks
+2026-12-06 14:23:03,955 - INFO - Received 0 pending network checks
+2026-12-06 14:23:05,967 - INFO - Received 0 pending network checks
+2026-12-06 14:23:07,981 - INFO - Received 0 pending network checks
+2026-12-06 14:23:10,998 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:23:11,156 - INFO - Received 0 pending network checks
+2026-12-06 14:23:11,240 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:23:13,168 - INFO - Received 0 pending network checks
+2026-12-06 14:23:15,187 - INFO - Received 0 pending network checks
+2026-12-06 14:23:17,200 - INFO - Received 0 pending network checks
+2026-12-06 14:23:19,216 - INFO - Received 0 pending network checks
+2026-12-06 14:23:21,228 - INFO - Received 0 pending network checks
+2026-12-06 14:23:22,245 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:23:22,469 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:23:23,241 - INFO - Received 0 pending network checks
+2026-12-06 14:23:25,251 - INFO - Received 0 pending network checks
+2026-12-06 14:23:27,265 - INFO - Received 0 pending network checks
+2026-12-06 14:23:29,277 - INFO - Received 0 pending network checks
+2026-12-06 14:23:31,290 - INFO - Received 0 pending network checks
+2026-12-06 14:23:33,476 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:23:33,610 - INFO - Received 0 pending network checks
+2026-12-06 14:23:33,778 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:23:35,622 - INFO - Received 0 pending network checks
+2026-12-06 14:23:37,637 - INFO - Received 0 pending network checks
+2026-12-06 14:23:39,652 - INFO - Received 0 pending network checks
+2026-12-06 14:23:41,665 - INFO - Received 0 pending network checks
+2026-12-06 14:23:43,679 - INFO - Received 0 pending network checks
+2026-12-06 14:23:44,782 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:23:45,079 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:23:45,690 - INFO - Received 0 pending network checks
+2026-12-06 14:23:47,704 - INFO - Received 0 pending network checks
+2026-12-06 14:23:49,714 - INFO - Received 0 pending network checks
+2026-12-06 14:23:51,727 - INFO - Received 0 pending network checks
+2026-12-06 14:23:53,739 - INFO - Received 0 pending network checks
+2026-12-06 14:23:56,084 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:23:56,232 - INFO - Received 0 pending network checks
+2026-12-06 14:23:56,319 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:23:58,245 - INFO - Received 0 pending network checks
+2026-12-06 14:24:00,259 - INFO - Received 0 pending network checks
+2026-12-06 14:24:02,273 - INFO - Received 0 pending network checks
+2026-12-06 14:24:04,311 - INFO - Received 0 pending network checks
+2026-12-06 14:24:07,326 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:24:07,452 - INFO - Received 0 pending network checks
+2026-12-06 14:24:07,541 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:24:09,463 - INFO - Received 0 pending network checks
+2026-12-06 14:24:11,476 - INFO - Received 0 pending network checks
+2026-12-06 14:24:13,490 - INFO - Received 0 pending network checks
+2026-12-06 14:24:15,502 - INFO - Received 0 pending network checks
+2026-12-06 14:24:17,516 - INFO - Received 0 pending network checks
+2026-12-06 14:24:18,549 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:24:18,782 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:24:19,530 - INFO - Received 0 pending network checks
+2026-12-06 14:24:21,541 - INFO - Received 0 pending network checks
+2026-12-06 14:24:23,553 - INFO - Received 0 pending network checks
+2026-12-06 14:24:25,570 - INFO - Received 0 pending network checks
+2026-12-06 14:24:27,584 - INFO - Received 0 pending network checks
+2026-12-06 14:24:29,787 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:24:29,967 - INFO - Received 0 pending network checks
+2026-12-06 14:24:30,049 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:24:31,983 - INFO - Received 0 pending network checks
+2026-12-06 14:24:33,996 - INFO - Received 0 pending network checks
+2026-12-06 14:24:36,008 - INFO - Received 0 pending network checks
+2026-12-06 14:24:38,023 - INFO - Received 0 pending network checks
+2026-12-06 14:24:40,039 - INFO - Received 0 pending network checks
+2026-12-06 14:24:41,055 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:24:41,297 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:24:42,052 - INFO - Received 0 pending network checks
+2026-12-06 14:24:44,067 - INFO - Received 0 pending network checks
+2026-12-06 14:24:46,082 - INFO - Received 0 pending network checks
+2026-12-06 14:24:48,097 - INFO - Received 0 pending network checks
+2026-12-06 14:24:50,110 - INFO - Received 0 pending network checks
+2026-12-06 14:24:52,302 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:24:52,467 - INFO - Received 0 pending network checks
+2026-12-06 14:24:52,530 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:24:54,479 - INFO - Received 0 pending network checks
+2026-12-06 14:24:56,493 - INFO - Received 0 pending network checks
+2026-12-06 14:24:58,506 - INFO - Received 0 pending network checks
+2026-12-06 14:25:00,520 - INFO - Received 0 pending network checks
+2026-12-06 14:25:03,534 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:25:03,691 - INFO - Received 0 pending network checks
+2026-12-06 14:25:03,759 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:25:05,702 - INFO - Received 0 pending network checks
+2026-12-06 14:25:07,716 - INFO - Received 0 pending network checks
+2026-12-06 14:25:09,729 - INFO - Received 0 pending network checks
+2026-12-06 14:25:11,740 - INFO - Received 0 pending network checks
+2026-12-06 14:25:13,754 - INFO - Received 0 pending network checks
+2026-12-06 14:25:14,764 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:25:14,972 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:25:15,768 - INFO - Received 0 pending network checks
+2026-12-06 14:25:17,781 - INFO - Received 0 pending network checks
+2026-12-06 14:25:19,795 - INFO - Received 0 pending network checks
+2026-12-06 14:25:21,807 - INFO - Received 0 pending network checks
+2026-12-06 14:25:23,819 - INFO - Received 0 pending network checks
+2026-12-06 14:25:25,977 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:25:26,120 - INFO - Received 0 pending network checks
+2026-12-06 14:25:26,207 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:25:28,134 - INFO - Received 0 pending network checks
+2026-12-06 14:25:30,148 - INFO - Received 0 pending network checks
+2026-12-06 14:25:32,164 - INFO - Received 0 pending network checks
+2026-12-06 14:25:34,178 - INFO - Received 0 pending network checks
+2026-12-06 14:25:36,190 - INFO - Received 0 pending network checks
+2026-12-06 14:25:37,211 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:25:37,466 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:25:38,206 - INFO - Received 0 pending network checks
+2026-12-06 14:25:40,219 - INFO - Received 0 pending network checks
+2026-12-06 14:25:42,233 - INFO - Received 0 pending network checks
+2026-12-06 14:25:44,247 - INFO - Received 0 pending network checks
+2026-12-06 14:25:46,259 - INFO - Received 0 pending network checks
+2026-12-06 14:25:48,470 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:25:48,635 - INFO - Received 0 pending network checks
+2026-12-06 14:25:48,721 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:25:50,649 - INFO - Received 0 pending network checks
+2026-12-06 14:25:52,667 - INFO - Received 0 pending network checks
+2026-12-06 14:25:54,679 - INFO - Received 0 pending network checks
+2026-12-06 14:25:56,692 - INFO - Received 0 pending network checks
+2026-12-06 14:25:58,705 - INFO - Received 0 pending network checks
+2026-12-06 14:25:59,730 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:25:59,971 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:26:00,718 - INFO - Received 0 pending network checks
+2026-12-06 14:26:02,731 - INFO - Received 0 pending network checks
+2026-12-06 14:26:04,746 - INFO - Received 0 pending network checks
+2026-12-06 14:26:06,760 - INFO - Received 0 pending network checks
+2026-12-06 14:26:08,774 - INFO - Received 0 pending network checks
+2026-12-06 14:26:10,976 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:26:11,133 - INFO - Received 0 pending network checks
+2026-12-06 14:26:11,201 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:26:13,153 - INFO - Received 0 pending network checks
+2026-12-06 14:26:15,165 - INFO - Received 0 pending network checks
+2026-12-06 14:26:17,176 - INFO - Received 0 pending network checks
+2026-12-06 14:26:19,188 - INFO - Received 0 pending network checks
+2026-12-06 14:26:21,202 - INFO - Received 0 pending network checks
+2026-12-06 14:26:22,206 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:26:22,424 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:26:23,215 - INFO - Received 0 pending network checks
+2026-12-06 14:26:25,228 - INFO - Received 0 pending network checks
+2026-12-06 14:26:27,240 - INFO - Received 0 pending network checks
+2026-12-06 14:26:29,252 - INFO - Received 0 pending network checks
+2026-12-06 14:26:31,266 - INFO - Received 0 pending network checks
+2026-12-06 14:26:33,462 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:26:33,635 - INFO - Received 0 pending network checks
+2026-12-06 14:26:33,710 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:26:35,655 - INFO - Received 0 pending network checks
+2026-12-06 14:26:37,668 - INFO - Received 0 pending network checks
+2026-12-06 14:26:39,680 - INFO - Received 0 pending network checks
+2026-12-06 14:26:41,692 - INFO - Received 0 pending network checks
+2026-12-06 14:26:43,705 - INFO - Received 0 pending network checks
+2026-12-06 14:26:44,716 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:26:44,902 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:26:45,720 - INFO - Received 0 pending network checks
+2026-12-06 14:26:47,734 - INFO - Received 0 pending network checks
+2026-12-06 14:26:49,750 - INFO - Received 0 pending network checks
+2026-12-06 14:26:51,763 - INFO - Received 0 pending network checks
+2026-12-06 14:26:53,776 - INFO - Received 0 pending network checks
+2026-12-06 14:26:55,907 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:26:56,071 - INFO - Received 0 pending network checks
+2026-12-06 14:26:56,138 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:26:58,084 - INFO - Received 0 pending network checks
+2026-12-06 14:27:00,096 - INFO - Received 0 pending network checks
+2026-12-06 14:27:02,112 - INFO - Received 0 pending network checks
+2026-12-06 14:27:04,124 - INFO - Received 0 pending network checks
+2026-12-06 14:27:06,138 - INFO - Received 0 pending network checks
+2026-12-06 14:27:07,143 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:27:07,371 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:27:08,151 - INFO - Received 0 pending network checks
+2026-12-06 14:27:10,166 - INFO - Received 0 pending network checks
+2026-12-06 14:27:12,184 - INFO - Received 0 pending network checks
+2026-12-06 14:27:14,198 - INFO - Received 0 pending network checks
+2026-12-06 14:27:16,212 - INFO - Received 0 pending network checks
+2026-12-06 14:27:18,376 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:27:18,533 - INFO - Received 0 pending network checks
+2026-12-06 14:27:18,603 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:27:20,548 - INFO - Received 0 pending network checks
+2026-12-06 14:27:22,558 - INFO - Received 0 pending network checks
+2026-12-06 14:27:24,571 - INFO - Received 0 pending network checks
+2026-12-06 14:27:26,584 - INFO - Received 0 pending network checks
+2026-12-06 14:27:28,598 - INFO - Received 0 pending network checks
+2026-12-06 14:27:29,607 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:27:29,836 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:27:30,610 - INFO - Received 0 pending network checks
+2026-12-06 14:27:32,622 - INFO - Received 0 pending network checks
+2026-12-06 14:27:34,634 - INFO - Received 0 pending network checks
+2026-12-06 14:27:36,646 - INFO - Received 0 pending network checks
+2026-12-06 14:27:38,658 - INFO - Received 0 pending network checks
+2026-12-06 14:27:40,842 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:27:41,004 - INFO - Received 0 pending network checks
+2026-12-06 14:27:41,070 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:27:43,020 - INFO - Received 0 pending network checks
+2026-12-06 14:27:45,037 - INFO - Received 0 pending network checks
+2026-12-06 14:27:47,052 - INFO - Received 0 pending network checks
+2026-12-06 14:27:49,066 - INFO - Received 0 pending network checks
+2026-12-06 14:27:52,074 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:27:52,253 - INFO - Received 0 pending network checks
+2026-12-06 14:27:52,340 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:27:54,266 - INFO - Received 0 pending network checks
+2026-12-06 14:27:56,276 - INFO - Received 0 pending network checks
+2026-12-06 14:27:58,288 - INFO - Received 0 pending network checks
+2026-12-06 14:28:00,300 - INFO - Received 0 pending network checks
+2026-12-06 14:28:02,312 - INFO - Received 0 pending network checks
+2026-12-06 14:28:03,346 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:28:03,526 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:28:04,324 - INFO - Received 0 pending network checks
+2026-12-06 14:28:06,342 - INFO - Received 0 pending network checks
+2026-12-06 14:28:08,355 - INFO - Received 0 pending network checks
+2026-12-06 14:28:10,369 - INFO - Received 0 pending network checks
+2026-12-06 14:28:12,382 - INFO - Received 0 pending network checks
+2026-12-06 14:28:14,531 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:28:14,692 - INFO - Received 0 pending network checks
+2026-12-06 14:28:14,771 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:28:16,703 - INFO - Received 0 pending network checks
+2026-12-06 14:28:18,752 - INFO - Received 0 pending network checks
+2026-12-06 14:28:20,764 - INFO - Received 0 pending network checks
+2026-12-06 14:28:22,775 - INFO - Received 0 pending network checks
+2026-12-06 14:28:25,776 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:28:25,932 - INFO - Received 0 pending network checks
+2026-12-06 14:28:25,995 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:28:27,951 - INFO - Received 0 pending network checks
+2026-12-06 14:28:29,965 - INFO - Received 0 pending network checks
+2026-12-06 14:28:31,979 - INFO - Received 0 pending network checks
+2026-12-06 14:28:33,993 - INFO - Received 0 pending network checks
+2026-12-06 14:28:37,000 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:28:37,132 - INFO - Received 0 pending network checks
+2026-12-06 14:28:37,222 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:28:39,145 - INFO - Received 0 pending network checks
+2026-12-06 14:28:41,158 - INFO - Received 0 pending network checks
+2026-12-06 14:28:43,171 - INFO - Received 0 pending network checks
+2026-12-06 14:28:45,184 - INFO - Received 0 pending network checks
+2026-12-06 14:28:47,196 - INFO - Received 0 pending network checks
+2026-12-06 14:28:48,227 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:28:48,470 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:28:49,209 - INFO - Received 0 pending network checks
+2026-12-06 14:28:51,222 - INFO - Received 0 pending network checks
+2026-12-06 14:28:53,236 - INFO - Received 0 pending network checks
+2026-12-06 14:28:55,253 - INFO - Received 0 pending network checks
+2026-12-06 14:28:57,268 - INFO - Received 0 pending network checks
+2026-12-06 14:28:59,475 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:28:59,634 - INFO - Received 0 pending network checks
+2026-12-06 14:28:59,705 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:29:01,647 - INFO - Received 0 pending network checks
+2026-12-06 14:29:03,662 - INFO - Received 0 pending network checks
+2026-12-06 14:29:05,675 - INFO - Received 0 pending network checks
+2026-12-06 14:29:07,688 - INFO - Received 0 pending network checks
+2026-12-06 14:29:09,699 - INFO - Received 0 pending network checks
+2026-12-06 14:29:10,710 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:29:10,914 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:29:11,712 - INFO - Received 0 pending network checks
+2026-12-06 14:29:13,727 - INFO - Received 0 pending network checks
+2026-12-06 14:29:15,741 - INFO - Received 0 pending network checks
+2026-12-06 14:29:17,754 - INFO - Received 0 pending network checks
+2026-12-06 14:29:19,771 - INFO - Received 0 pending network checks
+2026-12-06 14:29:21,920 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:29:22,091 - INFO - Received 0 pending network checks
+2026-12-06 14:29:22,153 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:29:24,104 - INFO - Received 0 pending network checks
+2026-12-06 14:29:26,118 - INFO - Received 0 pending network checks
+2026-12-06 14:29:28,131 - INFO - Received 0 pending network checks
+2026-12-06 14:29:30,144 - INFO - Received 0 pending network checks
+2026-12-06 14:29:33,158 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:29:33,309 - INFO - Received 0 pending network checks
+2026-12-06 14:29:33,407 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:29:35,318 - INFO - Received 0 pending network checks
+2026-12-06 14:29:37,335 - INFO - Received 0 pending network checks
+2026-12-06 14:29:39,348 - INFO - Received 0 pending network checks
+2026-12-06 14:29:41,360 - INFO - Received 0 pending network checks
+2026-12-06 14:29:43,374 - INFO - Received 0 pending network checks
+2026-12-06 14:29:44,412 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:29:44,643 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:29:45,384 - INFO - Received 0 pending network checks
+2026-12-06 14:29:47,399 - INFO - Received 0 pending network checks
+2026-12-06 14:29:49,412 - INFO - Received 0 pending network checks
+2026-12-06 14:29:51,425 - INFO - Received 0 pending network checks
+2026-12-06 14:29:53,439 - INFO - Received 0 pending network checks
+2026-12-06 14:29:55,648 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:29:55,854 - INFO - Received 0 pending network checks
+2026-12-06 14:29:55,924 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:29:57,867 - INFO - Received 0 pending network checks
+2026-12-06 14:29:59,878 - INFO - Received 0 pending network checks
+2026-12-06 14:30:01,889 - INFO - Received 0 pending network checks
+2026-12-06 14:30:03,899 - INFO - Received 0 pending network checks
+2026-12-06 14:30:05,911 - INFO - Received 0 pending network checks
+2026-12-06 14:30:06,930 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:30:07,166 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:30:07,922 - INFO - Received 0 pending network checks
+2026-12-06 14:30:09,936 - INFO - Received 0 pending network checks
+2026-12-06 14:30:11,950 - INFO - Received 0 pending network checks
+2026-12-06 14:30:13,967 - INFO - Received 0 pending network checks
+2026-12-06 14:30:15,987 - INFO - Received 0 pending network checks
+2026-12-06 14:30:18,172 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:30:18,395 - INFO - Received 0 pending network checks
+2026-12-06 14:30:18,462 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:30:20,410 - INFO - Received 0 pending network checks
+2026-12-06 14:30:22,422 - INFO - Received 0 pending network checks
+2026-12-06 14:30:24,436 - INFO - Received 0 pending network checks
+2026-12-06 14:30:26,451 - INFO - Received 0 pending network checks
+2026-12-06 14:30:28,464 - INFO - Received 0 pending network checks
+2026-12-06 14:30:29,468 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:30:29,682 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:30:30,477 - INFO - Received 0 pending network checks
+2026-12-06 14:30:32,488 - INFO - Received 0 pending network checks
+2026-12-06 14:30:34,501 - INFO - Received 0 pending network checks
+2026-12-06 14:30:36,517 - INFO - Received 0 pending network checks
+2026-12-06 14:30:38,531 - INFO - Received 0 pending network checks
+2026-12-06 14:30:40,687 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:30:40,846 - INFO - Received 0 pending network checks
+2026-12-06 14:30:40,930 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:30:42,860 - INFO - Received 0 pending network checks
+2026-12-06 14:30:44,872 - INFO - Received 0 pending network checks
+2026-12-06 14:30:46,887 - INFO - Received 0 pending network checks
+2026-12-06 14:30:48,900 - INFO - Received 0 pending network checks
+2026-12-06 14:30:50,912 - INFO - Received 0 pending network checks
+2026-12-06 14:30:51,934 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:30:52,126 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:30:52,922 - INFO - Received 0 pending network checks
+2026-12-06 14:30:54,933 - INFO - Received 0 pending network checks
+2026-12-06 14:30:56,951 - INFO - Received 0 pending network checks
+2026-12-06 14:30:58,964 - INFO - Received 0 pending network checks
+2026-12-06 14:31:00,977 - INFO - Received 0 pending network checks
+2026-12-06 14:31:03,131 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:31:03,301 - INFO - Received 0 pending network checks
+2026-12-06 14:31:03,393 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:31:05,311 - INFO - Received 0 pending network checks
+2026-12-06 14:31:07,323 - INFO - Received 0 pending network checks
+2026-12-06 14:31:09,335 - INFO - Received 0 pending network checks
+2026-12-06 14:31:11,347 - INFO - Received 0 pending network checks
+2026-12-06 14:31:13,363 - INFO - Received 0 pending network checks
+2026-12-06 14:31:14,396 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:31:14,608 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:31:15,376 - INFO - Received 0 pending network checks
+2026-12-06 14:31:17,386 - INFO - Received 0 pending network checks
+2026-12-06 14:31:19,402 - INFO - Received 0 pending network checks
+2026-12-06 14:31:21,414 - INFO - Received 0 pending network checks
+2026-12-06 14:31:23,426 - INFO - Received 0 pending network checks
+2026-12-06 14:31:25,613 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:31:25,777 - INFO - Received 0 pending network checks
+2026-12-06 14:31:25,859 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:31:27,789 - INFO - Received 0 pending network checks
+2026-12-06 14:31:29,803 - INFO - Received 0 pending network checks
+2026-12-06 14:31:31,819 - INFO - Received 0 pending network checks
+2026-12-06 14:31:33,830 - INFO - Received 0 pending network checks
+2026-12-06 14:31:35,843 - INFO - Received 0 pending network checks
+2026-12-06 14:31:36,863 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:31:37,088 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:31:37,856 - INFO - Received 0 pending network checks
+2026-12-06 14:31:39,870 - INFO - Received 0 pending network checks
+2026-12-06 14:31:41,884 - INFO - Received 0 pending network checks
+2026-12-06 14:31:43,897 - INFO - Received 0 pending network checks
+2026-12-06 14:31:45,912 - INFO - Received 0 pending network checks
+2026-12-06 14:31:48,094 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:31:48,244 - INFO - Received 0 pending network checks
+2026-12-06 14:31:48,307 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:31:50,259 - INFO - Received 0 pending network checks
+2026-12-06 14:31:52,271 - INFO - Received 0 pending network checks
+2026-12-06 14:31:54,284 - INFO - Received 0 pending network checks
+2026-12-06 14:31:56,297 - INFO - Received 0 pending network checks
+2026-12-06 14:31:59,311 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:31:59,456 - INFO - Received 0 pending network checks
+2026-12-06 14:31:59,547 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:32:01,469 - INFO - Received 0 pending network checks
+2026-12-06 14:32:03,482 - INFO - Received 0 pending network checks
+2026-12-06 14:32:05,499 - INFO - Received 0 pending network checks
+2026-12-06 14:32:07,512 - INFO - Received 0 pending network checks
+2026-12-06 14:32:09,525 - INFO - Received 0 pending network checks
+2026-12-06 14:32:10,554 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:32:10,763 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:32:11,538 - INFO - Received 0 pending network checks
+2026-12-06 14:32:13,554 - INFO - Received 0 pending network checks
+2026-12-06 14:32:15,568 - INFO - Received 0 pending network checks
+2026-12-06 14:32:17,581 - INFO - Received 0 pending network checks
+2026-12-06 14:32:19,595 - INFO - Received 0 pending network checks
+2026-12-06 14:32:21,770 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:32:21,948 - INFO - Received 0 pending network checks
+2026-12-06 14:32:22,063 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:32:23,964 - INFO - Received 0 pending network checks
+2026-12-06 14:32:25,977 - INFO - Received 0 pending network checks
+2026-12-06 14:32:27,989 - INFO - Received 0 pending network checks
+2026-12-06 14:32:30,001 - INFO - Received 0 pending network checks
+2026-12-06 14:32:32,015 - INFO - Received 0 pending network checks
+2026-12-06 14:32:33,068 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:32:33,287 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:32:34,027 - INFO - Received 0 pending network checks
+2026-12-06 14:32:36,041 - INFO - Received 0 pending network checks
+2026-12-06 14:32:38,057 - INFO - Received 0 pending network checks
+2026-12-06 14:32:40,072 - INFO - Received 0 pending network checks
+2026-12-06 14:32:42,083 - INFO - Received 0 pending network checks
+2026-12-06 14:32:44,291 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:32:44,496 - INFO - Received 0 pending network checks
+2026-12-06 14:32:44,567 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:32:46,511 - INFO - Received 0 pending network checks
+2026-12-06 14:32:48,521 - INFO - Received 0 pending network checks
+2026-12-06 14:32:50,535 - INFO - Received 0 pending network checks
+2026-12-06 14:32:52,551 - INFO - Received 0 pending network checks
+2026-12-06 14:32:54,565 - INFO - Received 0 pending network checks
+2026-12-06 14:32:55,572 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:32:55,791 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:32:56,580 - INFO - Received 0 pending network checks
+2026-12-06 14:32:58,595 - INFO - Received 0 pending network checks
+2026-12-06 14:33:00,608 - INFO - Received 0 pending network checks
+2026-12-06 14:33:02,622 - INFO - Received 0 pending network checks
+2026-12-06 14:33:04,635 - INFO - Received 0 pending network checks
+2026-12-06 14:33:06,796 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:33:06,960 - INFO - Received 0 pending network checks
+2026-12-06 14:33:07,019 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:33:08,972 - INFO - Received 0 pending network checks
+2026-12-06 14:33:10,983 - INFO - Received 0 pending network checks
+2026-12-06 14:33:12,995 - INFO - Received 0 pending network checks
+2026-12-06 14:33:15,010 - INFO - Received 0 pending network checks
+2026-12-06 14:33:18,024 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:33:18,180 - INFO - Received 0 pending network checks
+2026-12-06 14:33:18,277 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:33:20,192 - INFO - Received 0 pending network checks
+2026-12-06 14:33:22,204 - INFO - Received 0 pending network checks
+2026-12-06 14:33:24,218 - INFO - Received 0 pending network checks
+2026-12-06 14:33:26,231 - INFO - Received 0 pending network checks
+2026-12-06 14:33:28,242 - INFO - Received 0 pending network checks
+2026-12-06 14:33:29,283 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:33:29,494 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:33:30,255 - INFO - Received 0 pending network checks
+2026-12-06 14:33:32,268 - INFO - Received 0 pending network checks
+2026-12-06 14:33:34,285 - INFO - Received 0 pending network checks
+2026-12-06 14:33:36,300 - INFO - Received 0 pending network checks
+2026-12-06 14:33:38,313 - INFO - Received 0 pending network checks
+2026-12-06 14:33:40,498 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:33:40,651 - INFO - Received 0 pending network checks
+2026-12-06 14:33:40,717 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:33:42,664 - INFO - Received 0 pending network checks
+2026-12-06 14:33:44,675 - INFO - Received 0 pending network checks
+2026-12-06 14:33:46,686 - INFO - Received 0 pending network checks
+2026-12-06 14:33:48,727 - INFO - Received 0 pending network checks
+2026-12-06 14:33:51,722 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:33:51,878 - INFO - Received 0 pending network checks
+2026-12-06 14:33:51,957 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:33:53,890 - INFO - Received 0 pending network checks
+2026-12-06 14:33:55,902 - INFO - Received 0 pending network checks
+2026-12-06 14:33:57,919 - INFO - Received 0 pending network checks
+2026-12-06 14:33:59,932 - INFO - Received 0 pending network checks
+2026-12-06 14:34:01,946 - INFO - Received 0 pending network checks
+2026-12-06 14:34:02,962 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:34:03,179 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:34:03,959 - INFO - Received 0 pending network checks
+2026-12-06 14:34:05,975 - INFO - Received 0 pending network checks
+2026-12-06 14:34:07,988 - INFO - Received 0 pending network checks
+2026-12-06 14:34:10,000 - INFO - Received 0 pending network checks
+2026-12-06 14:34:12,014 - INFO - Received 0 pending network checks
+2026-12-06 14:34:14,184 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:34:14,324 - INFO - Received 0 pending network checks
+2026-12-06 14:34:14,411 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:34:16,343 - INFO - Received 0 pending network checks
+2026-12-06 14:34:18,357 - INFO - Received 0 pending network checks
+2026-12-06 14:34:20,371 - INFO - Received 0 pending network checks
+2026-12-06 14:34:22,387 - INFO - Received 0 pending network checks
+2026-12-06 14:34:24,400 - INFO - Received 0 pending network checks
+2026-12-06 14:34:25,417 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:34:25,655 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:34:26,412 - INFO - Received 0 pending network checks
+2026-12-06 14:34:28,424 - INFO - Received 0 pending network checks
+2026-12-06 14:34:30,435 - INFO - Received 0 pending network checks
+2026-12-06 14:34:32,448 - INFO - Received 0 pending network checks
+2026-12-06 14:34:34,461 - INFO - Received 0 pending network checks
+2026-12-06 14:34:36,659 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:34:36,799 - INFO - Received 0 pending network checks
+2026-12-06 14:34:36,892 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:34:38,814 - INFO - Received 0 pending network checks
+2026-12-06 14:34:40,837 - INFO - Received 0 pending network checks
+2026-12-06 14:34:42,850 - INFO - Received 0 pending network checks
+2026-12-06 14:34:44,867 - INFO - Received 0 pending network checks
+2026-12-06 14:34:46,878 - INFO - Received 0 pending network checks
+2026-12-06 14:34:47,898 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:34:48,110 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:34:48,891 - INFO - Received 0 pending network checks
+2026-12-06 14:34:50,903 - INFO - Received 0 pending network checks
+2026-12-06 14:34:52,917 - INFO - Received 0 pending network checks
+2026-12-06 14:34:54,930 - INFO - Received 0 pending network checks
+2026-12-06 14:34:56,944 - INFO - Received 0 pending network checks
+2026-12-06 14:34:59,116 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:34:59,299 - INFO - Received 0 pending network checks
+2026-12-06 14:34:59,398 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:35:01,310 - INFO - Received 0 pending network checks
+2026-12-06 14:35:03,326 - INFO - Received 0 pending network checks
+2026-12-06 14:35:05,340 - INFO - Received 0 pending network checks
+2026-12-06 14:35:07,353 - INFO - Received 0 pending network checks
+2026-12-06 14:35:09,367 - INFO - Received 0 pending network checks
+2026-12-06 14:35:10,403 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:35:10,599 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:35:11,381 - INFO - Received 0 pending network checks
+2026-12-06 14:35:13,395 - INFO - Received 0 pending network checks
+2026-12-06 14:35:15,409 - INFO - Received 0 pending network checks
+2026-12-06 14:35:17,421 - INFO - Received 0 pending network checks
+2026-12-06 14:35:19,436 - INFO - Received 0 pending network checks
+2026-12-06 14:35:21,606 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:35:21,768 - INFO - Received 0 pending network checks
+2026-12-06 14:35:21,840 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:35:23,780 - INFO - Received 0 pending network checks
+2026-12-06 14:35:25,795 - INFO - Received 0 pending network checks
+2026-12-06 14:35:27,804 - INFO - Received 0 pending network checks
+2026-12-06 14:35:29,816 - INFO - Received 0 pending network checks
+2026-12-06 14:35:31,827 - INFO - Received 0 pending network checks
+2026-12-06 14:35:32,845 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:35:33,076 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:35:33,840 - INFO - Received 0 pending network checks
+2026-12-06 14:35:35,851 - INFO - Received 0 pending network checks
+2026-12-06 14:35:37,863 - INFO - Received 0 pending network checks
+2026-12-06 14:35:39,873 - INFO - Received 0 pending network checks
+2026-12-06 14:35:41,884 - INFO - Received 0 pending network checks
+2026-12-06 14:35:44,081 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:35:44,243 - INFO - Received 0 pending network checks
+2026-12-06 14:35:44,312 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:35:46,256 - INFO - Received 0 pending network checks
+2026-12-06 14:35:48,270 - INFO - Received 0 pending network checks
+2026-12-06 14:35:50,283 - INFO - Received 0 pending network checks
+2026-12-06 14:35:52,296 - INFO - Received 0 pending network checks
+2026-12-06 14:35:54,307 - INFO - Received 0 pending network checks
+2026-12-06 14:35:55,318 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:35:55,539 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:35:56,319 - INFO - Received 0 pending network checks
+2026-12-06 14:35:58,331 - INFO - Received 0 pending network checks
+2026-12-06 14:36:00,342 - INFO - Received 0 pending network checks
+2026-12-06 14:36:02,356 - INFO - Received 0 pending network checks
+2026-12-06 14:36:04,368 - INFO - Received 0 pending network checks
+2026-12-06 14:36:06,545 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:36:06,696 - INFO - Received 0 pending network checks
+2026-12-06 14:36:06,785 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:36:08,710 - INFO - Received 0 pending network checks
+2026-12-06 14:36:10,726 - INFO - Received 0 pending network checks
+2026-12-06 14:36:12,743 - INFO - Received 0 pending network checks
+2026-12-06 14:36:14,759 - INFO - Received 0 pending network checks
+2026-12-06 14:36:16,771 - INFO - Received 0 pending network checks
+2026-12-06 14:36:17,790 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:36:17,994 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:36:18,784 - INFO - Received 0 pending network checks
+2026-12-06 14:36:20,800 - INFO - Received 0 pending network checks
+2026-12-06 14:36:22,812 - INFO - Received 0 pending network checks
+2026-12-06 14:36:24,824 - INFO - Received 0 pending network checks
+2026-12-06 14:36:26,841 - INFO - Received 0 pending network checks
+2026-12-06 14:36:29,000 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:36:29,156 - INFO - Received 0 pending network checks
+2026-12-06 14:36:29,298 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:36:31,171 - INFO - Received 0 pending network checks
+2026-12-06 14:36:33,183 - INFO - Received 0 pending network checks
+2026-12-06 14:36:35,196 - INFO - Received 0 pending network checks
+2026-12-06 14:36:37,212 - INFO - Received 0 pending network checks
+2026-12-06 14:36:39,226 - INFO - Received 0 pending network checks
+2026-12-06 14:36:40,303 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:36:40,541 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:36:41,237 - INFO - Received 0 pending network checks
+2026-12-06 14:36:43,250 - INFO - Received 0 pending network checks
+2026-12-06 14:36:45,264 - INFO - Received 0 pending network checks
+2026-12-06 14:36:47,278 - INFO - Received 0 pending network checks
+2026-12-06 14:36:49,290 - INFO - Received 0 pending network checks
+2026-12-06 14:36:51,546 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:36:51,691 - INFO - Received 0 pending network checks
+2026-12-06 14:36:51,757 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:36:53,704 - INFO - Received 0 pending network checks
+2026-12-06 14:36:55,719 - INFO - Received 0 pending network checks
+2026-12-06 14:36:57,731 - INFO - Received 0 pending network checks
+2026-12-06 14:36:59,743 - INFO - Received 0 pending network checks
+2026-12-06 14:37:01,755 - INFO - Received 0 pending network checks
+2026-12-06 14:37:02,764 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:37:02,996 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:37:03,766 - INFO - Received 0 pending network checks
+2026-12-06 14:37:05,777 - INFO - Received 0 pending network checks
+2026-12-06 14:37:07,790 - INFO - Received 0 pending network checks
+2026-12-06 14:37:09,806 - INFO - Received 0 pending network checks
+2026-12-06 14:37:11,818 - INFO - Received 0 pending network checks
+2026-12-06 14:37:14,001 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:37:14,272 - INFO - Received 0 pending network checks
+2026-12-06 14:37:14,342 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:37:16,283 - INFO - Received 0 pending network checks
+2026-12-06 14:37:18,293 - INFO - Received 0 pending network checks
+2026-12-06 14:37:20,307 - INFO - Received 0 pending network checks
+2026-12-06 14:37:22,323 - INFO - Received 0 pending network checks
+2026-12-06 14:37:24,334 - INFO - Received 0 pending network checks
+2026-12-06 14:37:25,346 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:37:25,551 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:37:26,345 - INFO - Received 0 pending network checks
+2026-12-06 14:37:28,363 - INFO - Received 0 pending network checks
+2026-12-06 14:37:30,380 - INFO - Received 0 pending network checks
+2026-12-06 14:37:32,394 - INFO - Received 0 pending network checks
+2026-12-06 14:37:34,408 - INFO - Received 0 pending network checks
+2026-12-06 14:37:36,555 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:37:36,705 - INFO - Received 0 pending network checks
+2026-12-06 14:37:36,786 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:37:38,719 - INFO - Received 0 pending network checks
+2026-12-06 14:37:40,730 - INFO - Received 0 pending network checks
+2026-12-06 14:37:42,742 - INFO - Received 0 pending network checks
+2026-12-06 14:37:44,763 - INFO - Received 0 pending network checks
+2026-12-06 14:37:46,773 - INFO - Received 0 pending network checks
+2026-12-06 14:37:47,791 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:37:48,002 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:37:48,785 - INFO - Received 0 pending network checks
+2026-12-06 14:37:50,796 - INFO - Received 0 pending network checks
+2026-12-06 14:37:52,808 - INFO - Received 0 pending network checks
+2026-12-06 14:37:54,818 - INFO - Received 0 pending network checks
+2026-12-06 14:37:56,831 - INFO - Received 0 pending network checks
+2026-12-06 14:37:59,007 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:37:59,145 - INFO - Received 0 pending network checks
+2026-12-06 14:37:59,233 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:38:01,159 - INFO - Received 0 pending network checks
+2026-12-06 14:38:03,175 - INFO - Received 0 pending network checks
+2026-12-06 14:38:05,189 - INFO - Received 0 pending network checks
+2026-12-06 14:38:07,201 - INFO - Received 0 pending network checks
+2026-12-06 14:38:09,213 - INFO - Received 0 pending network checks
+2026-12-06 14:38:10,237 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:38:10,461 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:38:11,226 - INFO - Received 0 pending network checks
+2026-12-06 14:38:13,240 - INFO - Received 0 pending network checks
+2026-12-06 14:38:15,252 - INFO - Received 0 pending network checks
+2026-12-06 14:38:17,266 - INFO - Received 0 pending network checks
+2026-12-06 14:38:19,281 - INFO - Received 0 pending network checks
+2026-12-06 14:38:21,469 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:38:21,622 - INFO - Received 0 pending network checks
+2026-12-06 14:38:21,685 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:38:23,634 - INFO - Received 0 pending network checks
+2026-12-06 14:38:25,648 - INFO - Received 0 pending network checks
+2026-12-06 14:38:27,664 - INFO - Received 0 pending network checks
+2026-12-06 14:38:29,680 - INFO - Received 0 pending network checks
+2026-12-06 14:38:32,691 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:38:32,867 - INFO - Received 0 pending network checks
+2026-12-06 14:38:32,943 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:38:34,878 - INFO - Received 0 pending network checks
+2026-12-06 14:38:36,892 - INFO - Received 0 pending network checks
+2026-12-06 14:38:38,904 - INFO - Received 0 pending network checks
+2026-12-06 14:38:40,915 - INFO - Received 0 pending network checks
+2026-12-06 14:38:42,928 - INFO - Received 0 pending network checks
+2026-12-06 14:38:43,951 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:38:44,200 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:38:44,940 - INFO - Received 0 pending network checks
+2026-12-06 14:38:46,953 - INFO - Received 0 pending network checks
+2026-12-06 14:38:48,963 - INFO - Received 0 pending network checks
+2026-12-06 14:38:50,975 - INFO - Received 0 pending network checks
+2026-12-06 14:38:52,987 - INFO - Received 0 pending network checks
+2026-12-06 14:38:55,204 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:38:55,354 - INFO - Received 0 pending network checks
+2026-12-06 14:38:55,442 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:38:57,366 - INFO - Received 0 pending network checks
+2026-12-06 14:38:59,384 - INFO - Received 0 pending network checks
+2026-12-06 14:39:01,400 - INFO - Received 0 pending network checks
+2026-12-06 14:39:03,413 - INFO - Received 0 pending network checks
+2026-12-06 14:39:05,425 - INFO - Received 0 pending network checks
+2026-12-06 14:39:06,448 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:39:06,677 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:39:07,438 - INFO - Received 0 pending network checks
+2026-12-06 14:39:09,452 - INFO - Received 0 pending network checks
+2026-12-06 14:39:11,465 - INFO - Received 0 pending network checks
+2026-12-06 14:39:13,479 - INFO - Received 0 pending network checks
+2026-12-06 14:39:15,492 - INFO - Received 0 pending network checks
+2026-12-06 14:39:17,682 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:39:17,810 - INFO - Received 0 pending network checks
+2026-12-06 14:39:17,882 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:39:19,825 - INFO - Received 0 pending network checks
+2026-12-06 14:39:21,836 - INFO - Received 0 pending network checks
+2026-12-06 14:39:23,848 - INFO - Received 0 pending network checks
+2026-12-06 14:39:25,859 - INFO - Received 0 pending network checks
+2026-12-06 14:39:27,873 - INFO - Received 0 pending network checks
+2026-12-06 14:39:28,886 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:39:29,121 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:39:29,886 - INFO - Received 0 pending network checks
+2026-12-06 14:39:31,901 - INFO - Received 0 pending network checks
+2026-12-06 14:39:33,915 - INFO - Received 0 pending network checks
+2026-12-06 14:39:35,928 - INFO - Received 0 pending network checks
+2026-12-06 14:39:37,943 - INFO - Received 0 pending network checks
+2026-12-06 14:39:40,126 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:39:40,276 - INFO - Received 0 pending network checks
+2026-12-06 14:39:40,341 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:39:42,293 - INFO - Received 0 pending network checks
+2026-12-06 14:39:44,307 - INFO - Received 0 pending network checks
+2026-12-06 14:39:46,318 - INFO - Received 0 pending network checks
+2026-12-06 14:39:48,329 - INFO - Received 0 pending network checks
+2026-12-06 14:39:50,342 - INFO - Received 0 pending network checks
+2026-12-06 14:39:51,346 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:39:51,658 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:39:52,354 - INFO - Received 0 pending network checks
+2026-12-06 14:39:54,368 - INFO - Received 0 pending network checks
+2026-12-06 14:39:56,380 - INFO - Received 0 pending network checks
+2026-12-06 14:39:58,390 - INFO - Received 0 pending network checks
+2026-12-06 14:40:00,399 - INFO - Received 0 pending network checks
+2026-12-06 14:40:02,663 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:40:02,815 - INFO - Received 0 pending network checks
+2026-12-06 14:40:02,879 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:40:04,852 - INFO - Received 0 pending network checks
+2026-12-06 14:40:06,867 - INFO - Received 0 pending network checks
+2026-12-06 14:40:08,878 - INFO - Received 0 pending network checks
+2026-12-06 14:40:10,895 - INFO - Received 0 pending network checks
+2026-12-06 14:40:13,884 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:40:14,071 - INFO - Received 0 pending network checks
+2026-12-06 14:40:14,146 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:40:16,088 - INFO - Received 0 pending network checks
+2026-12-06 14:40:18,099 - INFO - Received 0 pending network checks
+2026-12-06 14:40:20,110 - INFO - Received 0 pending network checks
+2026-12-06 14:40:22,126 - INFO - Received 0 pending network checks
+2026-12-06 14:40:24,140 - INFO - Received 0 pending network checks
+2026-12-06 14:40:25,152 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:40:25,399 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:40:26,152 - INFO - Received 0 pending network checks
+2026-12-06 14:40:28,164 - INFO - Received 0 pending network checks
+2026-12-06 14:40:30,176 - INFO - Received 0 pending network checks
+2026-12-06 14:40:32,190 - INFO - Received 0 pending network checks
+2026-12-06 14:40:34,203 - INFO - Received 0 pending network checks
+2026-12-06 14:40:36,404 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:40:36,551 - INFO - Received 0 pending network checks
+2026-12-06 14:40:36,618 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:40:38,566 - INFO - Received 0 pending network checks
+2026-12-06 14:40:40,579 - INFO - Received 0 pending network checks
+2026-12-06 14:40:42,591 - INFO - Received 0 pending network checks
+2026-12-06 14:40:44,602 - INFO - Received 0 pending network checks
+2026-12-06 14:40:46,614 - INFO - Received 0 pending network checks
+2026-12-06 14:40:47,621 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:40:47,849 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:40:48,627 - INFO - Received 0 pending network checks
+2026-12-06 14:40:50,640 - INFO - Received 0 pending network checks
+2026-12-06 14:40:52,651 - INFO - Received 0 pending network checks
+2026-12-06 14:40:54,666 - INFO - Received 0 pending network checks
+2026-12-06 14:40:56,679 - INFO - Received 0 pending network checks
+2026-12-06 14:40:58,855 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:40:58,994 - INFO - Received 0 pending network checks
+2026-12-06 14:40:59,061 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:41:01,009 - INFO - Received 0 pending network checks
+2026-12-06 14:41:03,026 - INFO - Received 0 pending network checks
+2026-12-06 14:41:05,038 - INFO - Received 0 pending network checks
+2026-12-06 14:41:07,051 - INFO - Received 0 pending network checks
+2026-12-06 14:41:10,065 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:41:10,193 - INFO - Received 0 pending network checks
+2026-12-06 14:41:10,280 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:41:12,206 - INFO - Received 0 pending network checks
+2026-12-06 14:41:14,221 - INFO - Received 0 pending network checks
+2026-12-06 14:41:16,235 - INFO - Received 0 pending network checks
+2026-12-06 14:41:18,250 - INFO - Received 0 pending network checks
+2026-12-06 14:41:20,262 - INFO - Received 0 pending network checks
+2026-12-06 14:41:21,284 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:41:21,512 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:41:22,274 - INFO - Received 0 pending network checks
+2026-12-06 14:41:24,287 - INFO - Received 0 pending network checks
+2026-12-06 14:41:26,298 - INFO - Received 0 pending network checks
+2026-12-06 14:41:28,308 - INFO - Received 0 pending network checks
+2026-12-06 14:41:30,320 - INFO - Received 0 pending network checks
+2026-12-06 14:41:32,516 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:41:32,675 - INFO - Received 0 pending network checks
+2026-12-06 14:41:32,752 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:41:34,688 - INFO - Received 0 pending network checks
+2026-12-06 14:41:36,699 - INFO - Received 0 pending network checks
+2026-12-06 14:41:38,710 - INFO - Received 0 pending network checks
+2026-12-06 14:41:40,722 - INFO - Received 0 pending network checks
+2026-12-06 14:41:42,733 - INFO - Received 0 pending network checks
+2026-12-06 14:41:43,756 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:41:43,932 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:41:44,744 - INFO - Received 0 pending network checks
+2026-12-06 14:41:46,754 - INFO - Received 0 pending network checks
+2026-12-06 14:41:48,767 - INFO - Received 0 pending network checks
+2026-12-06 14:41:50,780 - INFO - Received 0 pending network checks
+2026-12-06 14:41:52,790 - INFO - Received 0 pending network checks
+2026-12-06 14:41:54,938 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:41:55,080 - INFO - Received 0 pending network checks
+2026-12-06 14:41:55,162 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:41:57,095 - INFO - Received 0 pending network checks
+2026-12-06 14:41:59,108 - INFO - Received 0 pending network checks
+2026-12-06 14:42:01,120 - INFO - Received 0 pending network checks
+2026-12-06 14:42:03,133 - INFO - Received 0 pending network checks
+2026-12-06 14:42:05,147 - INFO - Received 0 pending network checks
+2026-12-06 14:42:06,168 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:42:06,386 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:42:07,162 - INFO - Received 0 pending network checks
+2026-12-06 14:42:09,173 - INFO - Received 0 pending network checks
+2026-12-06 14:42:11,184 - INFO - Received 0 pending network checks
+2026-12-06 14:42:13,197 - INFO - Received 0 pending network checks
+2026-12-06 14:42:15,212 - INFO - Received 0 pending network checks
+2026-12-06 14:42:17,391 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:42:17,547 - INFO - Received 0 pending network checks
+2026-12-06 14:42:17,619 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:42:19,558 - INFO - Received 0 pending network checks
+2026-12-06 14:42:21,572 - INFO - Received 0 pending network checks
+2026-12-06 14:42:23,582 - INFO - Received 0 pending network checks
+2026-12-06 14:42:25,598 - INFO - Received 0 pending network checks
+2026-12-06 14:42:27,611 - INFO - Received 0 pending network checks
+2026-12-06 14:42:28,624 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:42:28,949 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:42:29,623 - INFO - Received 0 pending network checks
+2026-12-06 14:42:31,636 - INFO - Received 0 pending network checks
+2026-12-06 14:42:33,648 - INFO - Received 0 pending network checks
+2026-12-06 14:42:35,664 - INFO - Received 0 pending network checks
+2026-12-06 14:42:37,746 - INFO - Received 0 pending network checks
+2026-12-06 14:42:39,955 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:42:40,118 - INFO - Received 0 pending network checks
+2026-12-06 14:42:40,182 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:42:42,173 - INFO - Received 0 pending network checks
+2026-12-06 14:42:44,187 - INFO - Received 0 pending network checks
+2026-12-06 14:42:46,202 - INFO - Received 0 pending network checks
+2026-12-06 14:42:48,214 - INFO - Received 0 pending network checks
+2026-12-06 14:42:51,187 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:42:51,333 - INFO - Received 0 pending network checks
+2026-12-06 14:42:51,397 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:42:53,349 - INFO - Received 0 pending network checks
+2026-12-06 14:42:55,361 - INFO - Received 0 pending network checks
+2026-12-06 14:42:57,372 - INFO - Received 0 pending network checks
+2026-12-06 14:42:59,385 - INFO - Received 0 pending network checks
+2026-12-06 14:43:01,397 - INFO - Received 0 pending network checks
+2026-12-06 14:43:02,401 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:43:02,699 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:43:03,410 - INFO - Received 0 pending network checks
+2026-12-06 14:43:05,425 - INFO - Received 0 pending network checks
+2026-12-06 14:43:07,438 - INFO - Received 0 pending network checks
+2026-12-06 14:43:09,452 - INFO - Received 0 pending network checks
+2026-12-06 14:43:11,465 - INFO - Received 0 pending network checks
+2026-12-06 14:43:13,703 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:43:13,844 - INFO - Received 0 pending network checks
+2026-12-06 14:43:13,907 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:43:15,859 - INFO - Received 0 pending network checks
+2026-12-06 14:43:17,872 - INFO - Received 0 pending network checks
+2026-12-06 14:43:19,885 - INFO - Received 0 pending network checks
+2026-12-06 14:43:21,899 - INFO - Received 0 pending network checks
+2026-12-06 14:43:24,932 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:43:25,083 - INFO - Received 0 pending network checks
+2026-12-06 14:43:25,167 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:43:27,098 - INFO - Received 0 pending network checks
+2026-12-06 14:43:29,112 - INFO - Received 0 pending network checks
+2026-12-06 14:43:31,125 - INFO - Received 0 pending network checks
+2026-12-06 14:43:33,138 - INFO - Received 0 pending network checks
+2026-12-06 14:43:35,151 - INFO - Received 0 pending network checks
+2026-12-06 14:43:36,171 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:43:36,407 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:43:37,170 - INFO - Received 0 pending network checks
+2026-12-06 14:43:39,183 - INFO - Received 0 pending network checks
+2026-12-06 14:43:41,198 - INFO - Received 0 pending network checks
+2026-12-06 14:43:43,212 - INFO - Received 0 pending network checks
+2026-12-06 14:43:45,224 - INFO - Received 0 pending network checks
+2026-12-06 14:43:47,410 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:43:47,619 - INFO - Received 0 pending network checks
+2026-12-06 14:43:47,707 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:43:49,634 - INFO - Received 0 pending network checks
+2026-12-06 14:43:51,648 - INFO - Received 0 pending network checks
+2026-12-06 14:43:53,663 - INFO - Received 0 pending network checks
+2026-12-06 14:43:55,676 - INFO - Received 0 pending network checks
+2026-12-06 14:43:57,690 - INFO - Received 0 pending network checks
+2026-12-06 14:43:58,713 - WARNING - the disk is nearly full : 10.56 GB
+2026-12-06 14:43:58,957 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:43:59,703 - INFO - Received 0 pending network checks
+2026-12-06 14:44:01,717 - INFO - Received 0 pending network checks
+2026-12-06 14:44:03,732 - INFO - Received 0 pending network checks
+2026-12-06 14:44:05,744 - INFO - Received 0 pending network checks
+2026-12-06 14:44:07,758 - INFO - Received 0 pending network checks
+2026-12-06 14:44:09,961 - WARNING - the disk is nearly full : 10.55 GB
+2026-12-06 14:44:10,122 - INFO - Received 0 pending network checks
+2026-12-06 14:44:10,200 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:44:12,135 - INFO - Received 0 pending network checks
+2026-12-06 14:44:14,149 - INFO - Received 0 pending network checks
+2026-12-06 14:44:16,164 - INFO - Received 0 pending network checks
+2026-12-06 14:44:18,175 - INFO - Received 0 pending network checks
+2026-12-06 14:44:20,185 - INFO - Received 0 pending network checks
+2026-12-06 14:44:21,205 - WARNING - the disk is nearly full : 10.54 GB
+2026-12-06 14:44:21,421 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:44:22,195 - INFO - Received 0 pending network checks
+2026-12-06 14:44:24,209 - INFO - Received 0 pending network checks
+2026-12-06 14:44:26,221 - INFO - Received 0 pending network checks
+2026-12-06 14:44:28,232 - INFO - Received 0 pending network checks
+2026-12-06 14:44:30,242 - INFO - Received 0 pending network checks
+2026-12-06 14:44:32,426 - WARNING - the disk is nearly full : 10.54 GB
+2026-12-06 14:44:32,578 - INFO - Received 0 pending network checks
+2026-12-06 14:44:32,648 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:44:34,588 - INFO - Received 0 pending network checks
+2026-12-06 14:44:36,600 - INFO - Received 0 pending network checks
+2026-12-06 14:44:38,612 - INFO - Received 0 pending network checks
+2026-12-06 14:44:40,624 - INFO - Received 0 pending network checks
+2026-12-06 14:44:42,637 - INFO - Received 0 pending network checks
+2026-12-06 14:44:43,652 - WARNING - the disk is nearly full : 10.51 GB
+2026-12-06 14:44:43,888 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:44:44,647 - INFO - Received 0 pending network checks
+2026-12-06 14:44:46,658 - INFO - Received 0 pending network checks
+2026-12-06 14:44:48,668 - INFO - Received 0 pending network checks
+2026-12-06 14:44:50,680 - INFO - Received 0 pending network checks
+2026-12-06 14:44:52,691 - INFO - Received 0 pending network checks
+2026-12-06 14:44:54,892 - WARNING - the disk is nearly full : 10.51 GB
+2026-12-06 14:44:55,066 - INFO - Received 0 pending network checks
+2026-12-06 14:44:55,147 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:44:57,077 - INFO - Received 0 pending network checks
+2026-12-06 14:44:59,091 - INFO - Received 0 pending network checks
+2026-12-06 14:45:01,105 - INFO - Received 0 pending network checks
+2026-12-06 14:45:03,118 - INFO - Received 0 pending network checks
+2026-12-06 14:45:05,132 - INFO - Received 0 pending network checks
+2026-12-06 14:45:06,152 - WARNING - the disk is nearly full : 10.51 GB
+2026-12-06 14:45:06,404 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:45:07,145 - INFO - Received 0 pending network checks
+2026-12-06 14:45:09,155 - INFO - Received 0 pending network checks
+2026-12-06 14:45:11,167 - INFO - Received 0 pending network checks
+2026-12-06 14:45:13,179 - INFO - Received 0 pending network checks
+2026-12-06 14:45:15,189 - INFO - Received 0 pending network checks
+2026-12-06 14:45:17,409 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:45:17,573 - INFO - Received 0 pending network checks
+2026-12-06 14:45:17,632 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:45:19,586 - INFO - Received 0 pending network checks
+2026-12-06 14:45:21,602 - INFO - Received 0 pending network checks
+2026-12-06 14:45:23,616 - INFO - Received 0 pending network checks
+2026-12-06 14:45:25,631 - INFO - Received 0 pending network checks
+2026-12-06 14:45:28,637 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:45:28,787 - INFO - Received 0 pending network checks
+2026-12-06 14:45:28,866 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:45:30,799 - INFO - Received 0 pending network checks
+2026-12-06 14:45:32,813 - INFO - Received 0 pending network checks
+2026-12-06 14:45:34,826 - INFO - Received 0 pending network checks
+2026-12-06 14:45:36,839 - INFO - Received 0 pending network checks
+2026-12-06 14:45:38,855 - INFO - Received 0 pending network checks
+2026-12-06 14:45:39,871 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:45:40,099 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:45:40,866 - INFO - Received 0 pending network checks
+2026-12-06 14:45:42,876 - INFO - Received 0 pending network checks
+2026-12-06 14:45:44,919 - INFO - Received 0 pending network checks
+2026-12-06 14:45:46,933 - INFO - Received 0 pending network checks
+2026-12-06 14:45:48,947 - INFO - Received 0 pending network checks
+2026-12-06 14:45:51,104 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:45:51,255 - INFO - Received 0 pending network checks
+2026-12-06 14:45:51,319 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:45:53,266 - INFO - Received 0 pending network checks
+2026-12-06 14:45:55,279 - INFO - Received 0 pending network checks
+2026-12-06 14:45:57,293 - INFO - Received 0 pending network checks
+2026-12-06 14:45:59,307 - INFO - Received 0 pending network checks
+2026-12-06 14:46:01,321 - INFO - Received 0 pending network checks
+2026-12-06 14:46:02,325 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:46:02,542 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:46:03,332 - INFO - Received 0 pending network checks
+2026-12-06 14:46:05,343 - INFO - Received 0 pending network checks
+2026-12-06 14:46:07,359 - INFO - Received 0 pending network checks
+2026-12-06 14:46:09,371 - INFO - Received 0 pending network checks
+2026-12-06 14:46:11,381 - INFO - Received 0 pending network checks
+2026-12-06 14:46:13,546 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:46:13,696 - INFO - Received 0 pending network checks
+2026-12-06 14:46:13,767 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:46:15,708 - INFO - Received 0 pending network checks
+2026-12-06 14:46:17,719 - INFO - Received 0 pending network checks
+2026-12-06 14:46:19,732 - INFO - Received 0 pending network checks
+2026-12-06 14:46:21,751 - INFO - Received 0 pending network checks
+2026-12-06 14:46:23,768 - INFO - Received 0 pending network checks
+2026-12-06 14:46:24,772 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:46:24,995 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:46:25,780 - INFO - Received 0 pending network checks
+2026-12-06 14:46:27,806 - INFO - Received 0 pending network checks
+2026-12-06 14:46:29,818 - INFO - Received 0 pending network checks
+2026-12-06 14:46:31,829 - INFO - Received 0 pending network checks
+2026-12-06 14:46:33,841 - INFO - Received 0 pending network checks
+2026-12-06 14:46:36,002 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:46:36,180 - INFO - Received 0 pending network checks
+2026-12-06 14:46:36,296 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:46:38,193 - INFO - Received 0 pending network checks
+2026-12-06 14:46:40,205 - INFO - Received 0 pending network checks
+2026-12-06 14:46:42,220 - INFO - Received 0 pending network checks
+2026-12-06 14:46:44,232 - INFO - Received 0 pending network checks
+2026-12-06 14:46:46,247 - INFO - Received 0 pending network checks
+2026-12-06 14:46:47,300 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:46:47,504 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:46:48,256 - INFO - Received 0 pending network checks
+2026-12-06 14:46:50,269 - INFO - Received 0 pending network checks
+2026-12-06 14:46:52,281 - INFO - Received 0 pending network checks
+2026-12-06 14:46:54,292 - INFO - Received 0 pending network checks
+2026-12-06 14:46:56,304 - INFO - Received 0 pending network checks
+2026-12-06 14:46:58,508 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:46:58,731 - INFO - Received 0 pending network checks
+2026-12-06 14:46:58,856 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:47:00,744 - INFO - Received 0 pending network checks
+2026-12-06 14:47:02,758 - INFO - Received 0 pending network checks
+2026-12-06 14:47:04,769 - INFO - Received 0 pending network checks
+2026-12-06 14:47:06,782 - INFO - Received 0 pending network checks
+2026-12-06 14:47:08,820 - INFO - Received 0 pending network checks
+2026-12-06 14:47:09,861 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:47:10,079 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:47:10,835 - INFO - Received 0 pending network checks
+2026-12-06 14:47:12,851 - INFO - Received 0 pending network checks
+2026-12-06 14:47:14,862 - INFO - Received 0 pending network checks
+2026-12-06 14:47:16,876 - INFO - Received 0 pending network checks
+2026-12-06 14:47:18,889 - INFO - Received 0 pending network checks
+2026-12-06 14:47:21,084 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:47:21,245 - INFO - Received 0 pending network checks
+2026-12-06 14:47:21,310 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:47:23,262 - INFO - Received 0 pending network checks
+2026-12-06 14:47:25,278 - INFO - Received 0 pending network checks
+2026-12-06 14:47:27,292 - INFO - Received 0 pending network checks
+2026-12-06 14:47:29,304 - INFO - Received 0 pending network checks
+2026-12-06 14:47:32,316 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:47:32,447 - INFO - Received 0 pending network checks
+2026-12-06 14:47:32,574 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:47:34,461 - INFO - Received 0 pending network checks
+2026-12-06 14:47:36,475 - INFO - Received 0 pending network checks
+2026-12-06 14:47:38,487 - INFO - Received 0 pending network checks
+2026-12-06 14:47:40,500 - INFO - Received 0 pending network checks
+2026-12-06 14:47:42,520 - INFO - Received 0 pending network checks
+2026-12-06 14:47:43,578 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:47:43,796 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:47:44,535 - INFO - Received 0 pending network checks
+2026-12-06 14:47:46,552 - INFO - Received 0 pending network checks
+2026-12-06 14:47:48,563 - INFO - Received 0 pending network checks
+2026-12-06 14:47:50,575 - INFO - Received 0 pending network checks
+2026-12-06 14:47:52,585 - INFO - Received 0 pending network checks
+2026-12-06 14:47:54,801 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:47:54,961 - INFO - Received 0 pending network checks
+2026-12-06 14:47:55,031 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:47:56,972 - INFO - Received 0 pending network checks
+2026-12-06 14:47:58,983 - INFO - Received 0 pending network checks
+2026-12-06 14:48:00,995 - INFO - Received 0 pending network checks
+2026-12-06 14:48:03,006 - INFO - Received 0 pending network checks
+2026-12-06 14:48:05,019 - INFO - Received 0 pending network checks
+2026-12-06 14:48:06,035 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:48:06,378 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:48:07,032 - INFO - Received 0 pending network checks
+2026-12-06 14:48:09,043 - INFO - Received 0 pending network checks
+2026-12-06 14:48:11,059 - INFO - Received 0 pending network checks
+2026-12-06 14:48:13,072 - INFO - Received 0 pending network checks
+2026-12-06 14:48:15,083 - INFO - Received 0 pending network checks
+2026-12-06 14:48:17,383 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:48:17,556 - INFO - Received 0 pending network checks
+2026-12-06 14:48:17,656 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:48:19,568 - INFO - Received 0 pending network checks
+2026-12-06 14:48:21,580 - INFO - Received 0 pending network checks
+2026-12-06 14:48:23,592 - INFO - Received 0 pending network checks
+2026-12-06 14:48:25,603 - INFO - Received 0 pending network checks
+2026-12-06 14:48:27,614 - INFO - Received 0 pending network checks
+2026-12-06 14:48:28,662 - WARNING - the disk is nearly full : 10.48 GB
+2026-12-06 14:48:28,974 - INFO - Metrics successfully pushed to Central Server
+2026-12-06 14:48:29,618 - ERROR - Manual network check listener failed: All connection attempts failed
+2026-12-06 14:48:31,623 - ERROR - Manual network check listener failed: All connection attempts failed
+2026-12-06 14:48:32,599 - ERROR - Heartbeat failed: All connection attempts failed
+2026-12-06 14:48:33,627 - ERROR - Manual network check listener failed: All connection attempts failed
+2026-12-06 14:48:35,631 - ERROR - Manual network check listener failed: All connection attempts failed

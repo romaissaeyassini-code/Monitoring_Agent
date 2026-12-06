@@ -5,18 +5,23 @@ import json
 import os
 import secrets
 import time
+from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv()
+# Always read the Central API's own .env, never the agent's
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
 ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "")
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
 AGENT_KEY = os.getenv("AGENT_KEY", "")
 TOKEN_TTL = int(os.getenv("TOKEN_TTL_HOURS", "8")) * 3600
 
-# If SECRET_KEY is not set, tokens stop working when the API restarts
-SECRET_KEY = os.getenv("SECRET_KEY") or secrets.token_hex(32)
+SECRET_KEY = os.getenv("SECRET_KEY", "")
+if not SECRET_KEY:
+    # Tokens stop working whenever the API restarts
+    print("WARNING: SECRET_KEY is not set in .env. Logins will reset on every restart.")
+    SECRET_KEY = secrets.token_hex(32)
 
 
 def credentials_configured():
@@ -55,7 +60,7 @@ def verify_token(token):
 
 
 def agent_key_ok(key):
-    # No AGENT_KEY configured = agent routes stay open
+    # No AGENT_KEY configured = agent routes stay open (staged rollout)
     return (not AGENT_KEY) or hmac.compare_digest(key.encode(), AGENT_KEY.encode())
 
 

@@ -1,5 +1,14 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.bak
+*.mine
+
+# Python
 __pycache__/
 *.pyc
 venv/
-.env
-logges.log
+
+# Logs
+*.log
