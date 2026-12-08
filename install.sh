@@ -99,12 +99,16 @@ while true; do
 done
 
 # ---------- agent key ----------
-if [[ -n "$OLD_KEY" ]]; then
-    read -r -p "Agent key (Enter keeps the current one): " AGENT_KEY
-    AGENT_KEY="${AGENT_KEY:-$OLD_KEY}"
-else
-    read -r -p "Agent key printed by the Central API installer (Enter to skip): " AGENT_KEY
-fi
+while true; do
+    if [[ -n "$OLD_KEY" ]]; then
+        read -r -p "Agent key (Enter keeps the current one): " AGENT_KEY
+        AGENT_KEY="${AGENT_KEY:-$OLD_KEY}"
+    else
+        read -r -p "Agent key from the Central API server (.env file) : " AGENT_KEY
+    fi
+    [[ -n "$AGENT_KEY" ]] && break
+    error "Agent key is required. Copy it from the Central API machine (.env file) "
+done
 
 # ---------- database ----------
 while true; do
@@ -149,6 +153,25 @@ SELECT format('ALTER DATABASE %I OWNER TO %I', :'db_name', :'db_user')
 \gexec
 SQL
 success "PostgreSQL ready."
+
+# give the agent user ownership of tables/sequences that already exist
+pg psql -v ON_ERROR_STOP=1 -d "$DB_NAME" -v db_user="$DB_USER" <<'SQL'
+SELECT format('GRANT USAGE, CREATE ON SCHEMA public TO %I', :'db_user')
+\gexec
+SELECT format('ALTER %s public.%I OWNER TO %I',
+       CASE c.relkind WHEN 'S' THEN 'SEQUENCE' WHEN 'v' THEN 'VIEW'
+            WHEN 'm' THEN 'MATERIALIZED VIEW' ELSE 'TABLE' END,
+       c.relname, :'db_user')
+FROM pg_class c
+WHERE c.relnamespace = 'public'::regnamespace
+  AND c.relkind IN ('r','p','v','m','S')
+  -- sequences tied to a column follow their table automatically
+  AND NOT (c.relkind = 'S' AND EXISTS (
+        SELECT 1 FROM pg_depend d
+        WHERE d.classid = 'pg_class'::regclass AND d.objid = c.oid
+          AND d.deptype IN ('a','i')))
+\gexec
+SQL
 
 # ---------- write .env (keeps unknown keys, backs up the old file) ----------
 [[ -f "$ENV_FILE" ]] && cp "$ENV_FILE" "$ENV_FILE.bak.$(date +%Y%m%d%H%M%S)"
