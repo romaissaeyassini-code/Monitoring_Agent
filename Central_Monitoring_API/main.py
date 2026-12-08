@@ -13,7 +13,24 @@ import database as db
 import models
 import schemas
 
+import asyncio
+from typing import Optional
+import alerts
+from alerts import alert_loop, on_heartbeat
+
+
 app = FastAPI(title="Central Monitoring API")
+
+
+@app.on_event("startup")
+async def start_alerts():
+    session = db.sessionlocal()
+    try:
+        rows = [(a.agent_id, a.last_seen) for a in session.query(models.Agent).all()]
+    finally:
+        session.close()
+    alerts.seed(rows)
+    app.state.alert_task = asyncio.create_task(alert_loop())
 
 
 # =====================================
@@ -136,6 +153,50 @@ def login(data: LoginRequest, request: Request):
     }
 
 
+
+# =====================================
+# ALERT SETTINGS (Telegram)
+# =====================================
+
+class AlertSettingsUpdate(BaseModel):
+    enabled: Optional[bool] = None
+    telegram_bot_token: Optional[str] = None
+    telegram_chat_id: Optional[str] = None
+    offline_after: Optional[int] = None
+    cpu_percent: Optional[int] = None
+    ram_percent: Optional[int] = None
+    disk_percent: Optional[int] = None
+    cooldown: Optional[int] = None
+
+
+@app.get("/alerts/settings")
+def get_alert_settings():
+    return alerts.public_settings()
+
+
+@app.put("/alerts/settings")
+def update_alert_settings(data: AlertSettingsUpdate):
+    try:
+        return alerts.save_settings(data.dict(exclude_none=True))
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.post("/alerts/test")
+async def send_test_alert():
+    ok = await alerts.send_telegram("✅ MonitorPro test message")
+    if not ok:
+        raise HTTPException(
+            status_code=502,
+            detail="Telegram did not accept the message. Check the token and chat ID."
+        )
+    return {"status": "success"}
+
+
+@app.get("/alerts/history")
+def get_alert_history():
+    return alerts.get_history()
+
 # Create database tables
 db.Base.metadata.create_all(bind=db.engine)
 
@@ -235,6 +296,9 @@ def get_agents():
 #       METRIC RECEIVING ENDPOINTS
 # ==========================================
 
+def pct(used, total):
+    return (used / total * 100) if total else None
+
 def check_agent(session, agent_id):
 
     agent = session.query(models.Agent).filter(
@@ -248,6 +312,7 @@ def check_agent(session, agent_id):
         )
 
     agent.last_seen = datetime.now(timezone.utc)
+    on_heartbeat(agent_id)
 
 
 # ------------------------------------------
@@ -271,7 +336,7 @@ def receive_ram(data: schemas.RAMMetric):
 
         session.add(metric)
         session.commit()
-
+        on_heartbeat(data.agent_id, ram=pct(data.ram_used, data.ram_total))
         return {
             "status": "success",
             "message": "RAM metric saved",
@@ -295,6 +360,7 @@ def receive_ram(data: schemas.RAMMetric):
 def get_ram_history(agent_id: str, limit: int = 60):
 
     session = db.sessionlocal()
+    
 
     try:
         metrics = session.query(models.RAM).filter(
@@ -316,6 +382,7 @@ def get_ram_history(agent_id: str, limit: int = 60):
 
     finally:
         session.close()
+
 
 
 
@@ -341,6 +408,7 @@ def receive_cpu(data: schemas.CPUMetric):
 
         session.add(metric)
         session.commit()
+        on_heartbeat(data.agent_id, cpu=data.percent)
 
         return {
             "status": "success",
@@ -379,6 +447,7 @@ def receive_disk(data: schemas.DiskMetric):
 
         session.add(metric)
         session.commit()
+        on_heartbeat(data.agent_id, disk=pct(data.disk_used, data.disk_total))
 
         return {
             "status": "success",
@@ -462,6 +531,7 @@ def receive_processes(data: schemas.ProcessesMetric):
 
         session.add_all(metrics)
         session.commit()
+        
 
         return {
             "status": "success",
@@ -506,6 +576,7 @@ def receive_ping(data: schemas.PingMetric):
 
         session.add(metric)
         session.commit()
+        
 
         return {
             "status": "success",
@@ -543,6 +614,7 @@ def receive_dns(data: schemas.DNSMetric):
 
         session.add(metric)
         session.commit()
+        
 
         return {
             "status": "success",
@@ -580,6 +652,7 @@ def receive_tcp_ping(data: schemas.TcpPingMetric):
 
         session.add(metric)
         session.commit()
+        
 
         return {
             "status": "success",

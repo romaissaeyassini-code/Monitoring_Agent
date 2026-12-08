@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonitorPro - Alerts</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/feminine-ai.css">
+    <link rel="stylesheet" href="css/server-details.css">
+    <link rel="stylesheet" href="css/alerts.css">
+</head>
+
+<body>
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>Monitor<span>Pro</span></h2>
+        <nav>
+            <a href="index.html">Overview</a>
+            <a href="network.html">Network</a>
+            <a href="alerts.html">Alerts</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="sd-hero">
+            <div>
+                <h1>Alerts</h1>
+                <p class="sd-agent-id">Telegram notifications for offline servers and high usage</p>
+            </div>
+            <span class="sd-badge" id="tg-status">Loading</span>
+        </div>
+
+        <h2 class="sd-title">Telegram</h2>
+        <div class="sd-card">
+            <div class="al-grid">
+                <div class="al-field">
+                    <label for="al-token">Bot token</label>
+                    <input class="ui-input" id="al-token" type="password" autocomplete="off"
+                           placeholder="123456789:AAH...">
+                    <small>Leave empty to keep the saved token.</small>
+                </div>
+                <div class="al-field">
+                    <label for="al-chat">Chat ID</label>
+                    <input class="ui-input" id="al-chat" type="text" placeholder="123456789">
+                    <small>Negative number for a group.</small>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="sd-title">Alert rules</h2>
+        <div class="sd-card">
+            <label class="al-check">
+                <input type="checkbox" id="al-enabled"> Alerts enabled
+            </label>
+
+            <div class="al-grid" style="margin-top:18px">
+                <div class="al-field">
+                    <label for="al-offline">Server offline after (seconds)</label>
+                    <input class="ui-input" id="al-offline" type="number" min="10" max="3600">
+                </div>
+                <div class="al-field">
+                    <label for="al-cpu">CPU above (%)</label>
+                    <input class="ui-input" id="al-cpu" type="number" min="1" max="100">
+                </div>
+                <div class="al-field">
+                    <label for="al-ram">RAM above (%)</label>
+                    <input class="ui-input" id="al-ram" type="number" min="1" max="100">
+                </div>
+                <div class="al-field">
+                    <label for="al-disk">Disk above (%)</label>
+                    <input class="ui-input" id="al-disk" type="number" min="1" max="100">
+                </div>
+                <div class="al-field">
+                    <label for="al-cooldown">Repeat the same alert after (seconds)</label>
+                    <input class="ui-input" id="al-cooldown" type="number" min="30" max="86400">
+                </div>
+            </div>
+
+            <div class="al-actions">
+                <button class="al-btn" id="al-save">Save</button>
+                <button class="al-btn secondary" id="al-test">Save and send test message</button>
+            </div>
+            <div class="al-msg" id="al-msg"></div>
+        </div>
+
+        <h2 class="sd-title">Recent alerts</h2>
+        <div class="sd-card">
+            <div class="sd-table-wrap">
+                <table class="sd-table">
+                    <thead>
+                        <tr><th>Time</th><th>Server</th><th>Message</th></tr>
+                    </thead>
+                    <tbody id="al-history">
+                        <tr><td colspan="3" class="sd-empty">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script type="module" src="js/alerts.js"></script>
+</body>
+</html>

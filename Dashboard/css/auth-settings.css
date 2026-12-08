@@ -145,3 +145,22 @@
 .sd-bar > span.warn   { background: linear-gradient(90deg, #f5b95c, #ff9a5c); }
 .sd-bar > span.danger { background: linear-gradient(90deg, #f0789b, #ff4d6d); }
 .sd-bar-num { width: 52px; text-align: right; font-variant-numeric: tabular-nums; }
+
+
+
+/* filters */
+body .al-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+body .al-toolbar .ui-input { height: 40px; padding: 0 12px; color: #f7edff; background: #100c18;
+    border: 1px solid rgba(193,142,220,.25); border-radius: 10px; color-scheme: dark; }
+body .al-toolbar #f-search { flex: 1; min-width: 200px; }
+body .al-toolbar label { display: flex; align-items: center; gap: 7px; color: #b8a1ca; font-size: 12px; }
+body .al-toolbar input[type="checkbox"] { accent-color: #db78b9; }
+
+/* labels */
+.al-badge { display: inline-block; min-width: 72px; margin-right: 12px; padding: 3px 8px;
+    border-radius: 999px; font-size: 11px; text-align: center; }
+.al-badge.ok { color: #8ce5b5; background: rgba(65,197,130,.14); }
+.al-badge.warn { color: #ffd166; background: rgba(255,209,102,.14); }
+.al-badge.down { color: #ff9da9; background: rgba(237,85,115,.14); }
+.al-count { margin-left: 10px; padding: 2px 8px; border-radius: 999px; color: #e5b9ff;
+    background: rgba(189,117,245,.18); font-size: 11px; font-weight: 700; }

@@ -22,3 +22,7 @@ __pycache__/
 venv/
 .env
 logges.log
+
+
+# Secrets
+alert_settings.json

@@ -1,14 +1,28 @@
-# Secrets
+# Environment variables and secrets
 .env
-.env.*
-!.env.example
-*.bak
-*.mine
 
-# Python
-__pycache__/
-*.pyc
+# Python virtual environment
 venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Test cache
+.pytest_cache/
+
+# IDE
+.vscode/
 
 # Logs
 *.log
+__pycache__/
+*.pyc
+venv/
+.env
+logges.log
+
+
+# Secrets
+alert_settings.json
