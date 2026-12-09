@@ -4,3 +4,5 @@ psutil
 sqlalchemy
 psycopg2-binary
 psycopg[binary]
+scikit-learn
+numpy
