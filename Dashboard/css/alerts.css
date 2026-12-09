@@ -1,69 +1,47 @@
-/* MonitorPro - Alerts page */
-body { background: #0c0912 !important; color: #f4eafa; }
-body .main-content { padding: 35px; min-height: 100vh;
-    background: radial-gradient(ellipse at 80% 0%, rgba(145,61,190,.18), transparent 45%), #0c0912 !important; }
-body .sidebar { background: #100b18 !important; border-right: 1px solid rgba(204,143,255,.15); }
-
-/* header and cards */
-body .sd-hero { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
-    padding: 28px; margin-bottom: 30px; border: 1px solid rgba(204,143,255,.15); border-radius: 20px;
-    background: linear-gradient(125deg, #231634, #120d1c) !important; }
-body .sd-hero h1 { font-size: 36px; color: #e6a6ec; margin: 0 0 8px; }
-body .sd-agent-id { color: #a99ab5; margin: 0; }
-body .sd-title { font-size: 17px; color: #f6eaff; margin: 28px 0 14px; }
-body .sd-card { padding: 25px; border-radius: 17px; border: 1px solid rgba(204,143,255,.15);
-    background: linear-gradient(145deg, #1b1425, #130e1b) !important; box-shadow: 0 10px 35px rgba(0,0,0,.2); }
+/* ALERTS PAGE: lavender 3D
+   Header and cards come from server-details.css, colours from theme.css */
 
 /* form */
-body .al-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
-body .al-field { display: flex; flex-direction: column; gap: 9px; }
-body .al-field label { color: #e8d8f1; font-size: 13px; font-weight: 600; }
-body .al-field small { color: #91829d; font-size: 11px; }
-body .al-field .ui-input { width: 100%; height: 45px; box-sizing: border-box; padding: 0 14px;
-    color: #f7edff; background: #100c18; border: 1px solid rgba(193,142,220,.25); border-radius: 10px;
-    outline: none; color-scheme: dark; }
-body .al-field .ui-input:focus { border-color: #bb77ed; box-shadow: 0 0 0 3px rgba(187,119,237,.15); }
-body .al-check { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-body .al-check input { width: 18px; height: 18px; accent-color: #db78b9; }
+.al-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+.al-field { display: flex; flex-direction: column; gap: 9px; }
+.al-field label { color: var(--dark); font-size: 13px; font-weight: 600; }
+.al-field small { color: var(--muted); font-size: 12px; }
+.al-field .ui-input { height: 45px; padding: 0 14px; color-scheme: light; }
+.al-check { display: flex; align-items: center; gap: 10px; cursor: pointer; color: var(--dark); font-weight: 600; }
+.al-check input { width: 18px; height: 18px; accent-color: var(--primary); }
 
-/* buttons and messages */
-body .al-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-body .al-btn { padding: 12px 20px; border: 1px solid transparent; border-radius: 10px; cursor: pointer;
-    color: #fff; font-weight: 600; background: linear-gradient(110deg, #a85be0, #db78b9); }
-body .al-btn.secondary { background: #281a35; border-color: rgba(190,133,231,.3); }
-body .al-btn:hover { filter: brightness(1.13); }
-body .al-btn:disabled { opacity: .55; cursor: wait; }
-body .al-msg { margin-top: 14px; min-height: 1.2em; }
-body .al-msg.ok { color: #8ce5b5; }
-body .al-msg.err { color: #ff9da9; }
+/* buttons */
+.al-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.al-btn {
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #7b69e8, #6a59d5);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #4a3ca8;
+}
+.al-btn.secondary { background: #fff; color: #4a3ca8; border-color: #cfc6f7; box-shadow: 0 5px 0 #cfc6f7; }
+.al-btn:hover { transform: translateY(-2px); }
+.al-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #4a3ca8; }
+.al-btn:disabled { opacity: .55; cursor: wait; transform: none; }
+
+/* messages */
+.al-msg { margin-top: 18px; min-height: 1.2em; color: var(--dark); font-weight: 700; }
+.al-msg.ok { color: #067a4b; }
+.al-msg.err { color: #b4233c; }
 
 /* recent alerts table */
-body .sd-table-wrap { width: 100%; overflow-x: auto; }
+.sd-table-wrap { width: 100%; max-height: 520px; overflow: auto; border-radius: 16px; background: #fff; }
+.sd-table { width: 100%; min-width: 580px; border-collapse: collapse; }
+.sd-table th { padding: 14px 15px; text-align: left; color: #fff; background: #5a49c4; font-size: 13px; }
+#al-history td { padding: 15px; color: var(--dark); font-size: 13px; border-bottom: 1px solid #ebe7fc; }
+#al-history tr:hover { background: #eee8ff; }
+#al-history td:first-child { color: var(--muted); white-space: nowrap; }
+#al-history td:nth-child(2) { color: #4a3ca8; font-weight: 700; white-space: nowrap; }
+#al-history td.sd-empty { text-align: center; color: var(--muted); padding: 30px; }
 
-body table:has(#al-history) {
-    width: 100% !important; min-width: 580px;
-    border-collapse: collapse !important; border-spacing: 0 !important;
-}
-
-body table:has(#al-history) th {
-    padding: 14px 15px !important; text-align: left !important;
-    color: #b8a1ca !important; background: rgba(169, 104, 213, .08) !important;
-    font-size: 10px !important; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
-    border-bottom: 1px solid rgba(204, 143, 255, .15) !important;
-}
-
-body #al-history td {
-    padding: 16px 15px !important; text-align: left !important;
-    color: #dfd1e8; font-size: 12px !important; background: transparent !important;
-    border-bottom: 1px solid rgba(196, 153, 220, .08) !important;
-}
-
-body #al-history tr { transition: background .2s ease; }
-body #al-history tr:hover { background: rgba(180, 110, 220, .07) !important; }
-
-body #al-history td:first-child { color: #ad9bbd; white-space: nowrap; }
-body #al-history td:nth-child(2) { color: #e5b9ff; font-weight: 600; white-space: nowrap; }
-
-body #al-history td.sd-empty {
-    text-align: center !important; color: #9986a6; padding: 30px !important;
-}
+/* keep form and table cards still */
+.sd-card:has(.al-grid):hover,
+.sd-card:has(.sd-table):hover { transform: none; }

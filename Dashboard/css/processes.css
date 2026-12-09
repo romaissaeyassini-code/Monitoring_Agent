@@ -1,6 +1,4 @@
-/* =========================
-   PROCESSES TABLE
-========================= */
+/* PROCESSES TABLE: lavender 3D (colours come from theme.css) */
 
 .sd-proc-card { padding: 22px; }
 
@@ -9,106 +7,101 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
 }
-
 .sd-proc-toolbar input,
 .sd-proc-toolbar select {
-    padding: 11px 14px;
-    border-radius: 12px;
-    border: 1px solid rgba(205, 105, 255, .3);
-    background: #170d20;
-    color: #f8eafa;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid #d6cff7;
+    background: #fff;
+    color: var(--dark);
     font-size: 14px;
+    box-shadow: inset 0 3px 7px rgba(106, 89, 213, .16);
 }
 .sd-proc-toolbar input { flex: 1; min-width: 220px; }
 .sd-proc-toolbar input:focus,
 .sd-proc-toolbar select:focus {
-    outline: none;
-    border-color: #d77aff;
-    box-shadow: 0 0 0 3px rgba(215, 122, 255, .2);
+    outline: 3px solid var(--lilac);
+    border-color: var(--primary);
 }
-
-.sd-proc-count { margin-left: auto; font-size: 13px; color: #b996cc; }
+.sd-proc-count { margin-left: auto; font-size: 13px; color: var(--muted); }
 
 .sd-table-wrap {
     max-height: 520px;
     overflow: auto;
-    border-radius: 14px;
-    border: 1px solid rgba(205, 105, 255, .18);
+    border-radius: 18px;
+    border: 1px solid #d6cff7;
+    background: #fff;
+    box-shadow: 0 6px 0 #d6cff7, 0 14px 28px rgba(106, 89, 213, .18);
 }
-
-.sd-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-}
+.sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 
 .sd-table th {
     position: sticky;
     top: 0;
     z-index: 1;
-    padding: 13px 16px;
+    padding: 14px 16px;
     text-align: left;
-    background: #2a1340;
-    color: #e6c5f5;
-    font-size: 12px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
+    background: linear-gradient(180deg, #7b69e8, #5a49c4);
+    color: #fff;
     cursor: pointer;
     user-select: none;
     white-space: nowrap;
 }
-.sd-table th:hover { color: #ff9be0; }
-.sd-table th.asc::after  { content: " ▲"; }
+.sd-table th:hover { background: #4a3ca8; }
+.sd-table th.asc::after { content: " ▲"; }
 .sd-table th.desc::after { content: " ▼"; }
 
 .sd-table td {
     padding: 11px 16px;
-    color: #f0dcf8;
-    border-top: 1px solid rgba(205, 105, 255, .12);
+    color: var(--dark);
+    border-top: 1px solid #ebe7fc;
     vertical-align: middle;
 }
-.sd-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, .025); }
-.sd-table tbody tr:hover { background: rgba(215, 122, 255, .1); }
+.sd-table tbody tr:nth-child(even) { background: #f8f7ff; }
+.sd-table tbody tr:hover { background: #eee8ff; }
 
-.sd-proc-name { font-weight: 600; color: #fff; word-break: break-all; }
-.sd-pid { color: #b996cc; font-variant-numeric: tabular-nums; }
-.sd-empty { text-align: center; color: #b996cc; padding: 28px; }
+.sd-proc-name { font-weight: 600; word-break: break-all; }
+.sd-pid { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sd-empty { text-align: center; color: var(--muted); padding: 28px; }
 
-/* Status pill */
+/* Status pills */
 .sd-status-pill {
     display: inline-block;
-    padding: 3px 12px;
+    padding: 4px 12px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
-    background: rgba(255, 255, 255, .08);
-    color: #d9b8ec;
+    background: #eeecf8;
+    color: var(--muted);
+    box-shadow: 0 3px 0 rgba(74, 60, 168, .18), inset 0 1px 0 #fff;
 }
-.sd-status-pill.running  { background: rgba(85, 201, 154, .16); color: #7dffc4; }
-.sd-status-pill.sleeping { background: rgba(167, 139, 250, .16); color: #cbb6ff; }
+.sd-status-pill.running { background: #d4f7e8; color: #067a4b; }
+.sd-status-pill.sleeping { background: #ebe5ff; color: #4a3ca8; }
 .sd-status-pill.zombie,
-.sd-status-pill.stopped  { background: rgba(240, 120, 155, .16); color: #ff9bb8; }
+.sd-status-pill.stopped { background: #ffe0e6; color: #b4233c; }
 
-/* CPU / RAM bars */
+/* 3D CPU / RAM bars */
 .sd-bar-cell { display: flex; align-items: center; gap: 10px; min-width: 150px; }
 .sd-bar {
     flex: 1;
-    height: 7px;
+    height: 11px;
     border-radius: 99px;
-    background: rgba(255, 255, 255, .09);
+    background: #e4e0f8;
     overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(74, 60, 168, .3);
 }
 .sd-bar > span {
     display: block;
     height: 100%;
     min-width: 2px;
     border-radius: 99px;
-    background: linear-gradient(90deg, #ff70c8, #c58aff);
+    background: linear-gradient(90deg, #85e1dc, #6a59d5);
+    box-shadow: inset 0 3px 2px rgba(255, 255, 255, .45);
 }
-.sd-bar > span.warn   { background: linear-gradient(90deg, #f5b95c, #ff9a5c); }
-.sd-bar > span.danger { background: linear-gradient(90deg, #f0789b, #ff4d6d); }
+.sd-bar > span.warn { background: linear-gradient(90deg, #f5b95c, #e87a1e); }
+.sd-bar > span.danger { background: linear-gradient(90deg, #f0789b, #d9203f); }
 .sd-bar-num { width: 54px; text-align: right; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 600px) {

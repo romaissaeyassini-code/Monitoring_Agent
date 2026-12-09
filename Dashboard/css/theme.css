@@ -1,0 +1,135 @@
+/* MonitorPro lavender 3D theme. Load this LAST. */
+
+:root {
+    --primary: #6a59d5;
+    --lilac: #e0b1fd;
+    --teal: #85e1dc;
+    --dark: #1a1c2b;
+    --muted: #5f5a7a;
+    --bg: #f5f3fe;
+    --lift: 0 8px 0 #d6cff7, 0 22px 40px rgba(106, 89, 213, .22),
+            inset 0 2px 0 #fff;
+
+    /* 3D icons */
+    --i-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23e0b1fd'/%3E%3Cstop offset='1' stop-color='%236a59d5'/%3E%3C/linearGradient%3E%3Cpath d='M6 25L24 9l18 16v17H6z' fill='%234a3ca8'/%3E%3Cpath d='M6 22L24 6l18 16v17H6z' fill='url(%23g)'/%3E%3Crect x='19' y='27' width='10' height='12' rx='3' fill='%23fff'/%3E%3C/svg%3E");
+    --i-gear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23e0b1fd'/%3E%3Cstop offset='1' stop-color='%236a59d5'/%3E%3C/linearGradient%3E%3Ccircle cx='24' cy='26' r='15' fill='none' stroke='%234a3ca8' stroke-width='9' stroke-dasharray='7 4.8'/%3E%3Ccircle cx='24' cy='23' r='15' fill='none' stroke='url(%23g)' stroke-width='9' stroke-dasharray='7 4.8'/%3E%3Ccircle cx='24' cy='23' r='11' fill='url(%23g)'/%3E%3Ccircle cx='24' cy='23' r='5' fill='%23fff'/%3E%3C/svg%3E");
+    --i-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3CradialGradient id='g' cx='.3' cy='.25' r='.85'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.4' stop-color='%2385e1dc'/%3E%3Cstop offset='1' stop-color='%236a59d5'/%3E%3C/radialGradient%3E%3Ccircle cx='24' cy='24' r='19' fill='url(%23g)'/%3E%3Cpath d='M6 24h36M24 5c-11 10-11 28 0 38M24 5c11 10 11 28 0 38' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
+    --i-bell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23fbd6ff'/%3E%3Cstop offset='1' stop-color='%238b5cd8'/%3E%3C/linearGradient%3E%3Ccircle cx='24' cy='39' r='6' fill='%234a3ca8'/%3E%3Cpath d='M24 5c-18 0-10 24-18 31h36C34 29 42 5 24 5z' fill='url(%23g)'/%3E%3Cellipse cx='18' cy='16' rx='3' ry='7' fill='%23fff' opacity='.7'/%3E%3C/svg%3E");
+    --i-server: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23e0b1fd'/%3E%3Cstop offset='1' stop-color='%236a59d5'/%3E%3C/linearGradient%3E%3Cpath d='M7 12h34v32H7z' fill='%234a3ca8'/%3E%3Crect x='7' y='5' width='34' height='16' rx='6' fill='url(%23g)'/%3E%3Crect x='7' y='25' width='34' height='16' rx='6' fill='url(%23g)'/%3E%3Cg fill='%2385e1dc'%3E%3Ccircle cx='15' cy='13' r='3'/%3E%3Ccircle cx='15' cy='33' r='3'/%3E%3C/g%3E%3Cpath d='M23 13h12M23 33h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E");
+}
+
+body {
+    background:
+        radial-gradient(circle at 12% 8%, rgba(224, 177, 253, .55), transparent 38%),
+        radial-gradient(circle at 92% 85%, rgba(133, 225, 220, .45), transparent 40%),
+        var(--bg) !important;
+    color: var(--dark);
+}
+
+#overview, section {
+    background: transparent !important;
+    border: 0;
+}
+
+/* Sidebar */
+.sidebar {
+    background: rgba(255, 255, 255, .65);
+    border: 1px solid #fff;
+    backdrop-filter: blur(18px);
+    box-shadow: 10px 0 35px rgba(106, 89, 213, .14);
+}
+.sidebar h2, .topbar h1, section h2 { color: var(--dark); }
+.sidebar h2 span { color: var(--primary); }
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+}
+.sidebar nav a::before,
+.server-card-identity h3::before {
+    content: "";
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    background: var(--i-home) center / contain no-repeat;
+    filter: drop-shadow(0 5px 4px rgba(74, 60, 168, .35));
+}
+.sidebar nav a[href="settings.html"]::before { background-image: var(--i-gear); }
+.sidebar nav a[href="network.html"]::before { background-image: var(--i-globe); }
+.sidebar nav a[href="alerts.html"]::before { background-image: var(--i-bell); }
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 5px 0 #d6cff7, 0 12px 22px rgba(106, 89, 213, .2);
+}
+
+.topbar { border-color: #dcd6f8; }
+.topbar p, .page-header p, #servers-message { color: var(--muted); }
+
+/* Counters */
+.summary-item {
+    position: relative;
+    padding: 22px;
+    background: linear-gradient(145deg, #fff, #ece8ff);
+    border: 1px solid #fff;
+    border-radius: 24px;
+    box-shadow: var(--lift);
+    transition: transform .3s;
+}
+.summary-item:hover {
+    transform: perspective(700px) rotateX(7deg) rotateY(-6deg) translateY(-5px);
+}
+.summary-item h2 { color: var(--primary); }
+.summary-item p { color: var(--muted); }
+
+/* Server cards */
+#servers-grid .registered-server-card {
+    background: linear-gradient(145deg, rgba(255,255,255,.95), rgba(236,232,255,.85));
+    border: 1px solid #fff;
+    border-radius: 26px;
+    box-shadow: var(--lift);
+}
+#servers-grid .registered-server-card:hover {
+    border-color: var(--lilac);
+    transform: perspective(1200px) rotateX(3deg) translateY(-6px);
+    box-shadow: var(--lift), 0 0 35px rgba(224, 177, 253, .7);
+}
+.server-card-identity h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--dark);
+}
+.server-card-identity h3::before {
+    width: 44px;
+    height: 44px;
+    background-image: var(--i-server);
+}
+.server-left-info strong { color: var(--dark); }
+.server-left-info span,
+.server-card-identity p,
+.server-card-ip { color: var(--muted); }
+.server-card-left { border-color: #dcd6f8; }
+.server-card-details {
+    padding: 10px 18px;
+    border-radius: 14px;
+    color: #fff;
+    background: linear-gradient(135deg, #7b69e8, var(--primary));
+    box-shadow: 0 5px 0 #4a3ca8;
+}
+.server-card-details:hover { color: #fff; transform: translateY(-2px); }
+.server-card-details:active { transform: translateY(4px); box-shadow: 0 1px 0 #4a3ca8; }
+
+/* Status stays clearly green / red */
+#servers-grid .server-status.online { color: #067a4b; background: #d4f7e8; }
+#servers-grid .server-status.offline { color: #b4233c; background: #ffe0e6; }
+
+a:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .summary-item, .summary-item:hover,
+    #servers-grid .registered-server-card:hover { transform: none; transition: none; }
+}
+

@@ -40,7 +40,7 @@ async def start_alerts():
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://192.168.40.131:5500",
+        "http://192.168.40.136:5500",
         "http://localhost:5500",
         "http://127.0.0.1:5500"
     ],

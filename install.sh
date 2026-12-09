@@ -154,6 +154,24 @@ SELECT format('ALTER DATABASE %I OWNER TO %I', :'db_name', :'db_user')
 SQL
 success "PostgreSQL ready."
 
+# give the central user ownership of tables/sequences that already exist
+pg psql -v ON_ERROR_STOP=1 -d "$DB_NAME" -v db_user="$DB_USER" <<'SQL'
+SELECT format('GRANT USAGE, CREATE ON SCHEMA public TO %I', :'db_user')
+\gexec
+SELECT format('ALTER %s public.%I OWNER TO %I',
+       CASE c.relkind WHEN 'S' THEN 'SEQUENCE' WHEN 'v' THEN 'VIEW'
+            WHEN 'm' THEN 'MATERIALIZED VIEW' ELSE 'TABLE' END,
+       c.relname, :'db_user')
+FROM pg_class c
+WHERE c.relnamespace = 'public'::regnamespace
+  AND c.relkind IN ('r','p','v','m','S')
+  AND NOT (c.relkind = 'S' AND EXISTS (
+        SELECT 1 FROM pg_depend d
+        WHERE d.classid = 'pg_class'::regclass AND d.objid = c.oid
+          AND d.deptype IN ('a','i')))
+\gexec
+SQL
+
 # give the agent user ownership of tables/sequences that already exist
 pg psql -v ON_ERROR_STOP=1 -d "$DB_NAME" -v db_user="$DB_USER" <<'SQL'
 SELECT format('GRANT USAGE, CREATE ON SCHEMA public TO %I', :'db_user')
