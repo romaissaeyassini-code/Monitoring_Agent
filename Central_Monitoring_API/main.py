@@ -3,20 +3,19 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException
 from datetime import datetime, timezone
 import time
-
 from fastapi import Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 import auth
-
 import database as db
 import models
 import schemas
-
 import asyncio
 from typing import Optional
 import alerts
-from alerts import alert_loop, on_heartbeat
+from alerts import alert_loop, on_heartbeat 
+import ai_anomaly
+
 
 
 app = FastAPI(title="Central Monitoring API")
@@ -31,6 +30,7 @@ async def start_alerts():
         session.close()
     alerts.seed(rows)
     app.state.alert_task = asyncio.create_task(alert_loop())
+    app.state.ai_task = asyncio.create_task(ai_anomaly.ai_loop())
 
 
 # =====================================
