@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonitorPro - Assistant</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/feminine-ai.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/assistant.css">
+</head>
+
+<body>
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>Monitor<span>Pro</span></h2>
+        <nav>
+            <a href="index.html">Overview</a>
+            <a href="network.html">Network</a>
+            <a href="settings.html">Settings</a>
+            <a href="alerts.html">Alerts</a>
+            <a href="assistant.html" class="active">Assistant</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>Assistant</h1>
+            <p>Ask about your servers, alerts and AI findings, or export an Excel report.</p>
+        </header>
+
+        <div class="as-chat">
+            <div class="as-log" id="as-log"></div>
+
+            <div class="as-chips" id="as-chips">
+                <button type="button">Which servers are offline?</button>
+                <button type="button">Which server uses the most CPU in the last 6 hours?</button>
+                <button type="button">Ping 8.8.8.8</button>
+                <button type="button">Disk usage</button>
+                <button type="button">Unusual behaviour found by the AI</button>
+                <button type="button">My schedules</button>
+            </div>
+
+            <div class="as-form">
+                <input class="ui-input" id="as-input" type="text" autocomplete="off"
+                       placeholder="Ask something... (type help to see what I understand)">
+                <button class="ui-btn" id="as-send" type="button">Send</button>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script type="module" src="js/assistant.js"></script>
+</body>
+</html>

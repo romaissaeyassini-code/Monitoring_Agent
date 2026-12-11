@@ -15,11 +15,13 @@ from typing import Optional
 import alerts
 from alerts import alert_loop, on_heartbeat 
 import ai_anomaly
+import assistant
 
 
 
 app = FastAPI(title="Central Monitoring API")
 
+app.include_router(assistant.router)
 
 @app.on_event("startup")
 async def start_alerts():
@@ -36,15 +38,10 @@ async def start_alerts():
 # =====================================
 # CORS CONFIGURATION
 # =====================================
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://192.168.40.136:5500",
-        "http://localhost:5500",
-        "http://127.0.0.1:5500"
-    ],
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )

@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "agent_id": "agent01_ubuntu",
+    "hours": 24,
+    "daily": true,
+    "run_at": "2026-12-12T08:00:00",
+    "clock": "08:00",
+    "tries": 0
+  }
+]

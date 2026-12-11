@@ -28,7 +28,7 @@ log = logging.getLogger("ai_anomaly")
 
 CHECK_EVERY = 60            # seconds between checks
 TRAIN_DAYS = 7              # history used to learn "normal"
-MIN_TRAIN_MINUTES = 360     # need at least 6 hours of data
+MIN_TRAIN_MINUTES = 360      # TEST VALUE. Use 360 (6 hours) for real use
 RETRAIN_EVERY = 3600        # retrain each hour
 HOLDOUT_MINUTES = 10        # the newest minutes are never used for training
 SCORE_MINUTES = 3           # abnormal this many minutes in a row = alert
@@ -113,9 +113,9 @@ def _train(agent_id: str, now: float):
         "forest": forest,
         "trained_at": now,
         "cpu_normal": float(np.median(X[:, 0])),
-        "cpu_std": float(X[:, 0].std() or 1.0),
+        "cpu_std": max(float(X[:, 0].std()), 5.0),
         "ram_normal": float(np.median(X[:, 2])),
-        "ram_std": float(X[:, 2].std() or 1.0),
+        "ram_std": max(float(X[:, 2].std()), 3.0),
     }
 
 
@@ -136,6 +136,8 @@ def _score(agent_id: str, model: dict, now: float):
     cpu_now, ram_now = float(last[:, 0].mean()), float(last[:, 2].mean())
     z_cpu = (cpu_now - model["cpu_normal"]) / model["cpu_std"]
     z_ram = (ram_now - model["ram_normal"]) / model["ram_std"]
+    if cpu_now - model["cpu_normal"] < 15 and ram_now - model["ram_normal"] < 10:
+        return None                      # too small a change to matter
     if max(z_cpu, z_ram) < MIN_Z:        # unusual, but not higher than normal
         return None
     if z_cpu >= z_ram:
@@ -157,6 +159,7 @@ async def _check_agent(agent_id: str):
             return                      # not enough history yet
         if trained is not None:
             _models[agent_id] = model = trained
+            log.warning("AI model trained for %s", agent_id)
 
     result = await asyncio.to_thread(_score, agent_id, model, now)
     if not result:
@@ -167,7 +170,7 @@ async def _check_agent(agent_id: str):
 
     r = result
     short = (f"AI: unusual {r['resource']} behaviour, "
-             f"{r['now']:.0f}% (normally about {r['normal']:.0f}%)")
+             f"{r['now']:.0f}% (usually about {r['normal']:.0f}%)")
     report = alerts._report(
         "AI ANOMALY", "Unusual Resource Behaviour", agent_id,
         "ANALYSIS (Isolation Forest)",
